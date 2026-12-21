@@ -97,12 +97,12 @@ def map_html(lat: str, lon: str, number: int) -> str:
     return f"""
 <section class="map-panel">
   <div class="section-label">ГЕОГРАФИЧЕСКАЯ ПРИВЯЗКА</div>
-  <h2>Точка по координатам из карточки{suffix}</h2>
-  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Запрошен гибридный слой Google Maps · увеличение 14</span></p>
+  <h2>Точка вторичного цифрового источника{suffix}</h2>
+  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Атлас пам’яток України · запрошен гибридный слой · увеличение 14</span></p>
   <div class="map-frame"><iframe title="Google Maps {html.escape(lat)}, {html.escape(lon)}"
     src="{embed}" loading="lazy" allowfullscreen
     referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="map-footnote">Маркер показывает координатную точку из источника, но не контур памятки и не подтверждение геодезической точности. Гибридная подложка запрашивается через старый формат Google Maps; её отображение не гарантировано.</p>
+  <p class="map-footnote">Маркер воспроизводит точку из вторичной цифровой карточки Атласа памяток Украины. Он не задаёт контур памятки и не подтверждает геодезическую точность или локализацию по полевому паспорту. Гибридная подложка запрашивается через старый формат Google Maps; её отображение не гарантировано.</p>
   <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть эту точку в Google Maps ↗</a>
 </section>"""
 
