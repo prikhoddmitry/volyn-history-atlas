@@ -5,7 +5,7 @@ import html
 import re
 import shutil
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -106,6 +106,55 @@ def map_html(lat: str, lon: str, number: int) -> str:
   <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть эту точку в Google Maps ↗</a>
 </section>"""
 
+def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, list[tuple[str, str]], list[str]]:
+    """Rewrite source-relative Markdown links for the published HTML site.
+
+    Links to another object card become sibling .html pages. Links to other
+    Markdown files in the repository (notes, research notes, etc.) point to
+    their GitHub source so the deployed site does not resolve them under
+    /atlas/cards/ as nonexistent public pages.
+    """
+    href_re = re.compile(r"(?P<prefix>\\bhref=[\\"'])(?P<url>[^\\"']+)(?P<suffix>[\\"'])")
+    rewrites: list[tuple[str, str]] = []
+    broken: list[str] = []
+
+    def replace_href(match: re.Match[str]) -> str:
+        original = html.unescape(match.group("url"))
+        parts = urlsplit(original)
+        if parts.scheme or parts.netloc or not parts.path.lower().endswith(".md"):
+            return match.group(0)
+
+        target = (source_path.parent / unquote(parts.path)).resolve()
+        if not target.is_file() or target.suffix.lower() != ".md":
+            broken.append(original)
+            return match.group(0)
+
+        try:
+            object_relative = target.relative_to(SOURCE.resolve())
+        except ValueError:
+            object_relative = None
+
+        if object_relative is not None and target.parent == SOURCE.resolve():
+            published_path = target.stem + ".html"
+        else:
+            try:
+                repo_relative = target.relative_to(ROOT.resolve()).as_posix()
+            except ValueError:
+                broken.append(original)
+                return match.group(0)
+            published_path = (
+                "https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/"
+                + quote(repo_relative, safe="/")
+            )
+
+        rewritten = urlunsplit(("", "", published_path, parts.query, parts.fragment))
+        rewrites.append((original, rewritten))
+        safe_url = html.escape(rewritten, quote=True)
+        return match.group("prefix") + safe_url + match.group("suffix")
+
+    return href_re.sub(replace_href, body), rewrites, broken
+
+
 def page(source_path: Path, source: str, body: str) -> str:
     match = re.search(r"(?m)^#\s+(.+?)\s*$", source)
     title = html.escape(match.group(1).strip() if match else source_path.stem.replace("-", " ").title())
@@ -172,10 +221,15 @@ def main() -> None:
     renderer = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"], output_format="html5")
     mapped_cards = []
     audit_cards = []
+    rewritten_links = []
+    broken_local_links = []
     for source_path in files:
         source = source_path.read_text(encoding="utf-8")
         renderer.reset()
         body = renderer.convert(source)
+        body, rewrites, broken = rewrite_local_markdown_links(body, source_path)
+        rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
+        broken_local_links.extend((source_path.name, link) for link in broken)
         (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
         audit = coordinate_audit(source)
         audit_cards.append((source_path.name, audit))
@@ -185,6 +239,11 @@ def main() -> None:
     print(f"Built {len(files)} standalone HTML card pages; {len(mapped_cards)} card(s) have explicit decimal coordinates.")
     for filename, coords in mapped_cards:
         print(f"MAP: {filename}: " + "; ".join(f"{lat}, {lon}" for lat, lon in coords))
+    print(f"Rewrote {len(rewritten_links)} local Markdown link(s) for the published HTML site.")
+    for filename, old, new in rewritten_links:
+        print(f"LINK_REWRITE: {filename}: {old} -> {new}")
+    for filename, link in broken_local_links:
+        print(f"BROKEN_LOCAL_MD_LINK: {filename}: {link}")
     for filename, audit in audit_cards:
         for item in audit:
             status = "MAP" if item["accepted"] else "SKIP"
