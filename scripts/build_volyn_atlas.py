@@ -37,7 +37,7 @@ TECHNICAL_LABELS = (
 TECHNICAL_LABEL_PATTERN = "|".join(f"(?:{label})" for label in TECHNICAL_LABELS)
 TECHNICAL_FIELD_RE = re.compile(
     r"<strong>\s*(?P<label>" + TECHNICAL_LABEL_PATTERN +
-    r")\s*:?\s*</strong>(?:(?!<strong\b|</p>).)*?(?:<br\s*/?>)?",
+    r")\s*:?\s*</strong>.*?(?:<br\s*/?>|(?=<strong\b|</p>))",
     re.I | re.S,
 )
 TECHNICAL_SECTION_RE = re.compile(
@@ -60,7 +60,7 @@ def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
     body = TECHNICAL_FIELD_RE.sub(remove_field, body)
     body = TECHNICAL_SECTION_RE.sub("", body)
     # Clean empty paragraphs and line breaks left where a metadata field lived.
-    body = re.sub(r"<p>\s*(?:<br\s*/?>\s*)+</p>", "", body, flags=re.I)
+    body = re.sub(r"<p>\s*(?:(?:<br\s*/?>)\s*)*</p>", "", body, flags=re.I)
     body = re.sub(r"(<p>)\s*(?:<br\s*/?>\s*)+", r"\1", body, flags=re.I)
     body = re.sub(r"(?:<br\s*/?>\s*)+</p>", "</p>", body, flags=re.I)
     return body, removed
