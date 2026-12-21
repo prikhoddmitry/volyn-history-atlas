@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Generate one standalone HTML page per archaeological/history Markdown card."""
+from __future__ import annotations
+import html
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import quote
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "projects/volyn-history/objects"
+SITE = ROOT / "docs/atlas"
+CARDS = SITE / "cards"
+ASSETS_SOURCE = ROOT / "projects/volyn-history/assets"
+ASSETS_DEST = SITE / "assets"
+
+PAIR_RE = re.compile(
+    r"(?<![\d.])(?P<lat>49\.\d{4,}|5[0-2]\.\d{4,})"
+    r"\s*[,;]\s*(?P<lon>2[3-7]\.\d{4,})(?![\d.])"
+)
+LABEL_RE = re.compile(
+    r"(?:координат|gps|wgs[\s-]?84|широт|долгот|latitude|longitude|\blat\b|\blon\b|\blng\b)",
+    re.I,
+)
+
+def coordinates(source: str) -> list[tuple[str, str]]:
+    result: list[tuple[str, str]] = []
+    for m in PAIR_RE.finditer(source):
+        before = source[max(0, m.start() - 220):m.start()]
+        if not LABEL_RE.search(before):
+            continue
+        lat, lon = m.group("lat"), m.group("lon")
+        if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
+            pair = (lat, lon)
+            if pair not in result:
+                result.append(pair)
+    return result[:8]
+
+def map_html(lat: str, lon: str, number: int) -> str:
+    q = quote(f"{lat},{lon}", safe=",")
+    embed = f"https://maps.google.com/maps?q={q}&t=h&z=14&output=embed"
+    open_url = f"https://www.google.com/maps/search/?api=1&query={q}"
+    suffix = f" · {number}" if number > 1 else ""
+    return f"""
+<section class="map-panel">
+  <div class="section-label">ГЕОГРАФИЧЕСКАЯ ПРИВЯЗКА</div>
+  <h2>Точка по координатам из карточки{suffix}</h2>
+  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Гибридный слой · увеличение 14</span></p>
+  <div class="map-frame"><iframe title="Google Maps {html.escape(lat)}, {html.escape(lon)}"
+    src="{embed}" loading="lazy" allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="map-footnote">Карта отображает координату, указанную в исходной карточке; она не подтверждает точность полевой локализации.</p>
+  <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть эту точку в Google Maps ↗</a>
+</section>"""
+
+def page(source_path: Path, source: str, body: str) -> str:
+    match = re.search(r"(?m)^#\s+(.+?)\s*$", source)
+    title = html.escape(match.group(1).strip() if match else source_path.stem.replace("-", " ").title())
+    maps = "".join(map_html(lat, lon, i + 1) for i, (lat, lon) in enumerate(coordinates(source)))
+    source_url = "https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/" + quote(source_path.name)
+    return f"""<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{title} — карточка Геоисторического атласа Волыни.">
+<title>{title} · Геоисторический атлас Волыни</title>
+<style>
+:root{{--ink:#20302e;--muted:#6d7974;--paper:#f2f0e8;--panel:#fffefa;--line:#dedbcf;--green:#244f49;--gold:#bd8050}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}}
+a{{color:#245b55;text-underline-offset:3px}}
+.site-head{{background:#1d3938;color:#f6f3eb;padding:19px max(18px,calc((100vw - 1180px)/2));border-bottom:4px solid var(--gold)}}
+.site-head a{{color:#e4eee7;text-decoration:none;font-size:13px}}.site-head a:hover{{text-decoration:underline}}
+.site-name{{margin-top:7px;color:#b9cec4;font-size:10px;letter-spacing:.15em;text-transform:uppercase}}
+.wrap{{max-width:1120px;margin:26px auto 60px;padding:0 18px}}
+.card{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,48px);box-shadow:0 10px 28px rgba(34,48,42,.055)}}
+.card-content{{overflow-wrap:anywhere}}.card-content h1{{font:500 clamp(28px,4vw,42px)/1.16 Georgia,serif;letter-spacing:-.02em;margin:0 0 25px;color:#213b37}}
+.card-content h2{{font:500 25px/1.2 Georgia,serif;color:#315b51;margin:36px 0 12px;padding-bottom:7px;border-bottom:1px solid #e8e5dc}}
+.card-content h3{{font:600 19px/1.3 Georgia,serif;margin:27px 0 9px;color:#35534b}}.card-content h4{{font-size:16px;margin:22px 0 8px}}
+.card-content p{{margin:10px 0}}.card-content ul,.card-content ol{{padding-left:25px}}.card-content li{{margin:4px 0}}
+.card-content blockquote{{margin:18px 0;padding:10px 18px;border-left:3px solid var(--gold);background:#f8f2e9;color:#625744}}
+.card-content table{{border-collapse:collapse;width:100%;display:block;overflow-x:auto;margin:18px 0;font-size:14px}}
+.card-content th,.card-content td{{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}}.card-content th{{background:#edf1eb}}
+.card-content img{{max-width:100%;height:auto;display:block;margin:16px auto;border:1px solid var(--line);border-radius:5px}}
+.card-content figure{{margin:18px 0}}.card-content figcaption{{font-size:13px;color:var(--muted);text-align:center}}
+.card-content code{{background:#f0f1ec;padding:2px 5px;border-radius:4px;font-size:.9em}}
+.card-content pre{{overflow:auto;background:#202d2c;color:#f3f5ef;padding:14px;border-radius:8px}}.card-content hr{{border:0;border-top:1px solid var(--line);margin:28px 0}}
+.map-panel{{margin:28px 0 34px;padding:18px;background:#f8faf6;border:1px solid #dfe7df;border-radius:11px}}
+.section-label{{font-size:10px;letter-spacing:.14em;font-weight:800;color:#75877d}}
+.map-panel h2{{font:500 22px Georgia,serif;margin:5px 0 4px;color:#315b51}}
+.map-coords{{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 12px!important;font-size:12px;color:var(--muted)}}
+.map-coords code{{background:#e8efea;padding:3px 7px;border-radius:4px}}
+.map-frame{{width:100%;height:430px;border-radius:8px;overflow:hidden;background:#e5e8e1}}
+.map-frame iframe{{display:block;width:100%;height:100%;border:0}}
+.map-footnote,.map-open{{font-size:12px}}.map-footnote{{color:var(--muted);margin:9px 0 5px!important}}.map-open{{font-weight:650}}
+.site-foot{{max-width:1120px;margin:15px auto 0;padding:0 18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}}
+.source-link{{color:var(--muted)}}
+@media(max-width:650px){{.wrap{{margin:13px auto 35px;padding:0 9px}}.card{{padding:17px 15px}}.map-frame{{height:340px}}.card-content h1{{font-size:29px}}}}
+@media print{{body{{background:white}}.site-head{{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}}.site-head a,.site-name{{color:#333}}.wrap{{margin:0 auto;padding:0}}.card{{border:0;box-shadow:none;padding:0}}.map-frame{{height:330px}}.map-panel{{break-inside:avoid}}.site-foot{{display:none}}}}
+</style></head>
+<body>
+<header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Геоисторический атлас Волыни · Карточка объекта</div></header>
+<main class="wrap"><article class="card">{maps}<div class="card-content">{body}</div></article></main>
+<footer class="site-foot"><span>Исходная карточка хранится в проекте и доступна для редакторской проверки.</span>
+<a class="source-link" href="{source_url}" target="_blank" rel="noopener">Исходный Markdown в GitHub ↗</a></footer>
+</body></html>"""
+
+def main() -> None:
+    if not SOURCE.exists():
+        raise SystemExit(f"Markdown source directory not found: {SOURCE}")
+    files = sorted(SOURCE.glob("*.md"))
+    if not files:
+        raise SystemExit("No Markdown object cards found.")
+    if CARDS.exists():
+        shutil.rmtree(CARDS)
+    CARDS.mkdir(parents=True)
+    if ASSETS_DEST.exists():
+        shutil.rmtree(ASSETS_DEST)
+    if ASSETS_SOURCE.exists():
+        shutil.copytree(ASSETS_SOURCE, ASSETS_DEST)
+    renderer = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"], output_format="html5")
+    maps_count = 0
+    for source_path in files:
+        source = source_path.read_text(encoding="utf-8")
+        renderer.reset()
+        body = renderer.convert(source)
+        (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
+        maps_count += bool(coordinates(source))
+    print(f"Built {len(files)} standalone HTML card pages; {maps_count} card(s) have explicit decimal coordinates.")
+
+if __name__ == "__main__":
+    main()
