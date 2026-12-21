@@ -17,10 +17,10 @@ ASSETS_DEST = SITE / "assets"
 
 PAIR_RE = re.compile(
     r"(?<![\d.])(?P<lat>49\.\d{4,}|5[0-2]\.\d{4,})"
-    r"\s*[,;]\s*(?P<lon>2[3-7]\.\d{4,})(?![\d.])"
+    r"\s*[,;]\s*(?P<lon>2[3-7]\.\d{4,})(?!\d|\.\d)"
 )
 LABEL_RE = re.compile(
-    r"(?:координат|gps|wgs[\\s-]?84|широт|долгот|latitude|longitude|\\blat\\b|\\blon\\b|\\blng\\b)",
+    r"(?:координат|gps|wgs[\\s-]?84|широт|долгот|latitude|longitude|\\blat\\b|\\blon\\b|\\blng\\b|точк)",
     re.I,
 )
 APPROX_TERMS = (
@@ -41,29 +41,53 @@ def is_approximate_context(text: str) -> bool:
     return any(term in normalized for term in APPROX_TERMS)
 
 
-def coordinates(source: str) -> list[tuple[str, str]]:
-    # Evaluate the first substantive occurrence of each coordinate pair.
-    # A later bibliography repetition must not override a caveat in the
-    # description at the top of the card.
-    first: dict[tuple[str, str], re.Match[str]] = {}
+def coordinate_audit(source: str) -> list[dict[str, str | bool]]:
+    # Keep every occurrence of a coordinate pair. The first occurrence may
+    # use a word such as "point", while a later source citation explicitly
+    # calls it a coordinate; both may support the same source marker.
+    grouped: dict[tuple[str, str], list[re.Match[str]]] = {}
     for match in PAIR_RE.finditer(source):
         pair = (match.group("lat"), match.group("lon"))
-        if pair not in first:
-            first[pair] = match
+        grouped.setdefault(pair, []).append(match)
 
-    result: list[tuple[str, str]] = []
-    for (lat, lon), match in first.items():
-        before = source[max(0, match.start() - 260):match.start()]
-        after = source[match.end():match.end() + 700]
-        if not LABEL_RE.search(before):
-            continue
-        # Do not present village-centre or explicitly approximate/uncertain
-        # locations as exact archaeological coordinates.
-        if is_approximate_context(before + " " + after):
-            continue
-        if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
-            result.append((lat, lon))
-    return result[:8]
+    audit: list[dict[str, str | bool]] = []
+    for (lat, lon), mentions in grouped.items():
+        contexts: list[str] = []
+        has_label = False
+        for match in mentions:
+            before = source[max(0, match.start() - 260):match.start()]
+            after = source[match.end():match.end() + 700]
+            contexts.append(before + " " + after)
+            if LABEL_RE.search(before):
+                has_label = True
+
+        # A normal full stop after the longitude is sentence punctuation,
+        # not evidence that the numeric pair continues.
+        context = " ".join(contexts)
+        if not has_label:
+            reason = "no-coordinate-label"
+        elif is_approximate_context(context):
+            reason = "explicitly-approximate-or-unresolved"
+        elif not (49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5):
+            reason = "outside-project-coordinate-range"
+        else:
+            reason = "accepted-source-point"
+
+        audit.append({
+            "lat": lat,
+            "lon": lon,
+            "accepted": reason == "accepted-source-point",
+            "reason": reason,
+        })
+    return audit
+
+
+def coordinates(source: str) -> list[tuple[str, str]]:
+    return [
+        (str(item["lat"]), str(item["lon"]))
+        for item in coordinate_audit(source)
+        if item["accepted"]
+    ]
 
 def map_html(lat: str, lon: str, number: int) -> str:
     q = quote(f"{lat},{lon}", safe=",")
@@ -74,11 +98,11 @@ def map_html(lat: str, lon: str, number: int) -> str:
 <section class="map-panel">
   <div class="section-label">ГЕОГРАФИЧЕСКАЯ ПРИВЯЗКА</div>
   <h2>Точка по координатам из карточки{suffix}</h2>
-  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Гибридный слой · увеличение 14</span></p>
+  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Запрошен гибридный слой Google Maps · увеличение 14</span></p>
   <div class="map-frame"><iframe title="Google Maps {html.escape(lat)}, {html.escape(lon)}"
     src="{embed}" loading="lazy" allowfullscreen
     referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="map-footnote">Карта отображает координату, указанную в исходной карточке; она не подтверждает точность полевой локализации.</p>
+  <p class="map-footnote">Маркер показывает координатную точку из источника, но не контур памятки и не подтверждение геодезической точности. Гибридная подложка запрашивается через старый формат Google Maps; её отображение не гарантировано.</p>
   <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть эту точку в Google Maps ↗</a>
 </section>"""
 
@@ -147,17 +171,24 @@ def main() -> None:
         shutil.copytree(ASSETS_SOURCE, ASSETS_DEST)
     renderer = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"], output_format="html5")
     mapped_cards = []
+    audit_cards = []
     for source_path in files:
         source = source_path.read_text(encoding="utf-8")
         renderer.reset()
         body = renderer.convert(source)
         (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
-        coords = coordinates(source)
+        audit = coordinate_audit(source)
+        audit_cards.append((source_path.name, audit))
+        coords = [(str(item["lat"]), str(item["lon"])) for item in audit if item["accepted"]]
         if coords:
             mapped_cards.append((source_path.name, coords))
     print(f"Built {len(files)} standalone HTML card pages; {len(mapped_cards)} card(s) have explicit decimal coordinates.")
     for filename, coords in mapped_cards:
         print(f"MAP: {filename}: " + "; ".join(f"{lat}, {lon}" for lat, lon in coords))
+    for filename, audit in audit_cards:
+        for item in audit:
+            status = "MAP" if item["accepted"] else "SKIP"
+            print(f"COORD_AUDIT: {filename}: {item['lat']}, {item['lon']}: {status} ({item['reason']})")
 
 if __name__ == "__main__":
     main()
