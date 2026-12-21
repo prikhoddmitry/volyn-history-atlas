@@ -118,14 +118,18 @@ def main() -> None:
     if ASSETS_SOURCE.exists():
         shutil.copytree(ASSETS_SOURCE, ASSETS_DEST)
     renderer = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"], output_format="html5")
-    maps_count = 0
+    mapped_cards = []
     for source_path in files:
         source = source_path.read_text(encoding="utf-8")
         renderer.reset()
         body = renderer.convert(source)
         (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
-        maps_count += bool(coordinates(source))
-    print(f"Built {len(files)} standalone HTML card pages; {maps_count} card(s) have explicit decimal coordinates.")
+        coords = coordinates(source)
+        if coords:
+            mapped_cards.append((source_path.name, coords))
+    print(f"Built {len(files)} standalone HTML card pages; {len(mapped_cards)} card(s) have explicit decimal coordinates.")
+    for filename, coords in mapped_cards:
+        print(f"MAP: {filename}: " + "; ".join(f"{lat}, {lon}" for lat, lon in coords))
 
 if __name__ == "__main__":
     main()
