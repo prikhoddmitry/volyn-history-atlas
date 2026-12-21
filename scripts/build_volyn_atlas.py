@@ -26,26 +26,32 @@ LABEL_RE = re.compile(
 APPROX_RE = re.compile(
     r"(?:ориентировочн|приблизительн|примерно|только\\s+как\\s+ориентир|"
     r"координат\\w*\\s+насел[её]нн\\w*\\s+пункт|точк[ауи]\\s+сел[ао]|"
-    r"точная\\s+сверка.{0,100}не\\s+проведена|не\\s+локализован[ао]?)",
+    r"точная\\s+сверка.{0,150}не\\s+проведена|не\\s+локализован[ао]?)",
     re.I | re.S,
 )
 
 def coordinates(source: str) -> list[tuple[str, str]]:
+    # Evaluate the first substantive occurrence of each coordinate pair.
+    # A later bibliography repetition must not override a caveat in the
+    # description at the top of the card.
+    first: dict[tuple[str, str], re.Match[str]] = {}
+    for match in PAIR_RE.finditer(source):
+        pair = (match.group("lat"), match.group("lon"))
+        if pair not in first:
+            first[pair] = match
+
     result: list[tuple[str, str]] = []
-    for m in PAIR_RE.finditer(source):
-        before = source[max(0, m.start() - 220):m.start()]
-        after = source[m.end():m.end() + 260]
+    for (lat, lon), match in first.items():
+        before = source[max(0, match.start() - 260):match.start()]
+        after = source[match.end():match.end() + 700]
         if not LABEL_RE.search(before):
             continue
         # Do not present village-centre or explicitly approximate/uncertain
-        # points as precise archaeological coordinates.
+        # locations as exact archaeological coordinates.
         if APPROX_RE.search(before + " " + after):
             continue
-        lat, lon = m.group("lat"), m.group("lon")
         if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
-            pair = (lat, lon)
-            if pair not in result:
-                result.append(pair)
+            result.append((lat, lon))
     return result[:8]
 
 def map_html(lat: str, lon: str, number: int) -> str:
