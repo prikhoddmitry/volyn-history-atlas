@@ -20,17 +20,34 @@ PAIR_RE = re.compile(
     r"\s*[,;]\s*(?P<lon>2[3-7]\.\d{4,})(?![\d.])"
 )
 LABEL_RE = re.compile(
-    r"(?:координат|gps|wgs[\s-]?84|широт|долгот|latitude|longitude|\blat\b|\blon\b|\blng\b)",
+    r"(?:координат|gps|wgs[\\s-]?84|широт|долгот|latitude|longitude|\\blat\\b|\\blon\\b|\\blng\\b)",
     re.I,
+)
+APPROX_RE = re.compile(
+    r"(?:ориентировочн|приблизительн|примерно|только\\s+как\\s+ориентир|"
+    r"координат\\w*\\s+насел[её]нн\\w*\\s+пункт|точк[ауи]\\s+сел[ао]|"
+    r"точная\\s+сверка.{0,100}не\\s+проведена|не\\s+локализован[ао]?)",
+    re.I | re.S,
 )
 
 def coordinates(source: str) -> list[tuple[str, str]]:
     result: list[tuple[str, str]] = []
     for m in PAIR_RE.finditer(source):
         before = source[max(0, m.start() - 220):m.start()]
+        after = source[m.end():m.end() + 260]
         if not LABEL_RE.search(before):
             continue
+        # Do not present village-centre or explicitly approximate/uncertain
+        # points as precise archaeological coordinates.
+        if APPROX_RE.search(before + " " + after):
+            continue
         lat, lon = m.group("lat"), m.group("lon")
+        if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
+            pair = (lat, lon)
+            if pair not in result:
+                result.append(pair)
+    return result[:8]
+
         if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
             pair = (lat, lon)
             if pair not in result:
