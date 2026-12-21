@@ -23,12 +23,23 @@ LABEL_RE = re.compile(
     r"(?:координат|gps|wgs[\\s-]?84|широт|долгот|latitude|longitude|\\blat\\b|\\blon\\b|\\blng\\b)",
     re.I,
 )
-APPROX_RE = re.compile(
-    r"(?:ориентировочн|приблизительн|примерно|только\\s+как\\s+ориентир|"
-    r"координат\\w*\\s+насел[её]нн\\w*\\s+пункт|точк[ауи]\\s+сел[ао]|"
-    r"точная\\s+сверка.{0,150}не\\s+проведена|не\\s+локализован[ао]?)",
-    re.I | re.S,
+APPROX_TERMS = (
+    "ориентировочн",
+    "приблизительн",
+    "примерно",
+    "только как ориентир",
+    "координата населённого пункта",
+    "координата населенного пункта",
+    "координаты населённого пункта",
+    "координаты населенного пункта",
+    "точка села",
+    "точная сверка паспорта и координат не проведена",
 )
+
+def is_approximate_context(text: str) -> bool:
+    normalized = " ".join(text.casefold().split())
+    return any(term in normalized for term in APPROX_TERMS)
+
 
 def coordinates(source: str) -> list[tuple[str, str]]:
     # Evaluate the first substantive occurrence of each coordinate pair.
@@ -48,7 +59,7 @@ def coordinates(source: str) -> list[tuple[str, str]]:
             continue
         # Do not present village-centre or explicitly approximate/uncertain
         # locations as exact archaeological coordinates.
-        if APPROX_RE.search(before + " " + after):
+        if is_approximate_context(before + " " + after):
             continue
         if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
             result.append((lat, lon))
