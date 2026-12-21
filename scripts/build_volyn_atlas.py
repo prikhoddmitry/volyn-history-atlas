@@ -114,7 +114,7 @@ def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, lis
     their GitHub source so the deployed site does not resolve them under
     /atlas/cards/ as nonexistent public pages.
     """
-    href_re = re.compile(r"(?P<prefix>\\bhref=[\\"'])(?P<url>[^\\"']+)(?P<suffix>[\\"'])")
+    href_re = re.compile(r"""(?P<prefix>\bhref=["'])(?P<url>[^"']+)(?P<suffix>["'])""")
     rewrites: list[tuple[str, str]] = []
     broken: list[str] = []
 
