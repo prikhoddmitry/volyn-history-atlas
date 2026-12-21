@@ -8,6 +8,64 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import markdown
 
+# Editorial metadata used to manage the research project is kept in source
+# Markdown but omitted from public HTML cards.
+TECHNICAL_LABELS = (
+    r"рабочий код(?: проекта| проєкту)?",
+    r"робочий код(?: проєкту)?",
+    r"внутренний код(?: проекта)?",
+    r"внутрішній код(?: проєкту)?",
+    r"код карточки",
+    r"код картки",
+    r"тип карточки",
+    r"тип картки",
+    r"уровень карточки",
+    r"рівень картки",
+    r"в рамках проекта",
+    r"у рамках проєкту",
+    r"основной хронологический статус проекта",
+    r"основний хронологічний статус проєкту",
+    r"датировка в рамках проекта",
+    r"датування в межах проєкту",
+    r"основная датировка проекта",
+    r"основна датировка проєкту",
+    r"хронологический статус проекта",
+    r"хронологічний статус проєкту",
+    r"проектный период",
+    r"період у межах проєкту",
+)
+TECHNICAL_LABEL_PATTERN = "|".join(f"(?:{label})" for label in TECHNICAL_LABELS)
+TECHNICAL_FIELD_RE = re.compile(
+    r"<strong>\s*(?P<label>" + TECHNICAL_LABEL_PATTERN +
+    r")\s*:?\s*</strong>(?:(?!<strong\b|</p>).)*?(?:<br\s*/?>)?",
+    re.I | re.S,
+)
+TECHNICAL_SECTION_RE = re.compile(
+    r"<h2\b[^>]*>\s*(?:Хронологический статус в проекте|"
+    r"Хронологічний статус у проєкті|Внутренние технические заметки|"
+    r"Внутрішні технічні нотатки|Редакторские заметки|Редакторські нотатки)"
+    r"\s*</h2>.*?(?=<h2\b|$)",
+    re.I | re.S,
+)
+
+
+def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
+    """Remove project-management metadata from public HTML, not from sources."""
+    removed: list[str] = []
+
+    def remove_field(match: re.Match[str]) -> str:
+        removed.append(match.group("label"))
+        return ""
+
+    body = TECHNICAL_FIELD_RE.sub(remove_field, body)
+    body = TECHNICAL_SECTION_RE.sub("", body)
+    # Clean empty paragraphs and line breaks left where a metadata field lived.
+    body = re.sub(r"<p>\s*(?:<br\s*/?>\s*)+</p>", "", body, flags=re.I)
+    body = re.sub(r"(<p>)\s*(?:<br\s*/?>\s*)+", r"\1", body, flags=re.I)
+    body = re.sub(r"(?:<br\s*/?>\s*)+</p>", "</p>", body, flags=re.I)
+    return body, removed
+
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "projects/volyn-history/objects"
 SITE = ROOT / "docs/atlas"
@@ -96,14 +154,14 @@ def map_html(lat: str, lon: str, number: int) -> str:
     suffix = f" · {number}" if number > 1 else ""
     return f"""
 <section class="map-panel">
-  <div class="section-label">ГЕОГРАФИЧЕСКАЯ ПРИВЯЗКА</div>
-  <h2>Точка вторичного цифрового источника{suffix}</h2>
-  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Атлас пам’яток України · запрошен гибридный слой · увеличение 14</span></p>
-  <div class="map-frame"><iframe title="Google Maps {html.escape(lat)}, {html.escape(lon)}"
+  <div class="section-label">КАРТА РАСПОЛОЖЕНИЯ</div>
+  <h2>Местоположение{suffix}</h2>
+  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Координатная точка по Атласу памяток Украины</span></p>
+  <div class="map-frame"><iframe title="Карта расположения {html.escape(lat)}, {html.escape(lon)}"
     src="{embed}" loading="lazy" allowfullscreen
     referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="map-footnote">Маркер воспроизводит точку из вторичной цифровой карточки Атласа памяток Украины. Он не задаёт контур памятки и не подтверждает геодезическую точность или локализацию по полевому паспорту. Гибридная подложка запрашивается через старый формат Google Maps; её отображение не гарантировано.</p>
-  <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть эту точку в Google Maps ↗</a>
+  <p class="map-footnote">Показана точка из вторичного цифрового источника. Она служит ориентиром и не подтверждает точные границы или геодезическое положение памятника.</p>
+  <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть карту ↗</a>
 </section>"""
 
 def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, list[tuple[str, str]], list[str]]:
@@ -159,7 +217,6 @@ def page(source_path: Path, source: str, body: str) -> str:
     match = re.search(r"(?m)^#\s+(.+?)\s*$", source)
     title = html.escape(match.group(1).strip() if match else source_path.stem.replace("-", " ").title())
     maps = "".join(map_html(lat, lon, i + 1) for i, (lat, lon) in enumerate(coordinates(source)))
-    source_url = "https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/" + quote(source_path.name)
     return f"""<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -193,16 +250,12 @@ a{{color:#245b55;text-underline-offset:3px}}
 .map-frame{{width:100%;height:430px;border-radius:8px;overflow:hidden;background:#e5e8e1}}
 .map-frame iframe{{display:block;width:100%;height:100%;border:0}}
 .map-footnote,.map-open{{font-size:12px}}.map-footnote{{color:var(--muted);margin:9px 0 5px!important}}.map-open{{font-weight:650}}
-.site-foot{{max-width:1120px;margin:15px auto 0;padding:0 18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}}
-.source-link{{color:var(--muted)}}
 @media(max-width:650px){{.wrap{{margin:13px auto 35px;padding:0 9px}}.card{{padding:17px 15px}}.map-frame{{height:340px}}.card-content h1{{font-size:29px}}}}
-@media print{{body{{background:white}}.site-head{{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}}.site-head a,.site-name{{color:#333}}.wrap{{margin:0 auto;padding:0}}.card{{border:0;box-shadow:none;padding:0}}.map-frame{{height:330px}}.map-panel{{break-inside:avoid}}.site-foot{{display:none}}}}
+@media print{{body{{background:white}}.site-head{{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}}.site-head a,.site-name{{color:#333}}.wrap{{margin:0 auto;padding:0}}.card{{border:0;box-shadow:none;padding:0}}.map-frame{{height:330px}}.map-panel{{break-inside:avoid}}}}
 </style></head>
 <body>
-<header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Геоисторический атлас Волыни · Карточка объекта</div></header>
+<header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Геоисторический атлас Волыни</div></header>
 <main class="wrap"><article class="card">{maps}<div class="card-content">{body}</div></article></main>
-<footer class="site-foot"><span>Исходная карточка хранится в проекте и доступна для редакторской проверки.</span>
-<a class="source-link" href="{source_url}" target="_blank" rel="noopener">Исходный Markdown в GitHub ↗</a></footer>
 </body></html>"""
 
 def main() -> None:
@@ -223,11 +276,14 @@ def main() -> None:
     audit_cards = []
     rewritten_links = []
     broken_local_links = []
+    removed_technical_fields = []
     for source_path in files:
         source = source_path.read_text(encoding="utf-8")
         renderer.reset()
         body = renderer.convert(source)
         body, rewrites, broken = rewrite_local_markdown_links(body, source_path)
+        body, removed = strip_technical_metadata(body)
+        removed_technical_fields.extend((source_path.name, label) for label in removed)
         rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
         broken_local_links.extend((source_path.name, link) for link in broken)
         (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
@@ -239,6 +295,9 @@ def main() -> None:
     print(f"Built {len(files)} standalone HTML card pages; {len(mapped_cards)} card(s) have explicit decimal coordinates.")
     for filename, coords in mapped_cards:
         print(f"MAP: {filename}: " + "; ".join(f"{lat}, {lon}" for lat, lon in coords))
+    print(f"Removed {len(removed_technical_fields)} project-management metadata field(s) from public HTML cards.")
+    for filename, label in removed_technical_fields:
+        print(f"HTML_METADATA_REMOVED: {filename}: {label}")
     print(f"Rewrote {len(rewritten_links)} local Markdown link(s) for the published HTML site.")
     for filename, old, new in rewritten_links:
         print(f"LINK_REWRITE: {filename}: {old} -> {new}")
