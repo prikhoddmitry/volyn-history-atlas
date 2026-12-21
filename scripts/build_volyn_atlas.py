@@ -48,12 +48,6 @@ def coordinates(source: str) -> list[tuple[str, str]]:
                 result.append(pair)
     return result[:8]
 
-        if 49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5:
-            pair = (lat, lon)
-            if pair not in result:
-                result.append(pair)
-    return result[:8]
-
 def map_html(lat: str, lon: str, number: int) -> str:
     q = quote(f"{lat},{lon}", safe=",")
     embed = f"https://maps.google.com/maps?q={q}&t=h&z=14&output=embed"
