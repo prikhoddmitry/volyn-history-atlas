@@ -1,39 +1,899 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Геоисторический атлас Волыни</title><style>
-:root{--ink:#1d2933;--muted:#60717d;--paper:#f4f1e8;--panel:#fffdf7;--line:#d8d2c3;--accent:#245b55;--soft:#e7eee8}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--accent)}header{background:#1e3738;color:#f5f2e9;padding:30px clamp(18px,4vw,56px);border-bottom:5px solid #c27d43}.kicker{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#c5d5ca}h1{font:500 clamp(2rem,4vw,3.8rem)/1.04 Georgia,serif;margin:12px 0}header p{max-width:900px;color:#dce6df}.pill{display:inline-block;border:1px solid #ffffff44;border-radius:20px;padding:4px 11px;font-size:.78rem;margin:3px}.layout{display:grid;grid-template-columns:270px 1fr;gap:20px;max-width:1550px;margin:20px auto;padding:0 18px}nav,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}nav{position:sticky;top:10px;height:max-content;max-height:90vh;overflow:auto}nav button{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px;cursor:pointer}nav button:hover{background:var(--soft);border-left-color:var(--accent)}main{min-width:0}.toolbar{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;margin-bottom:12px}input,select,.action{border:1px solid var(--line);border-radius:8px;padding:9px;background:white;font:inherit}.action{cursor:pointer}.primary{background:var(--accent);color:white}.filters{display:flex;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--muted);margin:10px 0 15px}.notice{background:#f7ead9;border-left:4px solid #c27d43;padding:12px;margin:12px 0;border-radius:6px;color:#604a30}.region{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 17px}.region-head{padding:15px 18px;background:#e8eee8}.region-head h2{font:500 1.5rem Georgia,serif;margin:0}.region-head p{margin:5px 0 0;color:var(--muted);font-size:.88rem}.micro{padding:13px 16px;border-top:1px solid #e8e3d8}.micro h3{margin:0;color:#284f4b}.micro>p{margin:2px 0 9px;color:var(--muted);font-size:.81rem}.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.place{border:1px solid var(--line);border-radius:9px;background:white;padding:10px;text-align:left;cursor:pointer}.place:hover{border-color:var(--accent)}.place strong{display:block}.place small{display:block;color:var(--muted);font-size:.77rem;margin-top:3px}.count,.badge{display:inline-block;border-radius:20px;padding:2px 7px;background:var(--soft);font-size:.69rem;color:#355b51;margin-top:6px}.badge.warn{background:#f6e8d6;color:#81542b}.badge.grey{background:#ecebe6;color:#60645d}.panel{margin-top:15px}.panel h2{font:500 1.7rem Georgia,serif;margin:5px 0}.meta-grid,.objects,.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}.meta,.object,.map{border:1px solid var(--line);border-radius:8px;padding:10px;background:white}.meta b{display:block;font-size:.7rem;color:var(--muted)}.object{cursor:pointer;text-align:left}.object strong,.object small{display:block}.object small{font-size:.73rem;color:var(--muted);overflow-wrap:anywhere}.map img{width:100%;height:auto;max-height:260px;object-fit:contain}.map figcaption{font-size:.77rem;color:var(--muted)}.empty{border:1px dashed var(--line);padding:16px;color:var(--muted)}.small{font-size:.82rem;color:var(--muted)}footer{max-width:1500px;margin:auto;padding:20px;color:var(--muted);font-size:.8rem}.hidden{display:none!important}@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}@media print{body{background:white;font-size:10pt}header{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}header p,.kicker,.pill{color:#333}.layout{display:block;margin:0;padding:0}nav,.toolbar,.filters,.action{display:none!important}.region,.panel{break-inside:avoid;box-shadow:none}.region-head{background:#eee}.places{grid-template-columns:repeat(3,1fr)}a{color:#111;text-decoration:none}}
-</style></head><body>
-<header><div class="kicker">Цифровой исследовательский проект · историческая Волынь</div><h1>Геоисторический атлас Волыни</h1><p>Историко-географический микрорегион → населённый пункт → памятки и локальности → исходная исследовательская карточка.</p><span class="pill">Рабочая редакция · 20.12.2026</span><span class="pill" id="total">Загрузка списка карточек…</span><span class="pill">Источниковые карты</span></header>
-<div class="layout"><nav><h3>Микрорегионы</h3><p class="small">Группировка по историческим связям, речным бассейнам и исследовательскому охвату, а не по предполагаемым административным границам.</p><div id="nav"></div><button id="all">Все ареалы</button><button id="unassigned">Карточки без точной привязки</button></nav>
-<main><div class="toolbar"><input id="q" type="search" placeholder="Поиск по названию, урочищу или карточке"><select id="type"><option value="all">Все типы</option><option value="arch">Археологические объекты</option><option value="history">Исторические записи</option><option value="candidate">Кандидаты</option></select><select id="area"><option value="all">Все ареалы</option></select><button class="action primary" id="print">Печать / PDF</button></div>
-<div class="filters"><label><input id="mapsOnly" type="checkbox"> Только с картографией</label><label><input id="historicOnly" type="checkbox"> Только с исторической карточкой поселения</label><span id="shown"></span></div>
-<div class="notice"><b>Важно.</b> Наличие исторической карточки не доказывает наличие археологической памятки. Кандидаты, исторические локальности, государственные учётные объекты и документально подтверждённые памятники имеют разный статус. Карты показываются только тогда, когда источник уже встроен в исходную карточку. Неизвестные границы и локализации не дорисовываются.</div>
-<div id="regions"></div><section class="panel" id="unassignedPanel"><h2>Карточки без точной привязки</h2><p class="small">Неустановленные отношения между объектом и современным населённым пунктом оставлены открытыми.</p><div id="leftovers" class="objects"></div></section>
-<section class="panel hidden" id="detail"><div id="detailContent"></div></section></main></div>
-<footer>Атлас читает список файлов непосредственно из каталога GitHub и загружает полный Markdown только при открытии карточки. Обзорная схема не считается планом конкретной памятки. Если локальный картографический растр не встроен, это обозначает незакрытый вопрос, а не отсутствие археологического материала.<div id="status" class="small"></div></footer>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Геоисторический атлас Волыни: каталог археологических и исторических карточек по микрорегионам и населённым пунктам.">
+<title>Геоисторический атлас Волыни</title>
+<style>
+:root{--ink:#1d2b2c;--muted:#6b7774;--paper:#f2f0e8;--panel:#fffefa;--line:#dedbcf;--green:#244f49;--green2:#e8efea;--gold:#bd8050;--shadow:0 10px 28px rgba(34,48,42,.055)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.top{background:#1d3938;color:#f6f3eb;padding:34px max(24px,calc((100vw - 1500px)/2));border-bottom:5px solid var(--gold)}
+.kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#b9cec4;font-weight:700}
+h1{font:500 clamp(31px,4vw,48px)/1.08 Georgia,serif;letter-spacing:-.02em;margin:10px 0}
+.top-sub{max-width:780px;color:#d4dfd8;margin:0;font-size:15px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid #ffffff35;border-radius:20px;padding:5px 12px;font-size:12px;color:#e3e9e3}
+.shell{max-width:1540px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:292px minmax(0,1fr);gap:20px;align-items:start}
+.sidebar{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.side-title{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.side-title strong{font:500 21px Georgia,serif}
+.side-title small{font-size:11px;color:var(--muted)}
+.search{display:block;margin:0 0 14px}
+.search input{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:#fff;font:inherit;font-size:13px;outline:none}
+.search input:focus{border-color:var(--green);box-shadow:0 0 0 3px #244f4915}
+.search-help{font-size:11px;color:var(--muted);margin:-7px 0 14px}
+.nav-region{border-top:1px solid #eeece4;padding:9px 0}
+.nav-region:first-child{border-top:0}
+.nav-region-link{display:flex;gap:10px;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;font-size:13px}
+.nav-region-link:hover,.nav-place:hover{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.nav-region-link small{font-weight:500;color:var(--muted);white-space:nowrap;font-size:10px}
+.nav-region details{margin:5px 0 0 2px}
+.nav-region summary{font-size:11px;color:var(--muted);cursor:pointer;padding:3px 0;list-style-position:inside}
+.nav-micro{padding:6px 0 3px 8px}
+.nav-micro-title{color:#8a7461;font-size:10px;font-weight:700;letter-spacing:.035em;margin:0 0 4px}
+.nav-place{display:block;text-decoration:none;font-size:12px;padding:3px 5px;border-radius:4px;color:#42524e}
+main{min-width:0}
+.intro-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.intro-panel h2{font:500 24px Georgia,serif;margin:0 0 6px}
+.intro-panel p{margin:0;color:var(--muted);font-size:13px;max-width:850px}
+.direct-note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--gold);background:#f8f2e9;border-radius:0 7px 7px 0;color:#68533d;font-size:12px}
+.region-section{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:16px}
+.region-heading{padding:17px 20px 16px;background:#e8eee8;border-bottom:1px solid var(--line)}
+.region-kicker{font-size:10px;letter-spacing:.15em;font-weight:800;color:#71857b}
+.region-heading h2{font:500 26px/1.15 Georgia,serif;margin:4px 0}
+.region-heading p{margin:0;color:#66736d;font-size:12px}
+.micro-section{padding:14px 18px 17px;border-top:1px solid #eeece4}
+.micro-section:first-of-type{border-top:0}
+.micro-heading{font:500 18px Georgia,serif;color:#315b51;margin:0 0 4px}
+.micro-note{font-size:11px;color:var(--muted);margin:0 0 10px}
+.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:9px}
+.place-card{border:1px solid #e8e5dc;border-radius:9px;background:#fff;padding:10px 11px;min-width:0;scroll-margin-top:16px}
+.place-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.place-heading h4{font-size:13px;margin:0;font-weight:700}
+.place-count{font-size:10px;color:#7a8580;white-space:nowrap}
+.card-links{display:grid;gap:5px}
+.card-link{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #edf0eb;border-radius:6px;padding:6px 7px;background:#fbfcf9;min-width:0;transition:border-color .15s,background .15s}
+.card-link:hover{border-color:#9bb3a6;background:#f3f8f4}
+.card-mark{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:5px;background:var(--green2);color:var(--green);font-size:10px;font-weight:800}
+.card-link-text{min-width:0;flex:1}
+.card-link-text strong{display:block;font-size:11px;font-weight:700;color:#284f47}
+.card-link-text small{display:block;color:#8a918c;font-size:9px;overflow-wrap:anywhere;line-height:1.3}
+.card-arrow{color:#9a805e;font-size:15px}
+.no-card{padding:6px 7px;color:#9a9488;font-size:11px;font-style:italic}
+.empty{display:none;background:var(--panel);border:1px dashed var(--line);padding:24px;text-align:center;border-radius:12px;color:var(--muted)}
+footer{max-width:1500px;margin:0 auto;padding:5px 20px 28px;color:var(--muted);font-size:11px}
+footer a{color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:980px){.shell{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.nav-region details[open] .nav-micro{display:inline-block;vertical-align:top;width:49%}}
+@media(max-width:560px){.top{padding:25px 19px}.shell{padding:0 10px;margin:12px auto;gap:12px}.sidebar{padding:13px}.intro-panel{padding:16px}.place-grid{grid-template-columns:1fr}.nav-region details[open] .nav-micro{width:100%}.region-heading{padding:15px}.micro-section{padding:13px}}
+@media print{body{background:white}.top{background:white;color:#111;padding:12px 0;border-bottom:1px solid #777}.top-sub,.kicker,.stat{color:#333}.shell{display:block;margin:0;padding:0}.sidebar,.search,.search-help,.intro-panel,.direct-note,footer{display:none!important}.region-section,.place-card{break-inside:avoid;box-shadow:none}.region-heading{background:#eee}.card-link{color:#111}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="kicker">Цифровой исследовательский проект · историческая Волынь</div>
+  <h1>Геоисторический атлас Волыни</h1>
+  <p class="top-sub">Навигация по историко-географическим ареалам, населённым пунктам и археологическим локальностям.</p>
+  <div class="stats"><span class="stat">5 ареалов</span><span class="stat">61 населённых пунктов и локальностей</span><span class="stat">139 исходных карточек</span></div>
+</header>
+<div class="shell">
+  <aside class="sidebar" aria-label="Навигация по атласу">
+    <div class="side-title"><strong>Содержание</strong><small>меню атласа</small></div>
+    <label class="search"><input id="search" type="search" placeholder="Поиск по названию или карточке" autocomplete="off"></label>
+    <p class="search-help">Поиск по населённым пунктам, локальностям и именам файлов.</p>
+    <nav id="menu"><div class="nav-region" data-region-menu="stubla">
+    <a class="nav-region-link" href="#region-stubla"><span>Пересопницко-Стублянский ареал</span><small>9 пунктов</small></a>
+    <details open><summary>Населённые пункты</summary><div class="nav-micro"><div class="nav-micro-title">Пересопница и Пастівник</div><a class="nav-place" href="#place-stubla-0-0" data-search="пересопница пастівник шпихлір замостя мигор peresopnytsia-detynets-shpykhliar.md peresopnytsia-okolny-horod.md peresopnytsia-myhor-posad.md peresopnytsia-pastivnyk-settlement-1.md peresopnytsia-pastivnyk-central-cemetery.md peresopnytsia-pastivnyk-north-cemetery.md peresopnytsia-village-slab-burials-unlocated.md peresopnytsia-south-omelyanivka-settlement-2014.md peresopnytsia-zamostia-left-bank-posad.md peresopnytsia-zhukiv-ostrivets-settlement.md peresopnytsia-north-outskirts-map-point-6.md">Пересопница</a><a class="nav-place" href="#place-stubla-0-1" data-search="білів  biliv-hillfort-1.md">Білів</a><a class="nav-place" href="#place-stubla-0-2" data-search="старожуків  starozhukiv-settlement-1.md starozhukiv-kurgan-cemetery-1.md">Старожуків</a><a class="nav-place" href="#place-stubla-0-3" data-search="новожуків / историческая искра искра жуков novozhukiv-zhukiv-hillfort-and-castle.md">Новожуків / историческая Искра</a><a class="nav-place" href="#place-stubla-0-4" data-search="шпаків  shpakiv-hillfort-candidate.md">Шпаків</a><a class="nav-place" href="#place-stubla-0-5" data-search="лукарівка  lukarivka-hillfort-candidate.md">Лукарівка</a><a class="nav-place" href="#place-stubla-0-6" data-search="милостів  milostiv-multilayer-settlement-680-rv.md">Милостів</a><a class="nav-place" href="#place-stubla-0-7" data-search="заріцьк  zaritsk-hillfort-and-settlement-678-rv.md">Заріцьк</a><a class="nav-place" href="#place-stubla-0-8" data-search="сухівці  sukhivtsi-1.md">Сухівці</a></div></details>
+  </div><div class="nav-region" data-region-menu="klevan">
+    <a class="nav-region-link" href="#region-klevan"><span>Клеванская округа</span><small>13 пунктов</small></a>
+    <details ><summary>Населённые пункты</summary><div class="nav-micro"><div class="nav-micro-title">Клевань и ближайшая округа</div><a class="nav-place" href="#place-klevan-0-0" data-search="клевань  klevan-settlement-castle-old-town-1.md">Клевань</a><a class="nav-place" href="#place-klevan-0-1" data-search="бронники  bronniki-historical-settlement.md bronniki-historical-settlement.md">Бронники</a><a class="nav-place" href="#place-klevan-0-2" data-search="дерев&#39;яне  dereviane-historical-settlement.md dereviane-roman-necropolis.md">Дерев&#39;яне</a><a class="nav-place" href="#place-klevan-0-3" data-search="олишва / олешва  olyshva-historical-settlement.md olyshva-historical-settlement.md">Олишва / Олешва</a><a class="nav-place" href="#place-klevan-0-4" data-search="руда-красна  ruda-krasna-historical-settlement.md ruda-krasna-historical-settlement.md">Руда-Красна</a><a class="nav-place" href="#place-klevan-0-5" data-search="старий став / новостав у клевані  staryi-stav-historical-locality.md staryi-stav-historical-locality.md">Старий Став / Новостав у Клевані</a><a class="nav-place" href="#place-klevan-0-6" data-search="суськ  susk-historical-settlement.md susk-historical-settlement.md">Суськ</a><a class="nav-place" href="#place-klevan-0-7" data-search="грабів  hrabiv-hillfort-1.md hrabiv-kurgan-necropolis-1.md">Грабів</a><a class="nav-place" href="#place-klevan-0-8" data-search="оржів  orzhiv-obaryvshchyna-1.md">Оржів</a><a class="nav-place" href="#place-klevan-0-9" data-search="сморжів  smorzhiv-settlement-1.md">Сморжів</a><a class="nav-place" href="#place-klevan-0-10" data-search="зоря ">Зоря</a><a class="nav-place" href="#place-klevan-0-11" data-search="голишів (ровненская область)  golishiv-multilayer-settlement-704-rv.md">Голишів (Ровненская область)</a><a class="nav-place" href="#place-klevan-0-12" data-search="диків диков 706-рв 707-рв глинище dykiv-early-iron-settlement-1.md dykiv-hlynyshche-settlement-1.md">Диків</a></div></details>
+  </div><div class="nav-region" data-region-menu="derazhne">
+    <a class="nav-region-link" href="#region-derazhne"><span>Деражненская округа</span><small>15 пунктов</small></a>
+    <details ><summary>Населённые пункты</summary><div class="nav-micro"><div class="nav-micro-title">Деражне — Бичаль — Дюксин — Жобрин</div><a class="nav-place" href="#place-derazhne-0-0" data-search="деражне  derazhne-early-iron-settlement-1.md">Деражне</a><a class="nav-place" href="#place-derazhne-0-1" data-search="бичаль / бечаль  bechal-hillfort-zamchysko-669-rv.md bechal-hillfort-horodyshche-670-rv.md bechal-settlement-west-of-zamchysko.md">Бичаль / Бечаль</a><a class="nav-place" href="#place-derazhne-0-2" data-search="дюксин  duksyn-luka-settlement-672-rv.md duksyn-khreshchivka.md">Дюксин</a><a class="nav-place" href="#place-derazhne-0-3" data-search="жобрин  zhobryn-historical-settlement.md zhobryn-historical-settlement.md">Жобрин</a><a class="nav-place" href="#place-derazhne-0-4" data-search="постійне / постойне  postiine-historical-settlement.md postiine-historical-settlement.md">Постійне / Постойне</a><a class="nav-place" href="#place-derazhne-0-5" data-search="жильжа  zhylzha-historical-settlement.md zhylzha-historical-settlement.md">Жильжа</a><a class="nav-place" href="#place-derazhne-0-6" data-search="чудви  chudvy-historical-locality.md chudvy-historical-locality.md">Чудви</a><a class="nav-place" href="#place-derazhne-0-7" data-search="углище / угличі  uhlishche-historical-settlement.md uhlishche-historical-settlement.md">Углище / Угличі</a><a class="nav-place" href="#place-derazhne-0-8" data-search="скреготівка  skregotivka-historical-locality.md skregotivka-historical-locality.md">Скреготівка</a><a class="nav-place" href="#place-derazhne-0-9" data-search="круги круговище krugy-historical-settlement.md krugy-st-michael-monastery-candidate.md">Круги</a><a class="nav-place" href="#place-derazhne-0-10" data-search="чорна (исторический топоним)  chornensky-spaso-preobrazhensky-monastery.md">Чорна (исторический топоним)</a><a class="nav-place" href="#place-derazhne-0-11" data-search="злазне  zlazne-hillfort-settlement-645-rv.md">Злазне</a><a class="nav-place" href="#place-derazhne-0-12" data-search="базальтове  bazaltove-settlement-643-rv.md">Базальтове</a><a class="nav-place" href="#place-derazhne-0-13" data-search="звіздівка  zvizdivka-historical-locality.md zvizdivka-historical-locality.md">Звіздівка</a><a class="nav-place" href="#place-derazhne-0-14" data-search="корчин  korchyn-historical-settlement-horyn.md korchyn-historical-settlement-horyn.md">Корчин</a></div></details>
+  </div><div class="nav-region" data-region-menu="olyka">
+    <a class="nav-region-link" href="#region-olyka"><span>Олицкая округа</span><small>4 пунктов</small></a>
+    <details ><summary>Населённые пункты</summary><div class="nav-micro"><div class="nav-micro-title">Олика и ближайшие поселения</div><a class="nav-place" href="#place-olyka-0-0" data-search="олика  olyka-1-tersky.md olyka-2.md olyka-3.md olyka-4.md olyka-5.md olyka-6.md olyka-7.md olyka-radzwill-castle-cultural-layer-2017.md">Олика</a><a class="nav-place" href="#place-olyka-0-1" data-search="залісоче  zalisoche-1.md zalisoche-2.md zalisoche-3.md zalisoche-urban-earthworks.md zalisoche-lutsk-gate.md zalisoche-stritensky-church.md zalisoche-stritensky-belltower.md">Залісоче</a><a class="nav-place" href="#place-olyka-0-2" data-search="хоролупи  khorolupy-hillfort-and-bishop-castle.md">Хоролупи</a><a class="nav-place" href="#place-olyka-0-3" data-search="жорнище золота гірка курган возле церкви zhornyshche-1.md zhornyshche-2.md">Жорнище</a></div></details>
+  </div><div class="nav-region" data-region-menu="tsuman">
+    <a class="nav-region-link" href="#region-tsuman"><span>Цуманская округа</span><small>20 пунктов</small></a>
+    <details ><summary>Населённые пункты</summary><div class="nav-micro"><div class="nav-micro-title">Осенище и Чемеринский поселенческий комплекс</div><a class="nav-place" href="#place-tsuman-0-0" data-search="чемерин  chemerin-1.md chemerin-2.md chemerin-3.md chemerin-4.md chemerin-5.md chemerin-6.md chemerin-7.md chemerin-8.md">Чемерин</a><a class="nav-place" href="#place-tsuman-0-1" data-search="дідичі  didychi-1.md didychi-2.md didychi-3.md didychi-4.md">Дідичі</a><a class="nav-place" href="#place-tsuman-0-2" data-search="дерно  derno-1.md derno-hillfort-antonovich.md">Дерно</a><a class="nav-place" href="#place-tsuman-0-3" data-search="берестяни  berestiane-archaeological-complex.md berestiane-cat-01-kurgan-undated.md berestiane-cat-02-kurgan-prydizhe.md berestiane-cat-03-settlement-sermen.md berestiane-cat-04-kurgan-maidan.md berestiane-cat-06-settlement-nw-edge.md berestiane-cat-07-kurgan-korosno.md berestiane-cat-08-kurgan-sermen.md berestiane-cat-09-settlement-bohuslavka.md berestiane-cat-10-kurgan-holovy.md">Берестяни</a><a class="nav-place" href="#place-tsuman-0-4" data-search="водиради / одеради  vodyrady-oderady-historical-locality.md oderady-1.md oderady-1-square-hillfort.md oderady-1-round-hillfort.md oderady-2.md oderady-3.md oderady-barrow-2017.md">Водиради / Одеради</a><a class="nav-place" href="#place-tsuman-0-5" data-search="ставок  stavok-1.md stavok-barrow-2017.md stavok-vyhadjanka-2017.md">Ставок</a><a class="nav-place" href="#place-tsuman-0-6" data-search="покащів  pokashiv-1.md pokashiv-2.md pokashiv-hillfort-svyata-krynytsia.md">Покащів</a><a class="nav-place" href="#place-tsuman-0-7" data-search="хром&#39;яків  khromyakiv-1.md khromyakiv-2.md khromyakiv-kurgan-1.md">Хром&#39;яків</a><a class="nav-place" href="#place-tsuman-0-8" data-search="певжа  pevzha-1.md pevzha-2.md">Певжа</a><a class="nav-place" href="#place-tsuman-0-9" data-search="пісників / посників  pisnykiv-1.md pysnykiv-1.md posnykiv-corded-ware.md">Пісників / Посників</a><a class="nav-place" href="#place-tsuman-0-10" data-search="пітушків  pitushkiv-1.md pitushkiv-2.md">Пітушків</a><a class="nav-place" href="#place-tsuman-0-11" data-search="мително  mytelno-1.md mytelno-2.md mytelno-3.md mytelno-4.md">Мително</a><a class="nav-place" href="#place-tsuman-0-12" data-search="яківці  yakivtsi-1.md yakivtsi-2.md yakivtsi-3.md">Яківці</a><a class="nav-place" href="#place-tsuman-0-13" data-search="цумань  tsuman-1.md tsuman-2.md tsuman-3.md tsuman-4.md">Цумань</a><a class="nav-place" href="#place-tsuman-0-14" data-search="сільники / сильно (современное сопоставление: сильне) олицкая волость радзивиллы обмен 1555 silne-silnyky-historical-locality.md silne-silnyky-historical-locality.md">Сільники / Сильно (современное сопоставление: Сильне)</a></div><div class="nav-micro"><div class="nav-micro-title">Путиловка и смежные долины</div><a class="nav-place" href="#place-tsuman-1-0" data-search="дубище (олицко-путиловский контекст)  dubyshche-1.md">Дубище (Олицко-Путиловский контекст)</a><a class="nav-place" href="#place-tsuman-1-1" data-search="грем&#39;яче  gremyache-gupalo-1.md gremyache-konoplya-1.md gremyache-konoplya-2.md gremyache-konoplya-4.md">Грем&#39;яче</a><a class="nav-place" href="#place-tsuman-1-2" data-search="мочулки  mochulky-tshynets-medieval-settlement.md">Мочулки</a><a class="nav-place" href="#place-tsuman-1-3" data-search="ромашківка  romashkivka-1.md">Ромашківка</a><a class="nav-place" href="#place-tsuman-1-4" data-search="миловица  mylovytsia-1.md">Миловица</a></div></details>
+  </div></nav>
+  </aside>
+  <main>
+    <section class="intro-panel">
+      <h2>Каталог памяток и локальностей</h2>
+      <p>Выберите ареал или населённый пункт в меню. В списке справа приведены непосредственные ссылки на исходные карточки.</p>
+      <div class="direct-note">Карточки открываются сразу в GitHub в полном виде. Промежуточных страниц с кратким пересказом больше нет.</div>
+    </section>
+    <div id="catalog"><section class="region-section" id="region-stubla" data-region="stubla">
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 01</div><h2>Пересопницко-Стублянский ареал</h2><p>Княжеский центр Пересопница и группа памяток бассейна Стубли; группировка источниковая, не административная.</p></header>
+    <section class="micro-section"><div class="micro-heading">Пересопница и Пастівник</div><p class="micro-note">Детинец, Окольный город, посады и могильники — отдельные объекты.</p><div class="place-grid"><article class="place-card" id="place-stubla-0-0" data-search="пересопница пастівник шпихлір замостя мигор peresopnytsia-detynets-shpykhliar.md peresopnytsia-okolny-horod.md peresopnytsia-myhor-posad.md peresopnytsia-pastivnyk-settlement-1.md peresopnytsia-pastivnyk-central-cemetery.md peresopnytsia-pastivnyk-north-cemetery.md peresopnytsia-village-slab-burials-unlocated.md peresopnytsia-south-omelyanivka-settlement-2014.md peresopnytsia-zamostia-left-bank-posad.md peresopnytsia-zhukiv-ostrivets-settlement.md peresopnytsia-north-outskirts-map-point-6.md">
+        <div class="place-heading"><h4>Пересопница</h4><span class="place-count">11 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-detynets-shpykhliar.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Детинец · 1</strong><small>peresopnytsia-detynets-shpykhliar.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-okolny-horod.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Окольный город · 2</strong><small>peresopnytsia-okolny-horod.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-myhor-posad.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Посад · 3</strong><small>peresopnytsia-myhor-posad.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-pastivnyk-settlement-1.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Поселение · 4</strong><small>peresopnytsia-pastivnyk-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-pastivnyk-central-cemetery.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Могильник · 5</strong><small>peresopnytsia-pastivnyk-central-cemetery.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-pastivnyk-north-cemetery.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Могильник · 6</strong><small>peresopnytsia-pastivnyk-north-cemetery.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-village-slab-burials-unlocated.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Карточка объекта · 7</strong><small>peresopnytsia-village-slab-burials-unlocated.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-south-omelyanivka-settlement-2014.md">
+      <span class="card-mark">08</span>
+      <span class="card-link-text"><strong>Поселение · 8</strong><small>peresopnytsia-south-omelyanivka-settlement-2014.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-zamostia-left-bank-posad.md">
+      <span class="card-mark">09</span>
+      <span class="card-link-text"><strong>Посад · 9</strong><small>peresopnytsia-zamostia-left-bank-posad.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-zhukiv-ostrivets-settlement.md">
+      <span class="card-mark">10</span>
+      <span class="card-link-text"><strong>Поселение · 10</strong><small>peresopnytsia-zhukiv-ostrivets-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/peresopnytsia-north-outskirts-map-point-6.md">
+      <span class="card-mark">11</span>
+      <span class="card-link-text"><strong>Объект № 6</strong><small>peresopnytsia-north-outskirts-map-point-6.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-1" data-search="білів  biliv-hillfort-1.md">
+        <div class="place-heading"><h4>Білів</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/biliv-hillfort-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище № 1</strong><small>biliv-hillfort-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-2" data-search="старожуків  starozhukiv-settlement-1.md starozhukiv-kurgan-cemetery-1.md">
+        <div class="place-heading"><h4>Старожуків</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/starozhukiv-settlement-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение · 1</strong><small>starozhukiv-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/starozhukiv-kurgan-cemetery-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Курган № 1</strong><small>starozhukiv-kurgan-cemetery-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-3" data-search="новожуків / историческая искра искра жуков novozhukiv-zhukiv-hillfort-and-castle.md">
+        <div class="place-heading"><h4>Новожуків / историческая Искра</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/novozhukiv-zhukiv-hillfort-and-castle.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище</strong><small>novozhukiv-zhukiv-hillfort-and-castle.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-4" data-search="шпаків  shpakiv-hillfort-candidate.md">
+        <div class="place-heading"><h4>Шпаків</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/shpakiv-hillfort-candidate.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище</strong><small>shpakiv-hillfort-candidate.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-5" data-search="лукарівка  lukarivka-hillfort-candidate.md">
+        <div class="place-heading"><h4>Лукарівка</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/lukarivka-hillfort-candidate.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище</strong><small>lukarivka-hillfort-candidate.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-6" data-search="милостів  milostiv-multilayer-settlement-680-rv.md">
+        <div class="place-heading"><h4>Милостів</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/milostiv-multilayer-settlement-680-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Многослойное поселение</strong><small>milostiv-multilayer-settlement-680-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-7" data-search="заріцьк  zaritsk-hillfort-and-settlement-678-rv.md">
+        <div class="place-heading"><h4>Заріцьк</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zaritsk-hillfort-and-settlement-678-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище № 678</strong><small>zaritsk-hillfort-and-settlement-678-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-stubla-0-8" data-search="сухівці  sukhivtsi-1.md">
+        <div class="place-heading"><h4>Сухівці</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/sukhivtsi-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>sukhivtsi-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section>
+  </section><section class="region-section" id="region-klevan" data-region="klevan">
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 02</div><h2>Клеванская округа</h2><p>Клевань и связанные с ней поселения и археологические локальности.</p></header>
+    <section class="micro-section"><div class="micro-heading">Клевань и ближайшая округа</div><p class="micro-note">Замок, владения Чарторийских и исторические сёла.</p><div class="place-grid"><article class="place-card" id="place-klevan-0-0" data-search="клевань  klevan-settlement-castle-old-town-1.md">
+        <div class="place-heading"><h4>Клевань</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/klevan-settlement-castle-old-town-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>klevan-settlement-castle-old-town-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-1" data-search="бронники  bronniki-historical-settlement.md">
+        <div class="place-heading"><h4>Бронники</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/bronniki-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>bronniki-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-2" data-search="дерев&#39;яне  dereviane-historical-settlement.md dereviane-roman-necropolis.md">
+        <div class="place-heading"><h4>Дерев&#39;яне</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/dereviane-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение · 1</strong><small>dereviane-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/dereviane-roman-necropolis.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Могильник · 2</strong><small>dereviane-roman-necropolis.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-3" data-search="олишва / олешва  olyshva-historical-settlement.md">
+        <div class="place-heading"><h4>Олишва / Олешва</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyshva-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>olyshva-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-4" data-search="руда-красна  ruda-krasna-historical-settlement.md">
+        <div class="place-heading"><h4>Руда-Красна</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/ruda-krasna-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>ruda-krasna-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-5" data-search="старий став / новостав у клевані  staryi-stav-historical-locality.md">
+        <div class="place-heading"><h4>Старий Став / Новостав у Клевані</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/staryi-stav-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность</strong><small>staryi-stav-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-6" data-search="суськ  susk-historical-settlement.md">
+        <div class="place-heading"><h4>Суськ</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/susk-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>susk-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-7" data-search="грабів  hrabiv-hillfort-1.md hrabiv-kurgan-necropolis-1.md">
+        <div class="place-heading"><h4>Грабів</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/hrabiv-hillfort-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище № 1</strong><small>hrabiv-hillfort-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/hrabiv-kurgan-necropolis-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Курган № 1</strong><small>hrabiv-kurgan-necropolis-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-8" data-search="оржів  orzhiv-obaryvshchyna-1.md">
+        <div class="place-heading"><h4>Оржів</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/orzhiv-obaryvshchyna-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>orzhiv-obaryvshchyna-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-9" data-search="сморжів  smorzhiv-settlement-1.md">
+        <div class="place-heading"><h4>Сморжів</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/smorzhiv-settlement-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>smorzhiv-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-10" data-search="зоря ">
+        <div class="place-heading"><h4>Зоря</h4><span class="place-count">без карточки</span></div>
+        <div class="no-card">Карточка пока не создана</div>
+      </article><article class="place-card" id="place-klevan-0-11" data-search="голишів (ровненская область)  golishiv-multilayer-settlement-704-rv.md">
+        <div class="place-heading"><h4>Голишів (Ровненская область)</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/golishiv-multilayer-settlement-704-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Многослойное поселение</strong><small>golishiv-multilayer-settlement-704-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-klevan-0-12" data-search="диків диков 706-рв 707-рв глинище dykiv-early-iron-settlement-1.md dykiv-hlynyshche-settlement-1.md">
+        <div class="place-heading"><h4>Диків</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/dykiv-early-iron-settlement-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение · 1</strong><small>dykiv-early-iron-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/dykiv-hlynyshche-settlement-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Поселение · 2</strong><small>dykiv-hlynyshche-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section>
+  </section><section class="region-section" id="region-derazhne" data-region="derazhne">
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 03</div><h2>Деражненская округа</h2><p>Деражне, Бичаль, Дюксин, Жобрин и связанные поселения и археологические локальности.</p></header>
+    <section class="micro-section"><div class="micro-heading">Деражне — Бичаль — Дюксин — Жобрин</div><p class="micro-note">Городища и селища ведутся раздельно. Для Дюксина не смешивать «Луку» и «Хрещівку».</p><div class="place-grid"><article class="place-card" id="place-derazhne-0-0" data-search="деражне  derazhne-early-iron-settlement-1.md">
+        <div class="place-heading"><h4>Деражне</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/derazhne-early-iron-settlement-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>derazhne-early-iron-settlement-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-1" data-search="бичаль / бечаль  bechal-hillfort-zamchysko-669-rv.md bechal-hillfort-horodyshche-670-rv.md bechal-settlement-west-of-zamchysko.md">
+        <div class="place-heading"><h4>Бичаль / Бечаль</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/bechal-hillfort-zamchysko-669-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище № 669</strong><small>bechal-hillfort-zamchysko-669-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/bechal-hillfort-horodyshche-670-rv.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Городище № 670</strong><small>bechal-hillfort-horodyshche-670-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/bechal-settlement-west-of-zamchysko.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Поселение · 3</strong><small>bechal-settlement-west-of-zamchysko.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-2" data-search="дюксин  duksyn-luka-settlement-672-rv.md duksyn-khreshchivka.md">
+        <div class="place-heading"><h4>Дюксин</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/duksyn-luka-settlement-672-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение · 1</strong><small>duksyn-luka-settlement-672-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/duksyn-khreshchivka.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Карточка объекта · 2</strong><small>duksyn-khreshchivka.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-3" data-search="жобрин  zhobryn-historical-settlement.md">
+        <div class="place-heading"><h4>Жобрин</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zhobryn-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>zhobryn-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-4" data-search="постійне / постойне  postiine-historical-settlement.md">
+        <div class="place-heading"><h4>Постійне / Постойне</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/postiine-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>postiine-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-5" data-search="жильжа  zhylzha-historical-settlement.md">
+        <div class="place-heading"><h4>Жильжа</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zhylzha-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>zhylzha-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-6" data-search="чудви  chudvy-historical-locality.md">
+        <div class="place-heading"><h4>Чудви</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chudvy-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность</strong><small>chudvy-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-7" data-search="углище / угличі  uhlishche-historical-settlement.md">
+        <div class="place-heading"><h4>Углище / Угличі</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/uhlishche-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>uhlishche-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-8" data-search="скреготівка  skregotivka-historical-locality.md">
+        <div class="place-heading"><h4>Скреготівка</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/skregotivka-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность</strong><small>skregotivka-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-9" data-search="круги круговище krugy-historical-settlement.md krugy-st-michael-monastery-candidate.md">
+        <div class="place-heading"><h4>Круги</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/krugy-historical-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение · 1</strong><small>krugy-historical-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/krugy-st-michael-monastery-candidate.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Археологический кандидат · 2</strong><small>krugy-st-michael-monastery-candidate.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-10" data-search="чорна (исторический топоним)  chornensky-spaso-preobrazhensky-monastery.md">
+        <div class="place-heading"><h4>Чорна (исторический топоним)</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chornensky-spaso-preobrazhensky-monastery.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Карточка объекта</strong><small>chornensky-spaso-preobrazhensky-monastery.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-11" data-search="злазне  zlazne-hillfort-settlement-645-rv.md">
+        <div class="place-heading"><h4>Злазне</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zlazne-hillfort-settlement-645-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище № 645</strong><small>zlazne-hillfort-settlement-645-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-12" data-search="базальтове  bazaltove-settlement-643-rv.md">
+        <div class="place-heading"><h4>Базальтове</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/bazaltove-settlement-643-rv.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>bazaltove-settlement-643-rv.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-13" data-search="звіздівка  zvizdivka-historical-locality.md">
+        <div class="place-heading"><h4>Звіздівка</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zvizdivka-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность</strong><small>zvizdivka-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-derazhne-0-14" data-search="корчин  korchyn-historical-settlement-horyn.md">
+        <div class="place-heading"><h4>Корчин</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/korchyn-historical-settlement-horyn.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>korchyn-historical-settlement-horyn.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section>
+  </section><section class="region-section" id="region-olyka" data-region="olyka">
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 04</div><h2>Олицкая округа</h2><p>Олика, Залісоче и ближайшие историко-географические локальности.</p></header>
+    <section class="micro-section"><div class="micro-heading">Олика и ближайшие поселения</div><p class="micro-note">Поселения и памятки, связанные с Оликой и её ближайшей округой.</p><div class="place-grid"><article class="place-card" id="place-olyka-0-0" data-search="олика  olyka-1-tersky.md olyka-2.md olyka-3.md olyka-4.md olyka-5.md olyka-6.md olyka-7.md olyka-radzwill-castle-cultural-layer-2017.md">
+        <div class="place-heading"><h4>Олика</h4><span class="place-count">8 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-1-tersky.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Карточка объекта · 1</strong><small>olyka-1-tersky.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>olyka-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>olyka-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>olyka-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-5.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Объект № 5</strong><small>olyka-5.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-6.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Объект № 6</strong><small>olyka-6.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-7.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Объект № 7</strong><small>olyka-7.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/olyka-radzwill-castle-cultural-layer-2017.md">
+      <span class="card-mark">08</span>
+      <span class="card-link-text"><strong>Замок / культурный слой · 8</strong><small>olyka-radzwill-castle-cultural-layer-2017.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-olyka-0-1" data-search="залісоче  zalisoche-1.md zalisoche-2.md zalisoche-3.md zalisoche-urban-earthworks.md zalisoche-lutsk-gate.md zalisoche-stritensky-church.md zalisoche-stritensky-belltower.md">
+        <div class="place-heading"><h4>Залісоче</h4><span class="place-count">7 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>zalisoche-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>zalisoche-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>zalisoche-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-urban-earthworks.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Карточка объекта · 4</strong><small>zalisoche-urban-earthworks.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-lutsk-gate.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Карточка объекта · 5</strong><small>zalisoche-lutsk-gate.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-stritensky-church.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Карточка объекта · 6</strong><small>zalisoche-stritensky-church.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zalisoche-stritensky-belltower.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Карточка объекта · 7</strong><small>zalisoche-stritensky-belltower.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-olyka-0-2" data-search="хоролупи  khorolupy-hillfort-and-bishop-castle.md">
+        <div class="place-heading"><h4>Хоролупи</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/khorolupy-hillfort-and-bishop-castle.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Городище</strong><small>khorolupy-hillfort-and-bishop-castle.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-olyka-0-3" data-search="жорнище золота гірка курган возле церкви zhornyshche-1.md zhornyshche-2.md">
+        <div class="place-heading"><h4>Жорнище</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zhornyshche-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>zhornyshche-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/zhornyshche-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>zhornyshche-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section>
+  </section><section class="region-section" id="region-tsuman" data-region="tsuman">
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 05</div><h2>Цуманская округа</h2><p>Цумань, Осенище, Чемеринский комплекс и поселения долин Путиловки и смежных водотоков.</p></header>
+    <section class="micro-section"><div class="micro-heading">Осенище и Чемеринский поселенческий комплекс</div><p class="micro-note">Пункты Терського сохраняют собственную идентичность; суммарные сведения не распределяются между объектами без основания.</p><div class="place-grid"><article class="place-card" id="place-tsuman-0-0" data-search="чемерин  chemerin-1.md chemerin-2.md chemerin-3.md chemerin-4.md chemerin-5.md chemerin-6.md chemerin-7.md chemerin-8.md">
+        <div class="place-heading"><h4>Чемерин</h4><span class="place-count">8 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>chemerin-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>chemerin-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>chemerin-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>chemerin-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-5.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Объект № 5</strong><small>chemerin-5.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-6.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Объект № 6</strong><small>chemerin-6.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-7.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Объект № 7</strong><small>chemerin-7.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/chemerin-8.md">
+      <span class="card-mark">08</span>
+      <span class="card-link-text"><strong>Объект № 8</strong><small>chemerin-8.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-1" data-search="дідичі  didychi-1.md didychi-2.md didychi-3.md didychi-4.md">
+        <div class="place-heading"><h4>Дідичі</h4><span class="place-count">4 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/didychi-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>didychi-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/didychi-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>didychi-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/didychi-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>didychi-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/didychi-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>didychi-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-2" data-search="дерно  derno-1.md derno-hillfort-antonovich.md">
+        <div class="place-heading"><h4>Дерно</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/derno-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>derno-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/derno-hillfort-antonovich.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Городище · 2</strong><small>derno-hillfort-antonovich.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-3" data-search="берестяни  berestiane-archaeological-complex.md berestiane-cat-01-kurgan-undated.md berestiane-cat-02-kurgan-prydizhe.md berestiane-cat-03-settlement-sermen.md berestiane-cat-04-kurgan-maidan.md berestiane-cat-06-settlement-nw-edge.md berestiane-cat-07-kurgan-korosno.md berestiane-cat-08-kurgan-sermen.md berestiane-cat-09-settlement-bohuslavka.md berestiane-cat-10-kurgan-holovy.md">
+        <div class="place-heading"><h4>Берестяни</h4><span class="place-count">10 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-archaeological-complex.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Карточка объекта · 1</strong><small>berestiane-archaeological-complex.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-01-kurgan-undated.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Курган · 2</strong><small>berestiane-cat-01-kurgan-undated.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-02-kurgan-prydizhe.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Курган · 3</strong><small>berestiane-cat-02-kurgan-prydizhe.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-03-settlement-sermen.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Поселение · 4</strong><small>berestiane-cat-03-settlement-sermen.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-04-kurgan-maidan.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Курган · 5</strong><small>berestiane-cat-04-kurgan-maidan.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-06-settlement-nw-edge.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Поселение · 6</strong><small>berestiane-cat-06-settlement-nw-edge.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-07-kurgan-korosno.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Курган · 7</strong><small>berestiane-cat-07-kurgan-korosno.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-08-kurgan-sermen.md">
+      <span class="card-mark">08</span>
+      <span class="card-link-text"><strong>Курган · 8</strong><small>berestiane-cat-08-kurgan-sermen.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-09-settlement-bohuslavka.md">
+      <span class="card-mark">09</span>
+      <span class="card-link-text"><strong>Поселение · 9</strong><small>berestiane-cat-09-settlement-bohuslavka.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/berestiane-cat-10-kurgan-holovy.md">
+      <span class="card-mark">10</span>
+      <span class="card-link-text"><strong>Курган · 10</strong><small>berestiane-cat-10-kurgan-holovy.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-4" data-search="водиради / одеради  vodyrady-oderady-historical-locality.md oderady-1.md oderady-1-square-hillfort.md oderady-1-round-hillfort.md oderady-2.md oderady-3.md oderady-barrow-2017.md">
+        <div class="place-heading"><h4>Водиради / Одеради</h4><span class="place-count">7 карточек</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/vodyrady-oderady-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность · 1</strong><small>vodyrady-oderady-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>oderady-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-1-square-hillfort.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Городище · 3</strong><small>oderady-1-square-hillfort.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-1-round-hillfort.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Городище · 4</strong><small>oderady-1-round-hillfort.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-2.md">
+      <span class="card-mark">05</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>oderady-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-3.md">
+      <span class="card-mark">06</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>oderady-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/oderady-barrow-2017.md">
+      <span class="card-mark">07</span>
+      <span class="card-link-text"><strong>Курган № 2017</strong><small>oderady-barrow-2017.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-5" data-search="ставок  stavok-1.md stavok-barrow-2017.md stavok-vyhadjanka-2017.md">
+        <div class="place-heading"><h4>Ставок</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/stavok-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>stavok-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/stavok-barrow-2017.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Курган № 2017</strong><small>stavok-barrow-2017.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/stavok-vyhadjanka-2017.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 2017</strong><small>stavok-vyhadjanka-2017.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-6" data-search="покащів  pokashiv-1.md pokashiv-2.md pokashiv-hillfort-svyata-krynytsia.md">
+        <div class="place-heading"><h4>Покащів</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pokashiv-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>pokashiv-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pokashiv-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>pokashiv-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pokashiv-hillfort-svyata-krynytsia.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Городище · 3</strong><small>pokashiv-hillfort-svyata-krynytsia.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-7" data-search="хром&#39;яків  khromyakiv-1.md khromyakiv-2.md khromyakiv-kurgan-1.md">
+        <div class="place-heading"><h4>Хром&#39;яків</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/khromyakiv-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>khromyakiv-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/khromyakiv-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>khromyakiv-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/khromyakiv-kurgan-1.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Курган № 1</strong><small>khromyakiv-kurgan-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-8" data-search="певжа  pevzha-1.md pevzha-2.md">
+        <div class="place-heading"><h4>Певжа</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pevzha-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>pevzha-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pevzha-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>pevzha-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-9" data-search="пісників / посників  pisnykiv-1.md pysnykiv-1.md posnykiv-corded-ware.md">
+        <div class="place-heading"><h4>Пісників / Посників</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pisnykiv-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>pisnykiv-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pysnykiv-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>pysnykiv-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/posnykiv-corded-ware.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Карточка объекта · 3</strong><small>posnykiv-corded-ware.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-10" data-search="пітушків  pitushkiv-1.md pitushkiv-2.md">
+        <div class="place-heading"><h4>Пітушків</h4><span class="place-count">2 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pitushkiv-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>pitushkiv-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/pitushkiv-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>pitushkiv-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-11" data-search="мително  mytelno-1.md mytelno-2.md mytelno-3.md mytelno-4.md">
+        <div class="place-heading"><h4>Мително</h4><span class="place-count">4 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mytelno-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>mytelno-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mytelno-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>mytelno-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mytelno-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>mytelno-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mytelno-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>mytelno-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-12" data-search="яківці  yakivtsi-1.md yakivtsi-2.md yakivtsi-3.md">
+        <div class="place-heading"><h4>Яківці</h4><span class="place-count">3 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/yakivtsi-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>yakivtsi-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/yakivtsi-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>yakivtsi-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/yakivtsi-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>yakivtsi-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-13" data-search="цумань  tsuman-1.md tsuman-2.md tsuman-3.md tsuman-4.md">
+        <div class="place-heading"><h4>Цумань</h4><span class="place-count">4 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/tsuman-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>tsuman-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/tsuman-2.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>tsuman-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/tsuman-3.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 3</strong><small>tsuman-3.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/tsuman-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>tsuman-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-0-14" data-search="сільники / сильно (современное сопоставление: сильне) олицкая волость радзивиллы обмен 1555 silne-silnyky-historical-locality.md">
+        <div class="place-heading"><h4>Сільники / Сильно (современное сопоставление: Сильне)</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/silne-silnyky-historical-locality.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Историческая локальность</strong><small>silne-silnyky-historical-locality.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section><section class="micro-section"><div class="micro-heading">Путиловка и смежные долины</div><p class="micro-note">Группы памяток привязаны к публикациям по долинам и бассейнам; административная принадлежность уточняется отдельно.</p><div class="place-grid"><article class="place-card" id="place-tsuman-1-0" data-search="дубище (олицко-путиловский контекст)  dubyshche-1.md">
+        <div class="place-heading"><h4>Дубище (Олицко-Путиловский контекст)</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/dubyshche-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>dubyshche-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-1-1" data-search="грем&#39;яче  gremyache-gupalo-1.md gremyache-konoplya-1.md gremyache-konoplya-2.md gremyache-konoplya-4.md">
+        <div class="place-heading"><h4>Грем&#39;яче</h4><span class="place-count">4 карточки</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/gremyache-gupalo-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>gremyache-gupalo-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/gremyache-konoplya-1.md">
+      <span class="card-mark">02</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>gremyache-konoplya-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/gremyache-konoplya-2.md">
+      <span class="card-mark">03</span>
+      <span class="card-link-text"><strong>Объект № 2</strong><small>gremyache-konoplya-2.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/gremyache-konoplya-4.md">
+      <span class="card-mark">04</span>
+      <span class="card-link-text"><strong>Объект № 4</strong><small>gremyache-konoplya-4.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-1-2" data-search="мочулки  mochulky-tshynets-medieval-settlement.md">
+        <div class="place-heading"><h4>Мочулки</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mochulky-tshynets-medieval-settlement.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Поселение</strong><small>mochulky-tshynets-medieval-settlement.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-1-3" data-search="ромашківка  romashkivka-1.md">
+        <div class="place-heading"><h4>Ромашківка</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/romashkivka-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>romashkivka-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article><article class="place-card" id="place-tsuman-1-4" data-search="миловица  mylovytsia-1.md">
+        <div class="place-heading"><h4>Миловица</h4><span class="place-count">1 карточка</span></div>
+        <div class="card-links"><a class="card-link" href="https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/mylovytsia-1.md">
+      <span class="card-mark">01</span>
+      <span class="card-link-text"><strong>Объект № 1</strong><small>mylovytsia-1.md</small></span>
+      <span class="card-arrow" aria-hidden="true">↗</span>
+    </a></div>
+      </article></div></section>
+  </section></div>
+    <div class="empty" id="empty">По этому запросу ничего не найдено.</div>
+  </main>
+</div>
+<footer>Реестр синхронизирован с каталогом <a href="https://github.com/prikhoddmitry/volyn-history-atlas/tree/main/projects/volyn-history/objects">исходных карточек проекта</a>. Карточка открывается по прямой ссылке на Markdown-файл.</footer>
 <script>
-const ROOT="https://raw.githubusercontent.com/prikhoddmitry/volyn-history-atlas/main/projects/volyn-history/",OBJ=ROOT+"objects/",IMG=ROOT+"assets/cartography/";
-const API="https://api.github.com/repos/prikhoddmitry/volyn-history-atlas/contents/projects/volyn-history/objects?ref=main";
-const REG=[{"id":"stubla","name":"Пересопницко-Стублянский ареал","intro":"Княжеский центр Пересопница и группа памяток бассейна Стубли; группировка источниковая, не административная.","micro":[{"name":"Пересопница и Пастівник","note":"Детинец, Окольный город, посады и могильники — отдельные объекты.","places":[{"name":"Пересопница","card":null,"objects":["peresopnytsia-detynets-shpykhliar.md","peresopnytsia-okolny-horod.md","peresopnytsia-myhor-posad.md","peresopnytsia-pastivnyk-settlement-1.md","peresopnytsia-pastivnyk-central-cemetery.md","peresopnytsia-pastivnyk-north-cemetery.md","peresopnytsia-village-slab-burials-unlocated.md","peresopnytsia-south-omelyanivka-settlement-2014.md","peresopnytsia-zamostia-left-bank-posad.md","peresopnytsia-zhukiv-ostrivets-settlement.md","peresopnytsia-north-outskirts-map-point-6.md"],"summary":"Княжеский центр бассейна Стубли; укреплённые, посадские и погребальные локусы разделены.","aliases":"Пастівник Шпихлір Замостя Мигор"},{"name":"Білів","card":null,"objects":["biliv-hillfort-1.md"],"summary":"Укреплённое городище на правом высоком берегу Стубли.","aliases":""},{"name":"Старожуків","card":null,"objects":["starozhukiv-settlement-1.md","starozhukiv-kurgan-cemetery-1.md"],"summary":"Историческое поселение и отдельная карточка курганного могильника.","aliases":""},{"name":"Новожуків / историческая Искра","card":null,"objects":["novozhukiv-zhukiv-hillfort-and-castle.md"],"summary":"Форма «Іскра (Новожуків)» связана с имеющейся карточкой; дублирующая запись не создаётся.","aliases":"Искра Жуков"},{"name":"Шпаків","card":null,"objects":["shpakiv-hillfort-candidate.md"],"summary":"Археологический кандидат; Великий и Малый Шпаків не смешиваются.","aliases":""},{"name":"Лукарівка","card":null,"objects":["lukarivka-hillfort-candidate.md"],"summary":"Предварительный кандидат на небольшое укрепление; точное положение не установлено.","aliases":""},{"name":"Милостів","card":null,"objects":["milostiv-multilayer-settlement-680-rv.md"],"summary":"Многослойное поселение № 680-Рв; раннебронзовый компонент вне основной выборки.","aliases":""},{"name":"Заріцьк","card":null,"objects":["zaritsk-hillfort-and-settlement-678-rv.md"],"summary":"Городище и селище в урочище «Замок», охранный номер 678-Рв.","aliases":""},{"name":"Сухівці","card":null,"objects":["sukhivtsi-1.md"],"summary":"Отдельная археологическая карточка по источниковому описанию.","aliases":""}]}]},{"id":"klevan","name":"Клеванская округа","intro":"Клевань и связанные с ней поселения и археологические локальности.","micro":[{"name":"Клевань и ближайшая округа","note":"Замок, владения Чарторийских и исторические сёла.","places":[{"name":"Клевань","card":null,"objects":["klevan-settlement-castle-old-town-1.md"],"summary":"Опорный центр Клеванского ареала; археологическая карточка замкового и старогородского поселения содержит источниковые планы.","aliases":""},{"name":"Бронники","card":"bronniki-historical-settlement.md","objects":["bronniki-historical-settlement.md"],"summary":"Историческое поселение Клеванской волости, документированное с XVI века.","aliases":""},{"name":"Дерев'яне","card":"dereviane-historical-settlement.md","objects":["dereviane-roman-necropolis.md"],"summary":"Историческое поселение; отдельно ведётся римский некрополь.","aliases":""},{"name":"Олишва / Олешва","card":"olyshva-historical-settlement.md","objects":["olyshva-historical-settlement.md"],"summary":"Историческое поселение Жуковской и Клеванской волостей в долине Стубли.","aliases":""},{"name":"Руда-Красна","card":"ruda-krasna-historical-settlement.md","objects":["ruda-krasna-historical-settlement.md"],"summary":"Вероятная, но не доказанная двухчастная предыстория «Руда» и «Красна».","aliases":""},{"name":"Старий Став / Новостав у Клевані","card":"staryi-stav-historical-locality.md","objects":["staryi-stav-historical-locality.md"],"summary":"Предполагаемая локальность старого поселенческого ядра возле Новостава; не отдельное подтверждённое село.","aliases":""},{"name":"Суськ","card":"susk-historical-settlement.md","objects":["susk-historical-settlement.md"],"summary":"Историческое поселение и поместный центр сельской округи XV–XVII веков.","aliases":""},{"name":"Грабів","card":null,"objects":["hrabiv-hillfort-1.md","hrabiv-kurgan-necropolis-1.md"],"summary":"Городище HRB-01, охранный № 705-Рв, и отдельный курганный могильник HRB-02.","aliases":""},{"name":"Оржів","card":null,"objects":["orzhiv-obaryvshchyna-1.md"],"summary":"Поселение милоградской культуры в урочище «Обарівщина».","aliases":""},{"name":"Сморжів","card":null,"objects":["smorzhiv-settlement-1.md"],"summary":"Сморжів — отдельное многослойное поселение; не объединять с соседней Зорею.","aliases":""},{"name":"Зоря","card":null,"objects":[],"summary":"Отдельный населённый пункт Клеванского ареала; самостоятельная археологическая карточка в текущем реестре не выявлена.","aliases":""},{"name":"Голишів (Ровненская область)","card":null,"objects":["golishiv-multilayer-settlement-704-rv.md"],"summary":"Объект № 704-Рв; отличать от Голишева Волынской области.","aliases":""},{"name":"Диків","aliases":"Диков 706-Рв 707-Рв Глинище","summary":"В Дикове учтены две отдельные памятки: поселение раннего железного века № 706-Рв (0,4 км к северу от села) и поселение в урочище «Глинище» № 707-Рв с древнерусским горизонтом X–XIII вв. Точные координаты и локальные планы не установлены.","card":null,"objects":["dykiv-early-iron-settlement-1.md","dykiv-hlynyshche-settlement-1.md"]}]}]},{"id":"derazhne","name":"Деражненская округа","intro":"Деражне, Бичаль, Дюксин, Жобрин и связанные поселения и археологические локальности.","micro":[{"name":"Деражне — Бичаль — Дюксин — Жобрин","note":"Городища и селища ведутся раздельно. Для Дюксина не смешивать «Луку» и «Хрещівку».","places":[{"name":"Деражне","card":null,"objects":["derazhne-early-iron-settlement-1.md"],"summary":"Исторический центр Деражненской волости; есть карточка поселения раннего железного века.","aliases":""},{"name":"Бичаль / Бечаль","card":null,"objects":["bechal-hillfort-zamchysko-669-rv.md","bechal-hillfort-horodyshche-670-rv.md","bechal-settlement-west-of-zamchysko.md"],"summary":"Две отдельные учётные памятки — городища № 669-Рв и № 670-Рв — и отдельное селище.","aliases":""},{"name":"Дюксин","card":null,"objects":["duksyn-luka-settlement-672-rv.md","duksyn-khreshchivka.md"],"summary":"Две самостоятельные записи: поселение «Лука» № 672-Рв и городище «Хрещівка» № 673-Рв.","aliases":""},{"name":"Жобрин","card":"zhobryn-historical-settlement.md","objects":["zhobryn-historical-settlement.md"],"summary":"Историческое поселение у устья Стубли; историческая карта указана, но локальный растр не получен.","aliases":""},{"name":"Постійне / Постойне","card":"postiine-historical-settlement.md","objects":["postiine-historical-settlement.md"],"summary":"Историческое поселение Деражненского прихода.","aliases":""},{"name":"Жильжа","card":"zhylzha-historical-settlement.md","objects":["zhylzha-historical-settlement.md"],"summary":"Историческое поселение Дюксинского и Деражненского ареала; вариант «Жильна» не доказан.","aliases":""},{"name":"Чудви","card":"chudvy-historical-locality.md","objects":["chudvy-historical-locality.md"],"summary":"Историческая локальность и единичная находка; городище «Замчисъко» отнесено к Бичалю.","aliases":""},{"name":"Углище / Угличі","card":"uhlishche-historical-settlement.md","objects":["uhlishche-historical-settlement.md"],"summary":"Историческое поселение на стыке Горині, Стубли и Путиловки.","aliases":""},{"name":"Скреготівка","card":"skregotivka-historical-locality.md","objects":["skregotivka-historical-locality.md"],"summary":"Предварительная локальность с нерешённой топонимической идентификацией.","aliases":""},{"name":"Круги","card":"krugy-historical-settlement.md","objects":["krugy-st-michael-monastery-candidate.md"],"summary":"Историческое поселение и отдельный кандидат монастыря св. Михаила по Рожко.","aliases":"Круговище"},{"name":"Чорна (исторический топоним)","card":null,"objects":["chornensky-spaso-preobrazhensky-monastery.md"],"summary":"Фундуш 1631 года документирует село Чорна на Горыні. Современная локализация не установлена; не привязывать автоматически к Кругам.","aliases":""},{"name":"Злазне","card":null,"objects":["zlazne-hillfort-settlement-645-rv.md"],"summary":"Городище и поселение раннерусского времени, охранный № 645-Рв.","aliases":""},{"name":"Базальтове","card":null,"objects":["bazaltove-settlement-643-rv.md"],"summary":"Многослойное поселение № 643-Рв; включён древнерусский горизонт XI века.","aliases":""},{"name":"Звіздівка","card":"zvizdivka-historical-locality.md","objects":["zvizdivka-historical-locality.md"],"summary":"Историко-географическая локальность; формы названия требуют проверки.","aliases":""},{"name":"Корчин","card":"korchyn-historical-settlement-horyn.md","objects":["korchyn-historical-settlement-horyn.md"],"summary":"Историко-географическая карточка поселения над Горынью.","aliases":""}]}]},{"id":"olyka","name":"Олицкая округа","intro":"Олика, Залісоче и ближайшие историко-географические локальности.","micro":[{"name":"Олика и ближайшие поселения","note":"Поселения и памятки, связанные с Оликой и её ближайшей округой.","places":[{"name":"Олика","card":null,"objects":["olyka-1-tersky.md","olyka-2.md","olyka-3.md","olyka-4.md","olyka-5.md","olyka-6.md","olyka-7.md","olyka-radzwill-castle-cultural-layer-2017.md"],"summary":"Карточки Терського Олика-1—7 не смешиваются с отдельной каталожной записью 2017 года о культурном слое замка.","aliases":""},{"name":"Залісоче","card":null,"objects":["zalisoche-1.md","zalisoche-2.md","zalisoche-3.md","zalisoche-urban-earthworks.md","zalisoche-lutsk-gate.md","zalisoche-stritensky-church.md","zalisoche-stritensky-belltower.md"],"summary":"Историческое предместье Олики с земляными укреплениями, Луцкой брамой, церковью и колокольней.","aliases":""},{"name":"Хоролупи","card":null,"objects":["khorolupy-hillfort-and-bishop-castle.md"],"summary":"Городище XII–XIII веков и епископский замок XV–XVII веков по Терському.","aliases":""},{"name":"Жорнище","aliases":"Золота гірка курган возле церкви","summary":"Две отдельные карточки Терського: Жорнище-1 — разрушенный курганный могильник в урочище «Золота гірка»; Жорнище-2 — многослойное поселение и отдельный разрушенный курган возле церкви. В обеих карточках встроена только обзорная археологическая карта округа Олики, не локальный план этих участков.","card":null,"objects":["zhornyshche-1.md","zhornyshche-2.md"]}]}]},{"id":"tsuman","name":"Цуманская округа","intro":"Цумань, Осенище, Чемеринский комплекс и поселения долин Путиловки и смежных водотоков.","micro":[{"name":"Осенище и Чемеринский поселенческий комплекс","note":"Пункты Терського сохраняют собственную идентичность; суммарные сведения не распределяются между объектами без основания.","places":[{"name":"Чемерин","card":null,"objects":["chemerin-1.md","chemerin-2.md","chemerin-3.md","chemerin-4.md","chemerin-5.md","chemerin-6.md","chemerin-7.md","chemerin-8.md"],"summary":"Восемь отдельных записей; часть сведений для Чемерина-2 и -3 опубликована суммарно.","aliases":""},{"name":"Дідичі","card":null,"objects":["didychi-1.md","didychi-2.md","didychi-3.md","didychi-4.md"],"summary":"Четыре самостоятельных археологических пункта по Терському.","aliases":""},{"name":"Дерно","card":null,"objects":["derno-1.md","derno-hillfort-antonovich.md"],"summary":"Каталожный объект и историческое свидетельство о городище ведутся отдельно.","aliases":""},{"name":"Берестяни","card":"berestiane-archaeological-complex.md","objects":["berestiane-cat-01-kurgan-undated.md","berestiane-cat-02-kurgan-prydizhe.md","berestiane-cat-03-settlement-sermen.md","berestiane-cat-04-kurgan-maidan.md","berestiane-cat-06-settlement-nw-edge.md","berestiane-cat-07-kurgan-korosno.md","berestiane-cat-08-kurgan-sermen.md","berestiane-cat-09-settlement-bohuslavka.md","berestiane-cat-10-kurgan-holovy.md"],"summary":"Комплекс X–XIII веков с отдельными каталожными записями.","aliases":""},{"name":"Водиради / Одеради","card":"vodyrady-oderady-historical-locality.md","objects":["oderady-1.md","oderady-1-square-hillfort.md","oderady-1-round-hillfort.md","oderady-2.md","oderady-3.md","oderady-barrow-2017.md"],"summary":"Историческая форма Водиради и современное сопоставление с Одерадами приводятся по Стафійчук (2025).","aliases":""},{"name":"Ставок","card":null,"objects":["stavok-1.md","stavok-barrow-2017.md","stavok-vyhadjanka-2017.md"],"summary":"Раздельно ведутся два варианта Ставка-1 и поселение «Вигадянка».","aliases":""},{"name":"Покащів","card":null,"objects":["pokashiv-1.md","pokashiv-2.md","pokashiv-hillfort-svyata-krynytsia.md"],"summary":"Два поселения и отдельная гипотеза о небольшом круглом городище.","aliases":""},{"name":"Хром'яків","card":null,"objects":["khromyakiv-1.md","khromyakiv-2.md","khromyakiv-kurgan-1.md"],"summary":"Два поселения и отдельная курганная запись.","aliases":""},{"name":"Певжа","card":null,"objects":["pevzha-1.md","pevzha-2.md"],"summary":"Два самостоятельных поселенческих пункта.","aliases":""},{"name":"Пісників / Посників","card":null,"objects":["pisnykiv-1.md","pysnykiv-1.md","posnykiv-corded-ware.md"],"summary":"Городище и прилегающее поселение по разным публикациям; бронзовый компонент вне основной выборки.","aliases":""},{"name":"Пітушків","card":null,"objects":["pitushkiv-1.md","pitushkiv-2.md"],"summary":"Городище и отдельное поселение; не объединять автоматически с Мительным.","aliases":""},{"name":"Мително","card":null,"objects":["mytelno-1.md","mytelno-2.md","mytelno-3.md","mytelno-4.md"],"summary":"Четыре отдельные карточки; ранние периоды вне основной выборки.","aliases":""},{"name":"Яківці","card":null,"objects":["yakivtsi-1.md","yakivtsi-2.md","yakivtsi-3.md"],"summary":"Три отдельные записи.","aliases":""},{"name":"Цумань","card":null,"objects":["tsuman-1.md","tsuman-2.md","tsuman-3.md","tsuman-4.md"],"summary":"Каталоговые памятки; Цумань-2 известна только по бронзовому компоненту.","aliases":""},{"name":"Сільники / Сильно (современное сопоставление: Сильне)","aliases":"Олицкая волость Радзивиллы обмен 1555","summary":"Исторические формы «Сільники» и «Сильно» связываются М. Стафійчук с современным селом Сильне. Это историко-географическое сопоставление, а не локализация археологического памятника; отдельная археологическая запись не установлена.","card":"silne-silnyky-historical-locality.md","objects":["silne-silnyky-historical-locality.md"]},{]},{"name":"Путиловка и смежные долины","note":"Группы памяток привязаны к публикациям по долинам и бассейнам; административная принадлежность уточняется отдельно.","places":[{"name":"Дубище (Олицко-Путиловский контекст)","card":null,"objects":["dubyshche-1.md"],"summary":"Не смешивать с тремя объектами Дубища Рожищенского района.","aliases":""},{"name":"Грем'яче","card":null,"objects":["gremyache-gupalo-1.md","gremyache-konoplya-1.md","gremyache-konoplya-2.md","gremyache-konoplya-4.md"],"summary":"Отдельные поселенческие записи в бассейне Путиловки/Конопельки.","aliases":""},{"name":"Мочулки","card":null,"objects":["mochulky-tshynets-medieval-settlement.md"],"summary":"Многослойный пункт по Терському; локальный растр внешней карты не получен.","aliases":""},{"name":"Ромашківка","card":null,"objects":["romashkivka-1.md"],"summary":"Отдельная карточка объекта.","aliases":""},{"name":"Миловица","card":null,"objects":["mylovytsia-1.md"],"summary":"Курганная запись, отдельная от поселений Хром'якова.","aliases":""}]}]}],MAPS=new Set(["biliv-hillfort-1.md","bechal-hillfort-horodyshche-670-rv.md","bechal-hillfort-zamchysko-669-rv.md","bechal-settlement-west-of-zamchysko.md","chemerin-1.md","chemerin-6.md","didychi-2.md","didychi-3.md","duksyn-khreshchivka.md","duksyn-luka-settlement-672-rv.md","hrabiv-kurgan-necropolis-1.md","klevan-settlement-castle-old-town-1.md","novozhukiv-zhukiv-hillfort-and-castle.md","oderady-1-round-hillfort.md","olyka-1-tersky.md","peresopnytsia-detynets-shpykhliar.md","peresopnytsia-pastivnyk-central-cemetery.md","peresopnytsia-pastivnyk-north-cemetery.md","peresopnytsia-pastivnyk-settlement-1.md","pysnykiv-1.md","starozhukiv-kurgan-cemetery-1.md","smorzhiv-settlement-1.md","velykyi-mydsk-open-settlement-west-of-hillfort.md","zhornyshche-1.md","zhornyshche-2.md"])
-const $=x=>document.getElementById(x),CACHE=new Map();
-const allPlaces=()=>REG.flatMap(r=>r.micro.flatMap(m=>m.places.map(p=>Object.assign({},p,{rid:r.id,rname:r.name,mname:m.name}))));
-const PLACES=allPlaces(),ASSIGNED=new Set(PLACES.flatMap(p=>(p.card?[p.card]:[]).concat(p.objects)));
-let files=[],activePlace=null;
-const nice=f=>f.replace(/\.md$/,"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-const kind=f=>/candidate/i.test(f)?"candidate":/historical|locality|staryi-stav|omelyanyk|vodyrady|chornensky|bronniki|dereviane-historical|postiine|krugy-historical|zhobryn-historical|uhlishche|susk-|korchyn/i.test(f)?"history":"arch";
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const gh=f=>"https://github.com/prikhoddmitry/volyn-history-atlas/blob/main/projects/volyn-history/objects/"+f;
-function ok(f){const t=$("type").value;return(t==="all"||kind(f)===t)&&(!$("mapsOnly").checked||MAPS.has(f));}
-function makeNav(){ $("nav").innerHTML=REG.map(r=>'<button data-region="'+r.id+'">'+r.name+'</button>').join("");$("area").innerHTML='<option value="all">Все ареалы</option>'+REG.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join("");document.querySelectorAll("[data-region]").forEach(b=>b.onclick=()=>{$("area").value=b.dataset.region;render();});}
-function render(){const q=$("q").value.toLowerCase().trim(),area=$("area").value;let n=0;$("regions").innerHTML=REG.filter(r=>area==="all"||r.id===area).map(r=>{const ms=r.micro.map(m=>{const ps=m.places.filter(p=>{const hit=p.objects.some(f=>ok(f)&&(!q||(f+" "+nice(f)).toLowerCase().includes(q)))||(p.card&&ok(p.card)&&(!q||(p.card+" "+nice(p.card)).toLowerCase().includes(q)));return(!q||(p.name+" "+p.aliases+" "+p.summary).toLowerCase().includes(q)||hit)&&(!$("historicOnly").checked||!!p.card)&&(!$("mapsOnly").checked||(p.objects.some(f=>MAPS.has(f))||(p.card&&MAPS.has(p.card))));});n+=ps.length;if(!ps.length)return "";return '<div class="micro"><h3>'+m.name+'</h3><p>'+m.note+'</p><div class="places">'+ps.map(p=>'<button class="place" data-p="'+encodeURIComponent(p.name)+'" data-r="'+r.id+'"><strong>'+p.name+'</strong><small>'+p.summary+'</small><span class="count">'+(p.objects.length+(p.card&&!p.objects.includes(p.card)?1:0))+' карточек</span></button>').join("")+'</div></div>';}).join("");return ms?'<section class="region"><div class="region-head"><h2>'+r.name+'</h2><p>'+r.intro+'</p></div>'+ms+'</section>':"";}).join("");$("shown").textContent=n+" населённых пунктов";document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const r=REG.find(x=>x.id===b.dataset.r);const p=r.micro.flatMap(m=>m.places).find(x=>x.name===decodeURIComponent(b.dataset.p));activePlace=Object.assign({},p,{rname:r.name,mname:r.micro.find(m=>m.places.includes(p)).name});showPlace(activePlace);});}
-function plain(s){return s.replace(/^---[\s\S]*?---\s*/,"").replace(/!\[[^\]]*\]\([^)]*\)/g," ").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^#{1,6}\s*/gm,"").replace(/^\|.*\|$/gm," ").replace(/^[-*]\s+/gm,"").replace(/[*_>#]/g,"").replace(/\n{3,}/g,"\n\n").trim();}
-async function get(f){if(CACHE.has(f))return CACHE.get(f);const r=await fetch(OBJ+encodeURIComponent(f));if(!r.ok)throw Error("HTTP "+r.status+" · "+f);const s=await r.text();CACHE.set(f,s);return s;}
-async function loadBigMap(){if(window.__volynBigMap)return window.__volynBigMap;const base="https://raw.githubusercontent.com/prikhoddmitry/volyn-history-atlas/main/projects/volyn-history/assets/cartography/chunks/";const parts=await Promise.all(Array.from({length:13},(_,i)=>fetch(base+"1627c4db4da0419c7830.jpg.part"+(i+1)+".b64").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.text();})));const bin=atob(parts.join(""));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return window.__volynBigMap=URL.createObjectURL(new Blob([bytes],{type:"image/jpeg"}));}
-function show(html){$("detail").classList.remove("hidden");$("detailContent").innerHTML=html;$("detail").scrollIntoView({behavior:"smooth",block:"start"});}
-async function showPlace(p){let history='<div class="empty">Отдельная историческая карточка поселения не заведена. Контекст сохранён в связанных карточках объектов.</div>';if(p.card){try{const s=await get(p.card),txt=plain(s),t=(s.match(/^#\s+(.+)$/m)||[])[1]||nice(p.card);history='<h3>'+esc(t)+'</h3><p>'+esc(txt.slice(0,1700))+(txt.length>1700?"…":"")+'</p><a href="'+gh(p.card)+'" target="_blank">Полная карточка поселения ↗</a>';}catch(e){history='<p>'+esc(e.message)+'</p>';}}
-const fs=[...new Set((p.card?[p.card]:[]).concat(p.objects))].filter(ok);const list=fs.map(f=>'<button class="object" data-file="'+f+'"><strong>'+esc(nice(f))+'</strong><small>'+esc(f)+'</small><span class="badge '+(kind(f)==="candidate"?"warn":kind(f)==="history"?"grey":"")+'">'+(kind(f)==="candidate"?"Кандидат":kind(f)==="history"?"Историческая запись":"Карточка объекта")+'</span>'+(MAPS.has(f)?'<span class="badge">карта в карточке</span>':"")+'</button>').join("");
-show('<div class="eyebrow">'+esc(p.rname)+" · "+esc(p.mname)+'</div><h2>'+esc(p.name)+'</h2><p>'+esc(p.summary)+'</p>'+history+'<h3>Памятки и исторические объекты</h3><p class="small">Нажмите на запись, чтобы загрузить содержание карточки, ссылки на источники и встроенные карты.</p><div class="objects">'+(list||'<div class="empty">По текущим фильтрам карточки не найдены.</div>')+'</div><button class="action" onclick="window.print()">Печать / PDF</button>');
-document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>showCard(b.dataset.file));}
-async function showCard(f){show("<h2>"+esc(nice(f))+"</h2><p>Загрузка исходной карточки…</p>");try{const s=await get(f),t=(s.match(/^#\s+(.+)$/m)||[])[1]||nice(f),txt=plain(s),meta=s.split("\n").slice(0,50).map(l=>l.match(/^\*\*(.+?):\*\*\s*(.+)$/)).filter(Boolean).slice(0,8),imgs=MAPS.has(f)?([...s.matchAll(/!\[([^\]]*)\]\((\.\.\/assets\/cartography\/[^)]+)\)/g)].map(m=>({alt:m[1],url:IMG+m[2].split("/").pop()}))):[],links=[...s.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)].map(m=>({name:m[1],url:m[2]}));const mm=meta.length?'<div class="meta-grid">'+meta.map(x=>'<div class="meta"><b>'+esc(x[1])+'</b>'+esc(x[2])+'</div>').join("")+'</div>':"";const maps=imgs.length?'<h3>Картографический материал из карточки</h3><div class="maps">'+imgs.map(x=>'<figure class="map"><a href="'+x.url+'" target="_blank"><img loading="lazy" '+(x.url.includes("1627c4db4da0419c7830.jpg")?'data-big-map="1"':'src="'+x.url+'"')+' alt="'+esc(x.alt)+'"></a><figcaption>'+esc(x.alt)+'</figcaption></figure>').join("")+'</div>':'<div class="notice">В исходной карточке локальный растр не встроен. Это не означает, что опубликованной карты не существует.</div>';const refs=links.length?'<h3>Электронные источники</h3><ul>'+links.slice(0,12).map(x=>'<li><a href="'+x.url+'" target="_blank">'+esc(x.name)+'</a></li>').join("")+'</ul>':"";show('<div class="eyebrow">'+(kind(f)==="candidate"?"Кандидат":kind(f)==="history"?"Историческая запись":"Археологический / исторический объект")+'</div><h2>'+esc(t)+'</h2>'+mm+'<h3>Содержание исходной карточки</h3><p>'+esc(txt.slice(0,3000))+(txt.length>3000?"…":"")+'</p>'+maps+refs+'<p><a class="action primary" href="'+gh(f)+'" target="_blank">Полная карточка в GitHub ↗</a></p><button class="action" onclick="window.print()">Печать / PDF</button>');document.querySelectorAll('img[data-big-map]').forEach(async el=>{try{el.src=await loadBigMap();el.parentElement.href=el.src;}catch(e){el.alt='Не удалось загрузить исходный картографический растр';}});}catch(e){show('<h2>Карточка недоступна</h2><p>'+esc(e.message)+'</p><a href="'+gh(f)+'">Открыть в GitHub</a>');}}
-async function loadFiles(){try{const r=await fetch(API);if(!r.ok)throw Error("GitHub API "+r.status);files=(await r.json()).filter(x=>x.type==="file"&&x.name.endsWith(".md")).map(x=>x.name).sort();}catch(e){files=[...ASSIGNED];$("status").textContent="Общий каталог временно недоступен: "+e.message;}const extra=files.filter(f=>!ASSIGNED.has(f));$("total").textContent=files.length+" карточек в репозитории";$("status").textContent="Сгруппировано "+ASSIGNED.size+" карточек; "+extra.length+" оставлено без точной привязки."; $("leftovers").innerHTML=extra.map(f=>'<button class="object" data-left="'+f+'">'+esc(nice(f))+'<small>'+esc(f)+'</small></button>').join("");document.querySelectorAll("[data-left]").forEach(b=>b.onclick=()=>showCard(b.dataset.left));render();}
-$("q").addEventListener("input",render);$("type").addEventListener("change",render);$("area").addEventListener("change",render);$("mapsOnly").addEventListener("change",render);$("historicOnly").addEventListener("change",render);$("print").onclick=()=>window.print();$("all").onclick=()=>{$("area").value="all";$("q").value="";render();};$("unassigned").onclick=()=>$("unassignedPanel").scrollIntoView({behavior:"smooth"}); 
-const $n=$("nav");$n.innerHTML=REG.map(r=>'<button data-rnav="'+r.id+'">'+r.name+'</button>').join("");$("area").innerHTML='<option value="all">Все ареалы</option>'+REG.map(r=>'<option value="'+r.id+'">'+r.name+'</option>').join("");document.querySelectorAll("[data-rnav]").forEach(b=>b.onclick=()=>{$("area").value=b.dataset.rnav;render();});loadFiles();
-</script></body></html>
+(() => {
+  const input = document.getElementById("search");
+  const places = [...document.querySelectorAll(".place-card")];
+  const regions = [...document.querySelectorAll(".region-section")];
+  const menuPlaces = [...document.querySelectorAll(".nav-place")];
+  const empty = document.getElementById("empty");
+  const normalize = value => value.toLocaleLowerCase("uk-UA").trim();
+  input.addEventListener("input", () => {
+    const q = normalize(input.value);
+    let shown = 0;
+    places.forEach(card => {
+      const match = !q || normalize(card.dataset.search).includes(q);
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    menuPlaces.forEach(link => {
+      const match = !q || normalize(link.dataset.search).includes(q);
+      link.hidden = !match;
+    });
+    regions.forEach(region => {
+      const visible = [...region.querySelectorAll(".place-card")].some(card => !card.hidden);
+      region.hidden = !visible;
+    });
+    empty.style.display = shown ? "none" : "block";
+  });
+})();
+</script>
+</body>
+</html>
