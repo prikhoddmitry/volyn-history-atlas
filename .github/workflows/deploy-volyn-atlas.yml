@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/atlas/**'
       - 'projects/volyn-history/**'
+      - 'scripts/build_volyn_atlas.py'
       - '.github/workflows/deploy-volyn-atlas.yml'
   workflow_dispatch:
 
@@ -27,6 +28,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build standalone card pages
+        run: |
+          python -m pip install --disable-pip-version-check "Markdown>=3.7,<4"
+          python scripts/build_volyn_atlas.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
