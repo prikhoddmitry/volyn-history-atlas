@@ -223,7 +223,7 @@ def page(source_path: Path, source: str, body: str) -> str:
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{title} — карточка Геоисторического атласа Волыни.">
-<title>{title} · Геоисторический атлас Волыни</title>
+<title>{title} · Волынский геоисторический атлас</title>
 <style>
 :root{{--ink:#20302e;--muted:#6d7974;--paper:#f2f0e8;--panel:#fffefa;--line:#dedbcf;--green:#244f49;--gold:#bd8050}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}}
@@ -256,7 +256,7 @@ a{{color:#245b55;text-underline-offset:3px}}
 @media print{{body{{background:white}}.site-head{{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}}.site-head a,.site-name{{color:#333}}.wrap{{margin:0 auto;padding:0}}.card{{border:0;box-shadow:none;padding:0}}.map-frame{{height:330px}}.map-panel{{break-inside:avoid}}}}
 </style></head>
 <body>
-<header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Геоисторический атлас Волыни</div></header>
+<header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Волынский геоисторический атлас</div></header>
 <main class="wrap"><article class="card">{maps}<div class="card-content">{body}</div></article></main>
 </body></html>"""
 
