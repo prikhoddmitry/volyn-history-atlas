@@ -46,12 +46,12 @@ main{min-width:0}
 .region-kicker{font-size:10px;letter-spacing:.15em;font-weight:800;color:#71857b}
 .region-heading h2{font:500 26px/1.15 Georgia,serif;margin:4px 0}
 .region-heading p{margin:0;color:#66736d;font-size:12px}
-.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:9px}
-.place-card{border:1px solid #e8e5dc;border-radius:9px;background:#fff;padding:10px 11px;min-width:0;scroll-margin-top:16px}
-.place-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:9px;align-items:start;grid-auto-rows:min-content}
+.place-card{border:1px solid #e8e5dc;border-radius:9px;background:#fff;padding:9px 10px;min-width:0;align-self:start;scroll-margin-top:16px}
+.place-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
 .place-heading h4{font-size:13px;margin:0;font-weight:700}
 .place-count{font-size:10px;color:#7a8580;white-space:nowrap}
-.card-links{display:grid;gap:5px}
+.card-links{display:grid;gap:4px}
 .card-link{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #edf0eb;border-radius:6px;padding:6px 7px;background:#fbfcf9;min-width:0;transition:border-color .15s,background .15s}
 .card-link:hover{border-color:#9bb3a6;background:#f3f8f4}
 .card-mark{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:5px;background:var(--green2);color:var(--green);font-size:10px;font-weight:800}
@@ -81,7 +81,7 @@ footer a{color:var(--green)}
     <label class="search"><input id="search" type="search" placeholder="Поиск по названию или карточке" autocomplete="off"></label>
     <p class="search-help">Поиск по населённым пунктам, локальностям и именам файлов.</p>
     <nav id="menu"><div class="nav-region" data-region-menu="stubla">
-    <a class="nav-region-link" href="#region-stubla"><span>Пересопницко-Стублянский ареал</span><small>9 пунктов</small></a>
+    <a class="nav-region-link" href="#region-stubla"><span>Пересопницкая округа</span><small>9 пунктов</small></a>
     <details open><summary>Населённые пункты</summary><div class="nav-micro"><a class="nav-place" href="#place-stubla-0-0" data-search="пересопница пастівник шпихлір замостя мигор peresopnytsia-detynets-shpykhliar.md peresopnytsia-okolny-horod.md peresopnytsia-myhor-posad.md peresopnytsia-pastivnyk-settlement-1.md peresopnytsia-pastivnyk-central-cemetery.md peresopnytsia-pastivnyk-north-cemetery.md peresopnytsia-village-slab-burials-unlocated.md peresopnytsia-south-omelyanivka-settlement-2014.md peresopnytsia-zamostia-left-bank-posad.md peresopnytsia-zhukiv-ostrivets-settlement.md peresopnytsia-north-outskirts-map-point-6.md">Пересопница</a><a class="nav-place" href="#place-stubla-0-1" data-search="білів  biliv-hillfort-1.md">Білів</a><a class="nav-place" href="#place-stubla-0-2" data-search="старожуків  starozhukiv-settlement-1.md starozhukiv-kurgan-cemetery-1.md">Старожуків</a><a class="nav-place" href="#place-stubla-0-3" data-search="новожуків / историческая искра искра жуков novozhukiv-zhukiv-hillfort-and-castle.md">Новожуків / историческая Искра</a><a class="nav-place" href="#place-stubla-0-4" data-search="шпаків  shpakiv-hillfort-candidate.md">Шпаків</a><a class="nav-place" href="#place-stubla-0-5" data-search="лукарівка  lukarivka-hillfort-candidate.md">Лукарівка</a><a class="nav-place" href="#place-stubla-0-6" data-search="милостів  milostiv-multilayer-settlement-680-rv.md">Милостів</a><a class="nav-place" href="#place-stubla-0-7" data-search="заріцьк  zaritsk-hillfort-and-settlement-678-rv.md">Заріцьк</a><a class="nav-place" href="#place-stubla-0-8" data-search="сухівці  sukhivtsi-1.md">Сухівці</a></div></details>
   </div><div class="nav-region" data-region-menu="klevan">
     <a class="nav-region-link" href="#region-klevan"><span>Клеванская округа</span><small>12 пунктов</small></a>
@@ -104,7 +104,7 @@ footer a{color:var(--green)}
       <div class="direct-note">Каждая карточка открывается как самостоятельная HTML-страница. Редакторские Markdown-исходники доступны в GitHub.</div>
     </section>
     <div id="catalog"><section class="region-section" id="region-stubla" data-region="stubla">
-    <header class="region-heading"><div class="region-kicker">АРЕАЛ 01</div><h2>Пересопницко-Стублянский ареал</h2><p>Княжеский центр Пересопница и группа памяток бассейна Стубли; группировка источниковая, не административная.</p></header>
+    <header class="region-heading"><div class="region-kicker">АРЕАЛ 01</div><h2>Пересопницкая округа</h2><p>Княжеский центр Пересопница и группа памяток бассейна Стубли; группировка источниковая, не административная.</p></header>
     <div class="place-grid"><article class="place-card" id="place-stubla-0-0" data-search="пересопница пастівник шпихлір замостя мигор peresopnytsia-detynets-shpykhliar.md peresopnytsia-okolny-horod.md peresopnytsia-myhor-posad.md peresopnytsia-pastivnyk-settlement-1.md peresopnytsia-pastivnyk-central-cemetery.md peresopnytsia-pastivnyk-north-cemetery.md peresopnytsia-village-slab-burials-unlocated.md peresopnytsia-south-omelyanivka-settlement-2014.md peresopnytsia-zamostia-left-bank-posad.md peresopnytsia-zhukiv-ostrivets-settlement.md peresopnytsia-north-outskirts-map-point-6.md">
         <div class="place-heading"><h4>Пересопница</h4><span class="place-count">11 карточек</span></div>
         <div class="card-links"><a class="card-link" href="cards/peresopnytsia-detynets-shpykhliar.html">
