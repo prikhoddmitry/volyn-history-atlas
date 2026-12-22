@@ -72,77 +72,7 @@ footer a{color:var(--green)}
 </head>
 <body>
 <header class="top">
-  <svg class="top-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 520" role="img" aria-label="Речной ландшафт Волыни, городище и историческая картография">
-<defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#203d32"/><stop offset="1" stop-color="#82906a"/></linearGradient>
- <linearGradient id="land" x2="0" y2="1"><stop stop-color="#64764a"/><stop offset="1" stop-color="#172e25"/></linearGradient>
- <linearGradient id="river" x2="0" y2="1"><stop stop-color="#a8c1b2"/><stop offset=".45" stop-color="#547d79"/><stop offset="1" stop-color="#294f4b"/></linearGradient>
- <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#d6c18a"/><stop offset="1" stop-color="#8f7547"/></linearGradient>
- <linearGradient id="shade" x2="1"><stop stop-color="#071d18" stop-opacity=".88"/><stop offset=".55" stop-color="#0b251d" stop-opacity=".35"/><stop offset="1" stop-color="#10291f" stop-opacity=".05"/></linearGradient>
- <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
- <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 4L12 1M-2 11L7 9" stroke="#8d7852" stroke-opacity=".15" stroke-width="1"/></pattern>
-</defs>
-<rect width="1800" height="520" fill="url(#sky)"/>
-<!-- distant ridges -->
-<path d="M0 170 Q190 90 370 145 T730 120 T1080 145 T1450 100 T1800 125V520H0Z" fill="#435b3d"/>
-<path d="M0 220 Q210 135 410 205 T790 175 T1180 195 T1510 160 T1800 190V520H0Z" fill="#526b43"/>
-<!-- wooded river valley -->
-<path d="M0 270 Q230 170 440 250 T850 225 T1240 250 T1600 205 T1800 230V520H0Z" fill="#304e35"/>
-<path d="M0 355 Q230 245 480 320 T920 300 T1320 320 T1800 275V520H0Z" fill="url(#land)"/>
-<g fill="#152e24" opacity=".8">
- <path d="M0 255l35-55 35 55 35-75 40 75 40-48 38 48 45-82 40 82 40-55 40 55Z"/>
- <path d="M980 255l35-65 35 65 40-82 42 82 35-55 42 55 38-75 40 75 40-48 38 48Z"/>
- <path d="M1390 230l30-60 35 60 40-75 40 75 35-48 38 48 35-70 40 70 35-48 35 48Z"/>
-</g>
-<!-- winding river -->
-<path d="M640 520 C720 435 820 430 850 365 C890 280 790 265 860 205 C940 130 1120 175 1190 110 C1230 72 1205 35 1175 0" fill="none" stroke="#b3c5a9" stroke-width="78" opacity=".2" filter="url(#blur)"/>
-<path d="M640 520 C720 435 820 430 850 365 C890 280 790 265 860 205 C940 130 1120 175 1190 110 C1230 72 1205 35 1175 0" fill="none" stroke="url(#river)" stroke-width="45"/>
-<path d="M640 520 C720 435 820 430 850 365 C890 280 790 265 860 205 C940 130 1120 175 1190 110 C1230 72 1205 35 1175 0" fill="none" stroke="#d4d7b6" stroke-width="2.5" opacity=".65"/>
-<!-- topographic contours -->
-<g fill="none" stroke="#d3c28f" stroke-width="1.5" opacity=".28">
- <path d="M-20 70Q180-10 340 65T660 45T960 60"/><path d="M-20 95Q180 15 340 90T660 70T960 85"/>
- <path d="M-20 120Q180 40 340 115T660 95T960 110"/><path d="M-20 145Q180 65 340 140T660 120T960 135"/>
- <path d="M0 390Q180 300 360 375T700 360"/><path d="M0 415Q180 325 360 400T700 385"/>
- <path d="M0 440Q180 350 360 425T700 410"/>
- <path d="M1250 335Q1400 255 1540 325T1820 300"/><path d="M1240 360Q1400 280 1540 350T1820 325"/>
- <path d="M1230 385Q1400 305 1540 375T1820 350"/>
-</g>
-<!-- hillfort mound -->
-<g transform="translate(145 135)">
- <ellipse cx="170" cy="290" rx="220" ry="38" fill="#0b211a" opacity=".65"/>
- <path d="M-55 285Q-20 125 100 70Q235 10 345 125Q405 190 390 285Z" fill="#617448" stroke="#b5a16e" stroke-width="3"/>
- <path d="M-30 260Q20 120 135 95Q265 70 360 210" fill="none" stroke="#c1b17b" stroke-width="5" opacity=".55"/>
- <path d="M72 120L95 92L116 103L140 73L164 91L187 64L210 88L235 78L260 112L281 123" fill="none" stroke="#d5c18b" stroke-width="9" stroke-linecap="round"/>
- <path d="M72 120L95 92L116 103L140 73L164 91L187 64L210 88L235 78L260 112L281 123" fill="none" stroke="#263b2b" stroke-width="3"/>
- <g fill="#263d2d" stroke="#d5c18b" stroke-width="2"><path d="M96 115V82L112 70L128 82V115Z"/><path d="M155 103V67L174 53L193 67V103Z"/><path d="M220 112V80L239 66L258 80V112Z"/></g>
-</g>
-<!-- parchment cartographic field blended on right -->
-<path d="M1350 0H1800V520H1280Q1370 420 1335 320Q1295 205 1350 0Z" fill="#c6b184" opacity=".42"/>
-<path d="M1350 0H1800V520H1280Q1370 420 1335 320Q1295 205 1350 0Z" fill="url(#paper)" opacity=".8"/>
-<g fill="none" stroke="#725f40" stroke-width="2" opacity=".45">
- <path d="M1380 45Q1480 5 1570 65T1800 45"/><path d="M1365 75Q1480 35 1570 95T1800 75"/>
- <path d="M1350 105Q1480 65 1570 125T1800 105"/><path d="M1350 390Q1480 330 1580 390T1800 370"/>
- <path d="M1340 420Q1480 360 1580 420T1800 400"/>
-</g>
-<g fill="none" stroke="#547b79" stroke-width="4" opacity=".75">
- <path d="M1460 0Q1510 80 1460 155T1510 310T1470 520"/>
- <path d="M1670 0Q1620 90 1680 170T1630 330T1690 520"/>
-</g>
-<g fill="#8b7047" stroke="#4f432f" stroke-width="2">
- <circle cx="1460" cy="155" r="8"/><circle cx="1600" cy="280" r="7"/><circle cx="1720" cy="115" r="8"/><circle cx="1510" cy="420" r="7"/>
-</g>
-<!-- archaeological finds -->
-<g transform="translate(1655 365)">
- <path d="M-28-86Q-4-98 20-84L30-66Q18-38 38 4Q52 52 18 88Q-12 106-42 80Q-63 49-46 5Q-32-37-28-86Z" fill="#985b3e" stroke="#503a2b" stroke-width="5"/>
- <path d="M-29-83Q-4-96 19-82L25-64Q-5-51-36-64Z" fill="#3c3026" stroke="#503a2b" stroke-width="4"/>
- <path d="M-42-20Q-5-3 32-22M-46 12Q-7 30 39 10M-36 43Q-4 60 29 42" fill="none" stroke="#d4a36f" stroke-width="5"/>
-</g>
-<g transform="translate(1490 440)" fill="url(#gold)" stroke="#4e402d" stroke-width="5">
- <path d="M0-50Q26-43 29-16L12 10H-12L-29-16Q-26-43 0-50Z"/><path d="M-12 10L-27 48L0 30L27 48L12 10Z"/>
-</g>
-<rect width="1800" height="520" fill="url(#shade)"/>
-<rect width="1800" height="520" fill="none" stroke="#b99b5d" stroke-opacity=".6" stroke-width="4"/>
-</svg>
+  <img class="top-art" src="assets/geohistorical-header-approved.webp" alt="Утверждённая панорама: городище, речная долина, историческая карта и археологические находки" loading="eager" fetchpriority="high">
   <div class="kicker">История · археология · геоистория</div>
   <h1>Волынский геоисторический атлас</h1>
   <p class="top-sub">Историко-географические ареалы, населённые пункты и археологические памятники Волыни.</p>
