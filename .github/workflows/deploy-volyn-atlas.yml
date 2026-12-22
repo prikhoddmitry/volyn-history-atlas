@@ -1,4 +1,4 @@
-name: Deploy Volyn geo-historical atlas
+name: Deploy Volyn Historical-Geographical Atlas
 
 on:
   push:
