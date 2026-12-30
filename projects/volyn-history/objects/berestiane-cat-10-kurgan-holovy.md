@@ -32,7 +32,7 @@
 
 ## 5. Источники
 
-1. Hupało W. D. *Wyniki badań na cmentarzysku kurhanowym koło wsi Bereściany na Wołyniu*. Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XX. Rzeszów, 1999. S. 233–256, особенно s. 233–235 (локализация, описание группы, таблица размеров, карта и план). [PDF статьи](../../../../../../).
+1. Hupało W. D. *Wyniki badań na cmentarzysku kurhanowym koło wsi Bereściany na Wołyniu*. Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XX. Rzeszów, 1999. S. 233–256, особенно s. 233–235 (локализация, описание группы, таблица размеров, карта и план). PDF статьи сохранён в Library ChatGPT: `Hupalo_Berestiane_1999_MSROA_XII.pdf`.
 2. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. *Археологічні пам’ятки Волинської області*. Луцьк, 2017. Печатная с. 441, описательный каталог Берестян, запись № 10. [Полный PDF издания](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445).
 
 **Статус карточки:** краткая карточка расширена данными опубликованного полевого исследования. Сопоставление «Берестяне-10» и группы Hołowy вероятное, основано на совпадении микротопонима, направления и расстояния; безусловное тождество систем нумерации не утверждается.
