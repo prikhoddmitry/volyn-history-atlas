@@ -42,41 +42,42 @@ TECHNICAL_FIELD_RE = re.compile(
     re.I | re.S,
 )
 TECHNICAL_SECTION_RE = re.compile(
-    r"<h2\\b[^>]*>\\s*(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:Хронологическое решение|"
-    r"Источниковые ограничения(?:\\s+и\\s+исследовательские задачи)?|"
+    r"<h2\b[^>]*>\s*(?:\d+(?:\.\d+)*[.)]?\s*)?(?:Хронологическое решение|"
+    r"Источниковые ограничения(?:\s+и\s+исследовательские задачи)?|"
     r"Исследовательские задачи|Хронологический статус в проекте|"
     r"Хронологічний статус у проєкті|Внутренние технические заметки|"
     r"Внутрішні технічні нотатки|Редакторские заметки|Редакторські нотатки)"
-    r"\\s*</h2>.*?(?=<h2\\b|$)",
+    r"\s*</h2>.*?(?=<h2\b|$)",
     re.I | re.S,
 )
 
 # Research TODO lists are retained in Markdown but omitted from reader-facing HTML.
 # If an unresolved-questions section ends with a concise card-status paragraph,
-# preserve that factual qualification while removing the internal task list.
+# preserve that factual qualification while removing only the internal task list.
 EDITORIAL_STATUS_SECTION_RE = re.compile(
-    r"<h2\\b[^>]*>\\s*(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:"
-    r"Нерешённые вопросы(?:\\s+и\\s+дальнейшая проверка)?|"
-    r"Статус и дальнейшие источниковые задачи)\\s*</h2>.*?"
-    r"(?P<status><p>\\s*<strong>\\s*Статус(?: карточки)?\\s*: ?\\s*</strong>.*?</p>)",
+    r"<h2\b[^>]*>\s*(?:\d+(?:\.\d+)*[.)]?\s*)?(?:"
+    r"Нерешённые вопросы(?:\s+и\s+дальнейшая проверка)?|"
+    r"Статус и дальнейшие источниковые задачи)\s*</h2>.*?"
+    r"(?P<status><p>\s*<strong>\s*Статус(?: карточки)?\s*:?\s*</strong>.*?</p>)",
     re.I | re.S,
 )
 EDITORIAL_SECTION_RE = re.compile(
-    r"<h2\\b[^>]*>\\s*(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:"
+    r"<h2\b[^>]*>\s*(?:\d+(?:\.\d+)*[.)]?\s*)?(?:"
     r"Следующие исследовательские действия|Следующие проверки|"
-    r"Нерешённые вопросы(?:\\s+и\\s+дальнейшая проверка)?|"
+    r"Нерешённые вопросы(?:\s+и\s+дальнейшая проверка)?|"
     r"Статус и дальнейшие источниковые задачи|"
     r"Архивные шифры для дальнейшей проверки|Исследовательская рукопись)"
-    r"\\s*</h2>.*?(?=<h2\\b|$)",
+    r"\s*</h2>.*?(?=<h2\b|$)",
     re.I | re.S,
 )
 EDITORIAL_SUBSECTION_RE = re.compile(
-    r"<h3\\b[^>]*>\\s*(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:"
+    r"<h3\b[^>]*>\s*(?:\d+(?:\.\d+)*[.)]?\s*)?(?:"
     r"Следующий этап|Следующие проверки|Решение для атласа|"
     r"Что проверить в первую очередь)"
-    r"\\s*</h3>.*?(?=<h3\\b|<h2\\b|$)",
+    r"\s*</h3>.*?(?=<h3\b|<h2\b|$)",
     re.I | re.S,
 )
+
 def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
     """Remove project-management metadata from public HTML, not from sources."""
     removed: list[str] = []
@@ -87,7 +88,7 @@ def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
 
     body = TECHNICAL_FIELD_RE.sub(remove_field, body)
     body = TECHNICAL_SECTION_RE.sub("", body)
-    body, kept_status_sections = EDITORIAL_STATUS_SECTION_RE.subn(r"\\g<status>", body)
+    body, kept_status_sections = EDITORIAL_STATUS_SECTION_RE.subn(r"\g<status>", body)
     if kept_status_sections:
         removed.extend(["нерешённые вопросы / дальнейшие задачи"] * kept_status_sections)
     body, removed_sections = EDITORIAL_SECTION_RE.subn("", body)
