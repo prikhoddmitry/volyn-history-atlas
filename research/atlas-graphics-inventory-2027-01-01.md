@@ -6,8 +6,8 @@
 
 - Карточек объектов в исходном корпусе: 141.
 - Карточек с локальными изображениями из assets/cartography: 81.
-- Файлов изображений в каталоге: 44; используются в карточках: 33; без обнаруженных ссылок из карточек: 11.
-- Вставок изображений в карточках: 134; отсутствующих локальных файлов по обнаруженным относительным ссылкам: 3.
+- Файлов изображений в каталоге: 44; используются в карточках: 34; без обнаруженных ссылок из карточек: 10.
+- Вставок изображений в карточках: 134; отсутствующих локальных файлов по обнаруженным относительным ссылкам: 0.
 
 ## Файлы без обнаруженных карточных ссылок
 
@@ -21,13 +21,10 @@
 - projects/volyn-history/assets/cartography/73d6fe50fafb3d6f9de9-p14.png
 - projects/volyn-history/assets/cartography/8928ccbe60afcd23318a-p15.png
 - projects/volyn-history/assets/cartography/ceade99b223a2d9bc21b-p2.png
-- projects/volyn-history/assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg
 
 ## Неразрешённые локальные ссылки
 
-- berestiane-archaeological-complex.md:87 → ../assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg
-- mochulky-tshynets-medieval-settlement.md:49 → ../assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg
-- zhobryn-historical-settlement.md:57 → ../assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg
+- Нет.
 
 ## Полная таблица соответствий
 
