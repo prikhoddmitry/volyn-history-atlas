@@ -89,6 +89,23 @@
 
 **Разграничение индексов:** в монографии используются кириллические С-1…С-10. Их соответствие нумерации курганов в статье 1995 г. не установлено и не должно предполагаться только по совпадающему микротопониму.
 
+### Просмотр планов и таблиц монографии 2006 г.
+
+Монография содержит повторную, местами более подробную графическую публикацию тех же десяти курганов C-1—C-10: общий план — рис. 36 (печатная с. 46), параметры и ширина/глубина кольцевых рвов — табл. 3 (с. 47), индивидуальные планы/профили — рис. 37–46 (с. 48–57). Предметные материалы и краниометрия находятся отдельно: рис. 51 (с. 65), рис. 52 (с. 69), табл. 4 (с. 78). Эти изображения не создают новых объектов и сохраняют индексы C-1—C-10.
+
+<div class="source-pdf-viewer">
+  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=48&zoom=page-fit" name="berestiane-sermen-2006-pdf" title="В. Гупало, 2006 — курганный могильник Сермень, общий план" width="100%" height="760" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Графика Сермени в монографии 2006 года">
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=48&zoom=page-fit" target="berestiane-sermen-2006-pdf">Общий план · рис. 36, печ. с. 46 / PDF 48</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=49&zoom=page-fit" target="berestiane-sermen-2006-pdf">Параметры и рвы · табл. 3, печ. с. 47 / PDF 49</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=50&zoom=page-fit" target="berestiane-sermen-2006-pdf">Индивидуальные планы C-1—C-10 · рис. 37–46, печ. с. 48–57 / PDF 50–59</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=67&zoom=page-fit" target="berestiane-sermen-2006-pdf">Инвентарь · рис. 51, печ. с. 65 / PDF 67</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=71&zoom=page-fit" target="berestiane-sermen-2006-pdf">Пряжки C-3 · рис. 52, печ. с. 69 / PDF 71</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=80&zoom=page-fit" target="berestiane-sermen-2006-pdf">Краниометрия C-1/C-2/C-9 · табл. 4, печ. с. 78 / PDF 80</a>
+</nav>
+<p class="source-pdf-note">Оригинальный PDF загружается с Chytvo; копии страниц монографии в атлас не загружаются.</p>
+
 ## 5. Хронология и погребальный обряд
 
 Полный анализ монографии (печатные с. 45–58, 75–76, 82–84 и 97–98) подтверждает, что автор относит могильник Сермень к XII в. В главе 3 он выделяет отдельный этап погребальной практики последней четверти XI–XII вв.; для Сермени особенно характерны отсутствие очистительных огней и ритуальной пищи, более унифицированный обряд и изменения положения рук умерших (с. 82–84, 98). В инвентаре преобладают изделия, которые автор связывает с местными городскими центрами (с. 98).
