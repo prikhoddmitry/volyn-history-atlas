@@ -126,11 +126,11 @@
   <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=35&zoom=page-fit" name="berestiane-holovy-2006-pdf" title="В. Гупало, 2006 — курганный могильник Hołowy, общий план" width="100%" height="760" loading="lazy"></iframe>
 </div>
 <nav class="source-pdf-nav" aria-label="Графика Hołowy в монографии 2006 года">
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=34&zoom=page-fit" target="berestiane-holovy-2006-pdf">Параметры 13 курганов · табл. 2, печ. с. 28 / PDF 30</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=31&zoom=page-fit" target="berestiane-holovy-2006-pdf">Общий план группы · рис. 21, печ. с. 29 / PDF 31</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=36&zoom=page-fit" target="berestiane-holovy-2006-pdf">Индивидуальные планы Г-1—Г-13 · рис. 22–35, печ. с. 30–44 / PDF 32–46</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=69&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 48, печ. с. 61 / PDF 63</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=72&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 50, печ. с. 64 / PDF 66</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=34&zoom=page-fit" target="berestiane-holovy-2006-pdf">Параметры 13 курганов · табл. 2, печ. с. 28 / PDF 34</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=31&zoom=page-fit" target="berestiane-holovy-2006-pdf">Общий план группы · рис. 21, печ. с. 29 / PDF 35</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=36&zoom=page-fit" target="berestiane-holovy-2006-pdf">Индивидуальные планы Г-1—Г-13 · рис. 22–35, печ. с. 30–44 / PDF 36–50</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=69&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 48, печ. с. 61 / PDF 69</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=72&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 50, печ. с. 64 / PDF 72</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=85&zoom=page-fit" target="berestiane-holovy-2006-pdf">Керамика · рис. 53, печ. с. 73 / PDF 85</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=32&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 11 · общий вид Hołowy, вставной лист без печатного номера / PDF 32</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=53&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 12–13 · полевые виды Hołowy, печ. с. 45 / PDF 53</a>
