@@ -51,20 +51,30 @@
 1. **Рис. 2, печатная с. 7, позиция 10** — схема 14 археологических местонахождений вокруг Берестян. На ней городище Майдан (№ 10) показано отдельно от курганного могильника Майдан (№ 8). Это обзорная авторская схема; она не является геодезическим планом и не задаёт современные координаты или юридические границы.
 2. **Рис. 4, печатная с. 8** — «Схематичний план городища в уроч. Майдан». Легенда оригинала: 1 — вал, 2 — яма, 3 — болото. На схеме показаны овальная конфигурация укреплённой площадки, восточный въездной разрыв, яма внутри площадки и заболоченное окружение. В тексте автор определяет внутреннюю яму как котлован колодца диаметром 9–10 м.
 
-### Просмотр оригинального PDF
+### Страницы оригинального PDF
 
-Ниже загружается оригинальный файл с сайта «Чтива», а не копия, хранящаяся в репозитории атласа. Страница открывается из внешнего источника; при недоступности встроенного просмотра используйте прямые ссылки на соответствующие страницы PDF.
+В карточке сохранены две полные страницы скана монографии В. Гупало (2006), необходимые для идентификации и визуальной проверки городища Майдан. Это не реконструированные схемы и не обрезки: изображения передают целые физические страницы исходного PDF. Нумерация физического файла отделена от печатной пагинации.
 
-<div class="source-pdf-viewer">
-  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=10&zoom=page-fit" name="berestiane-maidan-hillfort-pdf" title="В. Гупало, Берестянські курганні могильники, 2006 — городище Майдан, рис. 4" width="100%" height="860" loading="lazy"></iframe>
-</div>
-<nav class="source-pdf-nav" aria-label="Страницы монографии Гупало 2006 года">
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" target="berestiane-maidan-hillfort-pdf">Карта 14 местонахождений · рис. 2, печ. с. 7 / PDF 9</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=10&zoom=page-fit" target="berestiane-maidan-hillfort-pdf">План городища Майдан · рис. 4, печ. с. 8 / PDF 10</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf" target="_blank" rel="noopener">Открыть полный оригинальный PDF на Chytvo</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/" target="_blank" rel="noopener">Библиографическая запись и страница произведения</a>
+<figure>
+  <a href="../assets/external-source-pages/hupalo-2006-berestiane-pdf-page-009.webp" target="_blank" rel="noopener">
+    <img src="../assets/external-source-pages/hupalo-2006-berestiane-pdf-page-009.webp" alt="Полная страница 9 исходного PDF: рис. 2, схема местонахождений памятников возле Берестян; позиция 10 обозначает городище Майдан." loading="lazy" decoding="async">
+  </a>
+  <figcaption>Физическая PDF 9 · печатная с. 7 · рис. 2. Позиция 8 — курганный могильник Майдана; позиция 10 — отдельное городище Майдан.</figcaption>
+</figure>
+
+<figure>
+  <a href="../assets/external-source-pages/hupalo-2006-berestiane-pdf-page-010.webp" target="_blank" rel="noopener">
+    <img src="../assets/external-source-pages/hupalo-2006-berestiane-pdf-page-010.webp" alt="Полная страница 10 исходного PDF: рис. 3 и схематический план городища Майдан, рис. 4." loading="lazy" decoding="async">
+  </a>
+  <figcaption>Физическая PDF 10 · печатная с. 8 · рис. 3–4. Рис. 4 — схематический план городища Майдан; легенда: 1 — вал, 2 — яма, 3 — болото.</figcaption>
+</figure>
+
+<nav class="source-pdf-nav" aria-label="Оригинальный PDF монографии Гупало 2006 года">
+  <a href="https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content#page=9" target="_blank" rel="noopener">Открыть оригинал: физ. PDF 9 / печ. с. 7</a>
+  <a href="https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content#page=10" target="_blank" rel="noopener">Открыть оригинал: физ. PDF 10 / печ. с. 8</a>
+  <a href="https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content" target="_blank" rel="noopener">Открыть полный оригинальный PDF на Shron</a>
 </nav>
-<p class="source-pdf-note">Атлас не хранит и не раздаёт копии страниц монографии 2006 г. Просмотрщик обращается к файлу на внешнем сайте Chytvo. В тексте карточки приведены авторское описание и точные ссылки на рисунки и печатные страницы.</p>
+<p class="source-pdf-note">Страницы подготовлены из полного скана монографии, сверенного с PDF в исследовательском архиве. В карточке показываются только две страницы, необходимые для данного объекта; полная копия монографии в репозиторий не добавляется.</p>
 
 ## 6. Открытые вопросы
 
@@ -76,7 +86,7 @@
 
 ## Источники
 
-1. **Гупало В.** *Берестянські курганні могильники кінця X–XII століть*. Львів: ДВЦ НТШ, 2006. 108 с., 21 фото. Для городища Майдан: печатная с. 6; рис. 2, с. 7, позиция 10; рис. 4, с. 8. [Страница произведения и оригинальный PDF на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
+1. **Гупало В.** *Берестянські курганні могильники кінця X–XII століть*. Львів: ДВЦ НТШ, 2006. 108 с., 21 фото. Для городища Майдан: печатная с. 6; рис. 2, с. 7, позиция 10; рис. 4, с. 8. [Оригинальный PDF на Shron](https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content).
 2. **Кучинко М. М., Охріменко Г. В., Златогорський О. Є.** (упоряд.). *Археологічні пам’ятки Волинської області*. Луцьк: Вежа-Друк, 2017. Второй «Словник пам’яток археології Ківерцівського району», печатная с. 517, строка 8: «Берестяне-5 — городище», дата неопределённая, ур. «Майдан», около 3 км к юго-западу от села. [второй словник, печатная с. 517 / PDF 521](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=521) — запись «Берестяне-5 — городище», строка 8.
 
 **Статус источниковой базы:** полный скан монографии 2006 г. проверен постранично; текстовое описание и рис. 2/4 визуально сверены. Каталожная запись второго словника 2017 г. найдена и сопоставлена по типу/урочищу; окончательный crosswalk без первичного паспорта не заявляется.
