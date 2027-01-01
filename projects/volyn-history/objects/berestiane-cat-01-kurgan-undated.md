@@ -24,6 +24,6 @@
 
 ## Источники
 
-1. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. (упоряд.). *Археологічні пам’ятки Волинської області*. Луцьк: Вежа-Друк, 2017. Печатная с. 441, описательный список Берестян, соответствующая строка; для сопоставления нумерации — печатные с. 517–518. [Полный PDF издания](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf).
+1. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. (упоряд.). *Археологічні пам’ятки Волинської області*. Луцьк: Вежа-Друк, 2017. [описательный перечень Берестян, печатная с. 441 / PDF 445](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445); для сопоставления нумерации — [второй словник, печатная с. 517 / PDF 521](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=521) и [второй словник, печатная с. 518 / PDF 522](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=522).
 
 **Статус источниковой базы:** одна каталожная запись; первичный полевой документ и отдельная графическая документация пока не выявлены.
