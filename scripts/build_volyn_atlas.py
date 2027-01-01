@@ -82,6 +82,10 @@ EDITORIAL_SUBSECTION_RE = re.compile(
     r"\s*</h3>.*?(?=<h3\b|<h2\b|$)",
     re.I | re.S,
 )
+EDITORIAL_DECISION_PARAGRAPH_RE = re.compile(
+    r"<p>\s*<strong>\s*Решение для атласа\s*: ?\s*</strong>.*?</p>",
+    re.I | re.S,
+)
 
 def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
     """Remove project-management metadata from public HTML, not from sources."""
@@ -106,6 +110,9 @@ def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
     body, removed_subsections = EDITORIAL_SUBSECTION_RE.subn("", body)
     if removed_subsections:
         removed.extend(["редакторский подраздел"] * removed_subsections)
+    body, removed_decisions = EDITORIAL_DECISION_PARAGRAPH_RE.subn("", body)
+    if removed_decisions:
+        removed.extend(["редакторское решение для атласа"] * removed_decisions)
     # Clean empty paragraphs and line breaks left where a metadata field lived.
     body = re.sub(r"<p>\s*(?:(?:<br\s*/?>)\s*)*</p>", "", body, flags=re.I)
     body = re.sub(r"(<p>)\s*(?:<br\s*/?>\s*)+", r"\1", body, flags=re.I)
