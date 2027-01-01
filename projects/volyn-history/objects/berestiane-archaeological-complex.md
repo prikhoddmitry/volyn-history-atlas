@@ -87,6 +87,8 @@
   <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" name="berestiane-2006-overview-pdf" title="В. Гупало, 2006 — карта археологических местонахождений Берестян" width="100%" height="860" loading="lazy"></iframe>
 </div>
 <nav class="source-pdf-nav" aria-label="Иллюстрации монографии Гупало 2006 года">
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=7&zoom=page-fit" target="berestiane-2006-overview-pdf">Региональная карта и фото 1 рва городища Бичалка · физ. PDF 7</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=8&zoom=page-fit" target="berestiane-2006-overview-pdf">Фото 2–3 городища Бичалка · физ. PDF 8</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" target="berestiane-2006-overview-pdf">14 археологических местонахождений · рис. 2, печ. с. 7 / PDF 9</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=10&zoom=page-fit" target="berestiane-2006-overview-pdf">Поселение Сермень и городище Майдан · рис. 3–4, печ. с. 8 / PDF 10</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=11&zoom=page-fit" target="berestiane-2006-overview-pdf">Поселение на окраине Берестян · рис. 5, печ. с. 9 / PDF 11</a>
