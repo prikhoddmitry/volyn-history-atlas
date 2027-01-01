@@ -59,7 +59,7 @@
 </div>
 <nav class="source-pdf-nav" aria-label="Графика Hołowy в монографии 2006 года">
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=34&zoom=page-fit" target="berestiane-holovy-2006-pdf">Параметры 13 курганов · табл. 2, печ. с. 28 / PDF 34</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=31&zoom=page-fit" target="berestiane-holovy-2006-pdf">Общий план группы · рис. 21, печ. с. 29 / PDF 35</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=35&zoom=page-fit" target="berestiane-holovy-2006-pdf">Общий план группы · рис. 21, печ. с. 29 / PDF 35</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=36&zoom=page-fit" target="berestiane-holovy-2006-pdf">Г-1 · рис. 22, печ. с. 30 / PDF 36</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=37&zoom=page-fit" target="berestiane-holovy-2006-pdf">Г-2 · рис. 23, печ. с. 31 / PDF 37</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=38&zoom=page-fit" target="berestiane-holovy-2006-pdf">Г-3 · рис. 24, печ. с. 32 / PDF 38</a>
