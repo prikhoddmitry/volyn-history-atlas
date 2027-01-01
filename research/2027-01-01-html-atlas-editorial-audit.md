@@ -203,3 +203,12 @@
 ### Берестяне: историческая карта в обзорной карточке (01.01.2027)
 
 В обзорную карточку Берестян добавлен полный лист XXVIII-20 двухверстовой топографической карты Волынской губернии (май 1915, 1:84 000) как историко-топографический контекст. Она дополняет, но не заменяет специализированные планы курганных групп Майдана, Сермени и Hołowy; не использовать её для определения границ археологических объектов или координат. Изображение кликабельно, подпись и ссылки на OpenHeritage/MapyWIG присутствуют. Коммит карточки `ea2e39e230f2123550a7a8a4c6dc4c4362f75591`.
+
+
+### Final validation of the Berestiany map publication (01.01.2027)
+
+- Последний GitHub Pages workflow run `53158300888` завершился success на коммите `b8c3e2ae1c0743321eb7f6d5509f22c6771f9fda`.
+- Pages artifact: 141 standalone card pages + index; 6 coordinate maps; restored source JPEG is published as `assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg`.
+- The 1915 sheet is embedded and clickable in three cards: Berestiany overview, Mochulky and Zhobryn. It is explicitly classified as historical topographic context—not a site plan, archaeological excavation plan, boundary or coordinate source.
+- The public artifact contains 135 image tags total: 134 content images have descriptive alt + `loading=lazy` + `decoding=async`; the approved homepage hero image is deliberately eager/fetch-priority-high. All local links and image resources resolve (0 missing local references). No Base64 chunk files are shipped in `assets/`.
+- All 141 card pages generated; 219 internal project/editorial task fragments excluded; 0 broken local Markdown links; six accepted source coordinate maps.

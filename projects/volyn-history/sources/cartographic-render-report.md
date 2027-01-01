@@ -518,3 +518,12 @@
 ## Дополнение от 01.01.2027: использование листа XXVIII-20 в обзорной карточке Берестян
 
 В `berestiane-archaeological-complex.md` встроен восстановленный лист XXVIII-20 как историко-топографический контекст Берестян и соседних населённых пунктов. В карточке явно сказано, что он не является археологическим планом и не задаёт контуры курганных групп или координаты. Изображение открывается по клику в полном разрешении; добавлены каталожная запись OpenHeritage и прямой оригинальный скан MapyWIG.
+
+
+### Final validation of the Berestiany map publication (01.01.2027)
+
+- Последний GitHub Pages workflow run `53158300888` завершился success на коммите `b8c3e2ae1c0743321eb7f6d5509f22c6771f9fda`.
+- Pages artifact: 141 standalone card pages + index; 6 coordinate maps; restored source JPEG is published as `assets/cartography/volyn-map-sheet-xxviii-20-1915.jpg`.
+- The 1915 sheet is embedded and clickable in three cards: Berestiany overview, Mochulky and Zhobryn. It is explicitly classified as historical topographic context—not a site plan, archaeological excavation plan, boundary or coordinate source.
+- The public artifact contains 135 image tags total: 134 content images have descriptive alt + `loading=lazy` + `decoding=async`; the approved homepage hero image is deliberately eager/fetch-priority-high. All local links and image resources resolve (0 missing local references). No Base64 chunk files are shipped in `assets/`.
+- All 141 card pages generated; 219 internal project/editorial task fragments excluded; 0 broken local Markdown links; six accepted source coordinate maps.
