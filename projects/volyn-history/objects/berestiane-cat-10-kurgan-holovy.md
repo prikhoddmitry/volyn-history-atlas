@@ -112,7 +112,7 @@
 
 Подготовлен отдельный указатель с точными подписями и печатными страницами: [графический указатель Берестянских курганных могильников](../sources/berestiane-figure-register.md).
 
-Для BER-CAT-10 монография 2006 г. содержит общий план Hołowy (рис. 21, с. 29), индивидуальные планы/профили Г-1—Г-13 (рис. 22–24 и 26–35, с. 30–44), общий поперечный профиль группы Г-4—Г-7 (рис. 25, с. 33), фото 12–13 (с. 45) и инвентарь (рис. 48, с. 61; рис. 50, с. 64). Рис. 25 — именно групповой профиль, а не четырнадцатый курган. У Г-12 план дан на с. 42, а полная подпись и легенда продолжаются на с. 43.
+Для BER-CAT-10 монография 2006 г. содержит общий план Hołowy (рис. 21, с. 29), индивидуальные планы/профили Г-1—Г-13 (рис. 22–24 и 26–35, с. 30–44), общий поперечный профиль группы Г-4—Г-7 (рис. 25, с. 33), фото 11 (ненумерованный вставной лист PDF 32), фото 12–13 (с. 45), предметные изображения (рис. 48, с. 61; рис. 50, с. 64), общую предметную фотографию фото 20 (с. 69; в том числе Г-3 и Г-11) и фото 21 (с. 70; Г-8, C-10, C-7). Рис. 25 — именно групповой профиль, а не четырнадцатый курган. У Г-12 план дан на с. 42, а полная подпись и легенда продолжаются на с. 43.
 
 **Первичная публикация 1999 г.:** [том XX на сайте издателя, статья № 8](https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-20-1999/). Монография 2006 г.: [авторская копия / описание на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
@@ -131,7 +131,11 @@
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=36&zoom=page-fit" target="berestiane-holovy-2006-pdf">Индивидуальные планы Г-1—Г-13 · рис. 22–35, печ. с. 30–44 / PDF 32–46</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=69&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 48, печ. с. 61 / PDF 63</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=72&zoom=page-fit" target="berestiane-holovy-2006-pdf">Инвентарь · рис. 50, печ. с. 64 / PDF 66</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=85&zoom=page-fit" target="berestiane-holovy-2006-pdf">Керамика · рис. 53, печ. с. 73 / PDF 75</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=85&zoom=page-fit" target="berestiane-holovy-2006-pdf">Керамика · рис. 53, печ. с. 73 / PDF 85</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=32&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 11 · общий вид Hołowy, вставной лист без печатного номера / PDF 32</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=53&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 12–13 · полевые виды Hołowy, печ. с. 45 / PDF 53</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=77&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 20 · находки из нескольких могильников, включая Г-3 и Г-11, печ. с. 69 / PDF 77</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=78&zoom=page-fit" target="berestiane-holovy-2006-pdf">Фото 21 · украшения из Г-8, C-10 и C-7, печ. с. 70 / PDF 78</a>
 </nav>
 <p class="source-pdf-note">Просмотрщик загружает исходный PDF с Chytvo. Публичные копии страниц монографии в репозитории не размещаются.</p>
 
