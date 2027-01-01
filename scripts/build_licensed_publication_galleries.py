@@ -86,26 +86,6 @@ SOURCES: list[dict[str, Any]] = [
         "pages": [{"pdf_page": i, "printed_page": 304 + i} for i in range(1, 6)],
         "cards": {"peresopnytsia-detynets-shpykhliar.html": list(range(1, 6))},
     },
-    {
-        "id": "peresopnytsia-adu-2023-zenodo",
-        "title": "І. Білько, Б. Прищепа, В. Коцюбайло; В. Коцюбайло. Розвідки та обстеження в Пересопниці",
-        "citation": "Білько І., Прищепа Б., Коцюбайло В. Розвідки в уроч. Пастівник у с. Пересопниця // Археологічні дослідження в Україні, 2023. Київ, 2025. С. 125–127; Коцюбайло В. Обстеження пам’яток давньоруської доби в с. Пересопниця. Там само. С. 128–129.",
-        "url": "https://zenodo.org/records/18055819/files/ADU_2023%20%282%29.pdf?download=1",
-        "publisher_page": "https://zenodo.org/records/18055819",
-        "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-        "license_url": LICENSE_URL,
-        "checksum_algorithm": "md5",
-        "checksum": "b3157171543c94276e4b9fd23ec45bcf",
-        "pdf_page_count_min": 129,
-        "pages": [{"pdf_page": i, "printed_page": i} for i in range(125, 130)],
-        "cards": {
-            "peresopnytsia-pastivnyk-settlement-1.html": [125, 126, 127],
-            "peresopnytsia-detynets-shpykhliar.html": [128, 129],
-        },
-        "card_notes": {
-            "peresopnytsia-detynets-shpykhliar.html": "Страницы 128–129 — часть обзорного обследования Пересопницы: в тексте рассматриваются детинец, Пастівник и Мигор. Схема на с. 128 показывает девять пунктов обследования и не является отдельным планом детинца.",
-        },
-    },
 ]
 
 
