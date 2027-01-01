@@ -116,6 +116,7 @@
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=68&zoom=page-fit" target="berestiane-maidan-2006-gallery">Инвентарь · рис. 47, печ. с. 60 / PDF 68</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=75&zoom=page-fit" target="berestiane-maidan-2006-gallery">Фото 16–17 · M-6, печ. с. 67 / PDF 75</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=76&zoom=page-fit" target="berestiane-maidan-2006-gallery">Фото 18–19 · M-7, печ. с. 68 / PDF 76</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=77&zoom=page-fit" target="berestiane-maidan-2006-gallery">Фото 20 · предметы из M-3, M-5, M-6, M-7 и других могильников, печ. с. 69 / PDF 77</a>
 </nav>
 <p class="source-pdf-note">Переходы к фотографиям 4–11 ведут на вставные листы без собственной печатной пагинации; в подписи указаны физические страницы PDF. Просмотрщик открывает оригинальную копию на Chytvo, без копирования страниц в GitHub.</p>
 
