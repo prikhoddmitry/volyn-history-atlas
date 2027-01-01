@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Generate one standalone HTML page per archaeological/history Markdown card."""
 from __future__ import annotations
+import base64
+import binascii
 import html
 import json
 import re
@@ -401,6 +403,50 @@ a{{color:#245b55;text-underline-offset:3px}}
 {('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>' + script) if coords else ''}
 </body></html>"""
 
+def restore_chunked_cartography() -> None:
+    """Reassemble the original JPEG stored as ordered Base64 parts in the source assets."""
+    chunks_dir = ASSETS_SOURCE / "cartography" / "chunks"
+    if not chunks_dir.exists():
+        return
+
+    pattern = re.compile(r"^1627c4db4da0419c7830\.jpg\.part(?P<part>\d+)\.b64$")
+    parts: dict[int, Path] = {}
+    for path in chunks_dir.glob("1627c4db4da0419c7830.jpg.part*.b64"):
+        match = pattern.match(path.name)
+        if match:
+            part_number = int(match.group("part"))
+            if part_number in parts:
+                raise SystemExit(f"Duplicate cartographic JPEG part: {part_number}")
+            parts[part_number] = path
+
+    expected = list(range(1, 14))
+    if sorted(parts) != expected:
+        raise SystemExit(
+            "Incomplete chunked cartographic JPEG: expected parts 1–13, "
+            f"found {sorted(parts)}."
+        )
+
+    encoded = "".join(
+        "".join(parts[number].read_text(encoding="ascii").split())
+        for number in expected
+    )
+    try:
+        image_bytes = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error) as exc:
+        raise SystemExit(f"Could not decode chunked cartographic JPEG: {exc}") from exc
+
+    if not image_bytes.startswith(b"\xff\xd8\xff"):
+        raise SystemExit("Reassembled cartographic asset does not have a JPEG signature.")
+
+    target = ASSETS_DEST / "cartography" / "1627c4db4da0419c7830.jpg"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(image_bytes)
+    print(
+        "Restored chunked cartographic JPEG "
+        f"from {len(expected)} Base64 parts ({len(image_bytes):,} bytes)."
+    )
+
+
 def main() -> None:
     if not SOURCE.exists():
         raise SystemExit(f"Markdown source directory not found: {SOURCE}")
@@ -413,7 +459,10 @@ def main() -> None:
     if ASSETS_DEST.exists():
         shutil.rmtree(ASSETS_DEST)
     if ASSETS_SOURCE.exists():
-        shutil.copytree(ASSETS_SOURCE, ASSETS_DEST)
+        # Chunk archives are build inputs, not public assets. Reassemble the
+        # original JPEG into the published asset directory after copying.
+        shutil.copytree(ASSETS_SOURCE, ASSETS_DEST, ignore=shutil.ignore_patterns("chunks"))
+        restore_chunked_cartography()
     renderer = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc", "attr_list"], output_format="html5")
     mapped_cards = []
     audit_cards = []
