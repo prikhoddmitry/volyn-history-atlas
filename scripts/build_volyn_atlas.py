@@ -202,7 +202,7 @@ def map_html(lat: str, lon: str, number: int) -> str:
   <div class="section-label">КАРТА РАСПОЛОЖЕНИЯ</div>
   <h2>Местоположение{suffix}</h2>
   <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Координатная точка по Атласу памяток Украины</span></p>
-  <div class="map-frame" id="{map_id}" role="img" aria-label="Спутниковая карта точки {html.escape(lat)}, {html.escape(lon)}">
+  <div class="map-frame" id="{map_id}" role="region" aria-label="Интерактивная спутниковая карта точки {html.escape(lat)}, {html.escape(lon)}">
     <div class="map-fallback" id="{map_id}-fallback">Спутниковую подложку загрузить не удалось. Координатная точка сохранена; откройте карту по внешней ссылке ниже.</div>
   </div>
   <p class="map-footnote">Маркер передаёт точку из вторичного цифрового источника. Спутниковый снимок не уточняет координатную точность, границы или площадь памятника.</p>
@@ -228,6 +228,8 @@ def map_script(source: str) -> str:
   const attribution = 'Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, Vantor, Earthstar Geographics, and the GIS User Community';
 
   function showFallback(id) {
+    const container = document.getElementById(id);
+    if (container) container.classList.add("unavailable");
     const node = document.getElementById(id + "-fallback");
     if (node) node.classList.add("visible");
   }
@@ -386,7 +388,8 @@ a{{color:#245b55;text-underline-offset:3px}}
 .map-coords code{{background:#e8efea;padding:3px 7px;border-radius:4px}}
 .map-frame{{position:relative;width:100%;height:430px;border-radius:8px;overflow:hidden;background:#e5e8e1}}
 .map-frame.leaflet-container{{font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}}
-.map-fallback{{display:none;position:absolute;z-index:1000;inset:0;padding:18px;place-items:center;text-align:center;background:rgba(245,246,240,.94);color:#42534d;font-size:13px}}
+.map-frame.unavailable{{height:118px;background:#f1f3ed;border:1px dashed #cbd4cc}}
+.map-fallback{{display:none;position:absolute;z-index:1000;inset:0;padding:14px;place-items:center;text-align:center;background:rgba(245,246,240,.96);color:#42534d;font-size:13px;line-height:1.45}}
 .map-fallback.visible{{display:grid}}
 .map-footnote,.map-open,.map-source{{font-size:12px}}.map-footnote{{color:var(--muted);margin:9px 0 5px!important}}.map-source{{color:var(--muted);margin:4px 0 8px!important}}.map-open{{font-weight:650}}
 @media(max-width:650px){{.wrap{{margin:13px auto 35px;padding:0 9px}}.card{{padding:17px 15px}}.map-frame{{height:340px}}.card-content h1{{font-size:29px}}}}
