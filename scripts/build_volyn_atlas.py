@@ -438,7 +438,7 @@ def restore_chunked_cartography() -> None:
     if not image_bytes.startswith(b"\xff\xd8\xff"):
         raise SystemExit("Reassembled cartographic asset does not have a JPEG signature.")
 
-    target = ASSETS_DEST / "cartography" / "1627c4db4da0419c7830.jpg"
+    target = ASSETS_DEST / "cartography" / "volyn-map-sheet-xxviii-20-1915.jpg"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(image_bytes)
     print(
