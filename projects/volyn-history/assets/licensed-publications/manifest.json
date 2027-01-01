@@ -1,0 +1,490 @@
+{
+  "build_spec_version": "2027-01-01-v1",
+  "spec_fingerprint": "ea498939e975047c59b034966451ea9699408477b6a76d787857a156dabae103",
+  "rendering": {
+    "format": "WebP",
+    "fallback_render_scale": 2.5,
+    "quality": 92,
+    "page_handling": "full PDF page; no crop, annotation, watermark, color or content editing",
+    "technical_change": "PDF page rasterized to WebP solely for browser display"
+  },
+  "license_notice": "Each publication page is redistributed under the license stated for that source. Third-party material separately credited by a source remains subject to its own rights.",
+  "sources": [
+    {
+      "id": "berestiane-sermen-hupalo-1995",
+      "title": "В. Д. Гупало. Дослідження курганного могильника в урочищі Сермень біля села Берестяне",
+      "citation": "Гупало В. Д. Дослідження курганного могильника в урочищі Сермень біля села Берестяне // Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XVI. Rzeszów, 1995. S. 143–163.",
+      "url": "https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf",
+      "publisher_page": "https://msroa.muzeum.rzeszow.pl/en/for-authors/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checksum_algorithm": "sha256",
+      "checksum": "8abf837396f8c44e5e6d1aadc865c1183636e2406c7ff29ea7d369145132edf7",
+      "pdf_page_count": 21,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "printed_page": 143
+        },
+        {
+          "pdf_page": 2,
+          "printed_page": 144
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": 145
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": 146
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": 147
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 148
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": 149
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": 150
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": 151
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": 152
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 153
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 154
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": 155
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 156
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": 157
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": 158
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": 159
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": 160
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": 161
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": 162
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": 163
+        }
+      ],
+      "cards": {
+        "berestiane-cat-08-kurgan-sermen.html": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "id": "berestiane-maidan-hupalo-1996",
+      "title": "В. Д. Гупало. Дослідження курганного могильника в урочищі Майдан біля села Берестяне",
+      "citation": "Гупало В. Д. Дослідження курганного могильника в урочищі Майдан біля села Берестяне // Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XVII. Rzeszów, 1996. S. 113–129.",
+      "url": "https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf",
+      "publisher_page": "https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-17-1996/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checksum_algorithm": "sha256",
+      "checksum": "e89c7071362e19be47c7e6558321a3d3e2e79d5e9f6f49f9412d16649546ba8f",
+      "pdf_page_count": 17,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "printed_page": 113
+        },
+        {
+          "pdf_page": 2,
+          "printed_page": 114
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": 115
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": 116
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": 117
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 118
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": 119
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": 120
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": 121
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": 122
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 123
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 124
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": 125
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 126
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": 127
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": 128
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": 129
+        }
+      ],
+      "cards": {
+        "berestiane-cat-04-kurgan-maidan.html": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "id": "berestiane-holovy-hupalo-1999",
+      "title": "W. D. Hupało. Wyniki badań na cmentarzysku kurhanowym koło wsi Bereściany na Wołyniu",
+      "citation": "Hupało W. D. Wyniki badań na cmentarzysku kurhanowym koło wsi Bereściany na Wołyniu // Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XX. Rzeszów, 1999. S. 233–256.",
+      "url": "https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf",
+      "publisher_page": "https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-20-1999/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checksum_algorithm": "sha256",
+      "checksum": "a1954e7618df0fa24464dad9eba5b41fe71ea644528bdf0fa227791eb5655664",
+      "pdf_page_count": 24,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "printed_page": 233
+        },
+        {
+          "pdf_page": 2,
+          "printed_page": 234
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": 235
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": 236
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": 237
+        },
+        {
+          "pdf_page": 6,
+          "printed_page": 238
+        },
+        {
+          "pdf_page": 7,
+          "printed_page": 239
+        },
+        {
+          "pdf_page": 8,
+          "printed_page": 240
+        },
+        {
+          "pdf_page": 9,
+          "printed_page": 241
+        },
+        {
+          "pdf_page": 10,
+          "printed_page": 242
+        },
+        {
+          "pdf_page": 11,
+          "printed_page": 243
+        },
+        {
+          "pdf_page": 12,
+          "printed_page": 244
+        },
+        {
+          "pdf_page": 13,
+          "printed_page": 245
+        },
+        {
+          "pdf_page": 14,
+          "printed_page": 246
+        },
+        {
+          "pdf_page": 15,
+          "printed_page": 247
+        },
+        {
+          "pdf_page": 16,
+          "printed_page": 248
+        },
+        {
+          "pdf_page": 17,
+          "printed_page": 249
+        },
+        {
+          "pdf_page": 18,
+          "printed_page": 250
+        },
+        {
+          "pdf_page": 19,
+          "printed_page": 251
+        },
+        {
+          "pdf_page": 20,
+          "printed_page": 252
+        },
+        {
+          "pdf_page": 21,
+          "printed_page": 253
+        },
+        {
+          "pdf_page": 22,
+          "printed_page": 254
+        },
+        {
+          "pdf_page": 23,
+          "printed_page": 255
+        },
+        {
+          "pdf_page": 24,
+          "printed_page": 256
+        }
+      ],
+      "cards": {
+        "berestiane-cat-10-kurgan-holovy.html": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "id": "peresopnytsia-tersky-msroa-1996",
+      "title": "С. В. Терський. Підсумки археологічних досліджень дитинця та передмість городища Пересопниці на Волині",
+      "citation": "Терський С. В. Підсумки археологічних досліджень дитинця та передмість городища Пересопниці на Волині // Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XVII. Rzeszów, 1996. S. 305–309.",
+      "url": "https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/19.Tereskij.pdf",
+      "publisher_page": "https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-17-1996/",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "checksum_algorithm": "sha256",
+      "checksum": "14543a45d7e7e7b952ef4613ca45128e32e9c598b808fd63ae30e7eb146bd6f6",
+      "pdf_page_count": 5,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "printed_page": 305
+        },
+        {
+          "pdf_page": 2,
+          "printed_page": 306
+        },
+        {
+          "pdf_page": 3,
+          "printed_page": 307
+        },
+        {
+          "pdf_page": 4,
+          "printed_page": 308
+        },
+        {
+          "pdf_page": 5,
+          "printed_page": 309
+        }
+      ],
+      "cards": {
+        "peresopnytsia-detynets-shpykhliar.html": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "images": {
+    "berestiane-sermen-hupalo-1995/page-001-print-143.webp": "1d4bb19b57e4f90a1cc84f150daa603e0eb0249b9caf82c7c0be37462a5ed001",
+    "berestiane-sermen-hupalo-1995/page-002-print-144.webp": "4575dc276e79a3770070c5189eb75d7e3a1a8ec7b83724b35a170d1518f2e6ad",
+    "berestiane-sermen-hupalo-1995/page-003-print-145.webp": "e3d776feb723062fe56e8d9f11aded357380a39fb3b64127c985391180c4f67f",
+    "berestiane-sermen-hupalo-1995/page-004-print-146.webp": "d6984cdd413dab117c5e32830c5a20012c340f99529e4713e6caf1b6b1eb007e",
+    "berestiane-sermen-hupalo-1995/page-005-print-147.webp": "d93fe4b145417a9d8ceee1afa102dae95285694d93b0a8def5ae45fe9ef56122",
+    "berestiane-sermen-hupalo-1995/page-006-print-148.webp": "cac36bbeff9d114287512b317975d5c605bfb43a702e58e1cc2d09e2f7790768",
+    "berestiane-sermen-hupalo-1995/page-007-print-149.webp": "bed4e2552ee47a05d1c299b25820d533c5564f329fede2f75f835ce4c7e287a8",
+    "berestiane-sermen-hupalo-1995/page-008-print-150.webp": "e2d57f45607a131bada9826dc88938d213ff5857a76112f7779826f7ae6d1590",
+    "berestiane-sermen-hupalo-1995/page-009-print-151.webp": "627ab5351e9b6da7b0e74a5fdf61184f8115499d672e3e573bfda33399be2491",
+    "berestiane-sermen-hupalo-1995/page-010-print-152.webp": "d96be93281ca7dd8c6dc60838f7ee2a8cd8aec3f3d45512167d4ff298e7f0575",
+    "berestiane-sermen-hupalo-1995/page-011-print-153.webp": "2af0f4da996f5a716749050a5fd2026f17c02f9be363ee93d4c3a7fcb604d782",
+    "berestiane-sermen-hupalo-1995/page-012-print-154.webp": "73f99b8622caa6d25c5e9e6fd9d626937a5c378cabb01b67ddc38bcb6ba72619",
+    "berestiane-sermen-hupalo-1995/page-013-print-155.webp": "b90bc38489ebc44d021d07b882cb33f1e50094654ded90b7932a965b403e3437",
+    "berestiane-sermen-hupalo-1995/page-014-print-156.webp": "aa54dc45a68374721d91b1ffe3509cf1eef816d2a51dd17e8136c88495047a33",
+    "berestiane-sermen-hupalo-1995/page-015-print-157.webp": "722ce78ad2282c35151f32c9add6b39d6427116a9d62de1e9a35e5793f23f379",
+    "berestiane-sermen-hupalo-1995/page-016-print-158.webp": "13565be2db66cb106e40d896168f9f064bd9bd66875b3404ca80803048dcecaf",
+    "berestiane-sermen-hupalo-1995/page-017-print-159.webp": "3d8152f7b25520ba102bde62662f6c0c1cfca54bf725a5bea2a46e7f640078ad",
+    "berestiane-sermen-hupalo-1995/page-018-print-160.webp": "50ccd648743e3fb2cac977d0c21a4a2d1e97d4fa2e21bc96ea3056ace5a9cfa4",
+    "berestiane-sermen-hupalo-1995/page-019-print-161.webp": "420c00b425bf269c2a82cfd3829fc966d6c898d1bfea78eff9a2a8596b26ac89",
+    "berestiane-sermen-hupalo-1995/page-020-print-162.webp": "42ffa2ad91fff587b369d411916c25bcf7c49380e731dc5e71b74853f8787550",
+    "berestiane-sermen-hupalo-1995/page-021-print-163.webp": "d519b02f26c80b04c317d343881aaff30a3174e5d48b0f2440e482f6b875edc5",
+    "berestiane-maidan-hupalo-1996/page-001-print-113.webp": "39774f8858ffc017adf966b53c286eae779f4b5420eecd88c86479acd8d229a0",
+    "berestiane-maidan-hupalo-1996/page-002-print-114.webp": "329be6d5f58d610246ec1c3a9dfcbf7a1ee84476f318ed6a07288fadcd0e7ec8",
+    "berestiane-maidan-hupalo-1996/page-003-print-115.webp": "776123a6ef138a907b5afd7a8497da439a41eabfa62d5bc20bc5dd04a8f000d3",
+    "berestiane-maidan-hupalo-1996/page-004-print-116.webp": "4ab8f57941cb9d96ce276e30585147fed93cfead75e3d20801033566b37d7c41",
+    "berestiane-maidan-hupalo-1996/page-005-print-117.webp": "583a3a554cbcd591c250b5c079816937d96b077f8e754dd2ccf0a3b61f283b3f",
+    "berestiane-maidan-hupalo-1996/page-006-print-118.webp": "6f2f03e517f384faafba3647691d03865502a16966b12761926a86fe552d9e42",
+    "berestiane-maidan-hupalo-1996/page-007-print-119.webp": "f615b7e34971b859c382f2770248898e12924b477d3c3ac6b635e9184d61ade0",
+    "berestiane-maidan-hupalo-1996/page-008-print-120.webp": "1a038f034fc5a1706905ea1d0e2aa2714027afec69f3fcabc0d9fd2a5a761111",
+    "berestiane-maidan-hupalo-1996/page-009-print-121.webp": "7eee2c79b037f278745f8723287cac68c2305de43de069c3e2f132e0781541d1",
+    "berestiane-maidan-hupalo-1996/page-010-print-122.webp": "307d23bfc65b6029d583ad349047dec0e22e2db01ef1d30e163e3ebc4fedfef8",
+    "berestiane-maidan-hupalo-1996/page-011-print-123.webp": "35826127374125fe44745827214d92336d28d6c468d7be7ef8d6796d5ffc7a0b",
+    "berestiane-maidan-hupalo-1996/page-012-print-124.webp": "9ae2b500db89efe7fcf250205271b5fa7bd862d1fad983c42d747c8decdd279e",
+    "berestiane-maidan-hupalo-1996/page-013-print-125.webp": "461f6e7cb0cddd0aadd1d429630ff266088b6618ca84a1d299f2d4e43f2f276e",
+    "berestiane-maidan-hupalo-1996/page-014-print-126.webp": "bdb44a606dde94f2cc05292ede2cfd197d5f3b2187ab8d6b6b5c6af6cc688d23",
+    "berestiane-maidan-hupalo-1996/page-015-print-127.webp": "40cfe28cbf2c530c5f2343d887581b171d54c0b96cc37edfdfdd751bf0ad7f16",
+    "berestiane-maidan-hupalo-1996/page-016-print-128.webp": "338331cc06c5c0f363d16096411fc2a14da02a92eceb794084f198d081b0f4eb",
+    "berestiane-maidan-hupalo-1996/page-017-print-129.webp": "85a8b6fdaa753604a3a4a0b1322dfab31b42149ba812c8a286ca91a1b956cb8f",
+    "berestiane-holovy-hupalo-1999/page-001-print-233.webp": "058c1a447a32ab6227c18a3d104a44509d6b2f3b9cedf6a2d29ca627c8e880d7",
+    "berestiane-holovy-hupalo-1999/page-002-print-234.webp": "af13c076d991ed8035dab87099087efef622ef57c750713e96d3e04ee1851259",
+    "berestiane-holovy-hupalo-1999/page-003-print-235.webp": "cb54b33ea4bb4271e727e858a5a6e1a6dd2ea1b2ebd4c2eaa1d9bfe911922682",
+    "berestiane-holovy-hupalo-1999/page-004-print-236.webp": "6a46df2422b2b1be803697b008f835e482b959ec6a2167720adabff801ba16df",
+    "berestiane-holovy-hupalo-1999/page-005-print-237.webp": "70392516e6c251ec391b38599b9c9139b0ba56f1360e9a20325e7498faba409c",
+    "berestiane-holovy-hupalo-1999/page-006-print-238.webp": "ac51a5ed3bd27a6b91c1551a237c43e095e5dfa7d198d4d3aae36050817103de",
+    "berestiane-holovy-hupalo-1999/page-007-print-239.webp": "f4d0164e08c15f2c46546dab34f6dc2693d6172b05601556e933e2702f615a9e",
+    "berestiane-holovy-hupalo-1999/page-008-print-240.webp": "4a7e4925f8551e5e007a297a247b33d589ecc7e50bbd1509f79490d82a9a55e9",
+    "berestiane-holovy-hupalo-1999/page-009-print-241.webp": "b9ad16ba4ba8b4b26f075b85ce45315e91c80e53bf03d850f865a5cc4acf9fb1",
+    "berestiane-holovy-hupalo-1999/page-010-print-242.webp": "0e8905b1478533ee88d0e02cfc17681e819283f7f9f296979a3a16d4d156c739",
+    "berestiane-holovy-hupalo-1999/page-011-print-243.webp": "e5c7c3d07fd68d0a5a1a3a3c08b84822feecee7c6b22174df7aa71152a6e8fc8",
+    "berestiane-holovy-hupalo-1999/page-012-print-244.webp": "a3144c98cf27298eb788992bc1af15372f81fe0f5714334c496f1fc229bb7b39",
+    "berestiane-holovy-hupalo-1999/page-013-print-245.webp": "fce7169d6d1f38d7cdfaf706067f8c0a263dbe73f229daffbdffd7bde4be15dc",
+    "berestiane-holovy-hupalo-1999/page-014-print-246.webp": "7ee3baff7c10e37d1ccbe058f9cbd28b0164c03b9293cb82e35bc3e448b3284e",
+    "berestiane-holovy-hupalo-1999/page-015-print-247.webp": "c5750bc00d022fa219d026a8f88ba9e52b3d07aae248267e4bf45fd8079e5637",
+    "berestiane-holovy-hupalo-1999/page-016-print-248.webp": "7e956be5155c82483883c703877ff23822a06439c9ba32ce55e07349fb2da272",
+    "berestiane-holovy-hupalo-1999/page-017-print-249.webp": "1baa20c917422284d310ce4e527c765efd929cf7dbceba550f7b25b1e473f101",
+    "berestiane-holovy-hupalo-1999/page-018-print-250.webp": "3a85b2ea3126f63065dacd6410742d9ea34b62ea625df47aba047d8f9fdfd000",
+    "berestiane-holovy-hupalo-1999/page-019-print-251.webp": "077b08f25705f1b42e511d8ebb25fd687b4291b00f45f2d01577ff1b95679752",
+    "berestiane-holovy-hupalo-1999/page-020-print-252.webp": "797c48c7e4fb5a6b9eb21642dc3787770d85cf4a808f2ba3e71bafa2e9f42f5a",
+    "berestiane-holovy-hupalo-1999/page-021-print-253.webp": "00c31050ca3f0c503debd9639525eade9a4b9a5a7fe7b4429092ba1b6752c9e8",
+    "berestiane-holovy-hupalo-1999/page-022-print-254.webp": "12980c63e6e999ca911ddddfa148fb95a283169673b766564d65913e64e78901",
+    "berestiane-holovy-hupalo-1999/page-023-print-255.webp": "1bb122662a33b1c425dd25bbca0be70427d67f6a746493e71b4b799154159d3b",
+    "berestiane-holovy-hupalo-1999/page-024-print-256.webp": "9e6060a1735da7031f99951a84d5b66c4e29e1733b3c8a7f17dc865d9baeeba7",
+    "peresopnytsia-tersky-msroa-1996/page-001-print-305.webp": "2cc2ec008ce1a2e4da25c9828a750dd5088fb6727aaac759111b4bc0310519cc",
+    "peresopnytsia-tersky-msroa-1996/page-002-print-306.webp": "629a94cfda44d76d47552818536f4033b097c8ecfe0aae361febbf415290fe69",
+    "peresopnytsia-tersky-msroa-1996/page-003-print-307.webp": "3b19258a781a9a153dfd55b8c8a759f4d2db9427dbd0bf4aa3f16a77d9e47a9c",
+    "peresopnytsia-tersky-msroa-1996/page-004-print-308.webp": "54e2c794825c1ebd32c855078627bb4e0c4c0c3b1853c89258a4de8ab54721f0",
+    "peresopnytsia-tersky-msroa-1996/page-005-print-309.webp": "360ad3cbe10ca68b6594e1a442ac340498c50b80c98ed45959d8b7d430051515"
+  }
+}
