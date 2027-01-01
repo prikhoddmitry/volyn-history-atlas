@@ -7,7 +7,6 @@ on:
       - 'docs/atlas/**'
       - 'projects/volyn-history/**'
       - 'scripts/build_volyn_atlas.py'
-      - 'scripts/build_hupalo_2006_local_pages.py'
       - 'scripts/build_licensed_publication_galleries.py'
       - 'scripts/audit_atlas_graphics.py'
       - '.github/workflows/deploy-volyn-atlas.yml'
@@ -40,8 +39,6 @@ jobs:
           python -m pip install --disable-pip-version-check "Markdown>=3.7,<4" "PyMuPDF>=1.24,<2" "Pillow>=10,<13" "requests>=2.31,<3"
       - name: Prepare licensed source-page images
         run: python scripts/build_licensed_publication_galleries.py prepare
-      - name: Save selected full pages from Hupalo 2006 PDF
-        run: python scripts/build_hupalo_2006_local_pages.py
       - name: Build standalone card pages
         run: python scripts/build_volyn_atlas.py
       - name: Add licensed image galleries to object cards
@@ -60,12 +57,12 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Persist selected source-page images and verified CC-licensed images
+      - name: Persist verified CC-licensed page images
         if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/volyn-history/assets/licensed-publications projects/volyn-history/assets/external-source-pages research/atlas-graphics-inventory-2027-01-01.csv research/atlas-graphics-inventory-2027-01-01.md
+          git add projects/volyn-history/assets/licensed-publications research/atlas-graphics-inventory-2027-01-01.csv research/atlas-graphics-inventory-2027-01-01.md
           if ! git diff --cached --quiet; then
             git commit -m "Add licensed pages and refresh atlas graphics inventory"
             git stash push --include-untracked -m "temporary Pages build output"

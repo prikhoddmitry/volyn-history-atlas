@@ -49,26 +49,22 @@
 | Керамика | Рис. 11 | 14 | 16 | Керамические находки |
 | Материалы культурного слоя | Рис. 12 | 15 | 17 | Керамика и предметы из кремня, камня, кости и железа |
 
-### Просмотр оригинального PDF
+### Оригинальные страницы монографии
 
-Просмотрщик загружает оригинальный файл монографии с Chytvo. Страницы монографии и изображения не копируются в репозиторий атласа.
+В атласе оставлены прямые ссылки на исходный PDF вместо встроенного просмотрщика: внешний сервер не обеспечивает стабильную загрузку файла.
 
-<div class="source-pdf-viewer">
-  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=12&zoom=page-fit" name="berestiane-bichalka-hillfort-pdf" title="В. Гупало, 2006 — городище Бичалка, план и иллюстрации" width="100%" height="860" loading="lazy"></iframe>
-</div>
-<nav class="source-pdf-nav" aria-label="Иллюстрации городища Бичалка в монографии Гупало 2006 года">
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=7&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Фото 1: ров между валами · физ. PDF 7</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=8&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Фото 2–3: внутренний вал и территория городища · физ. PDF 8</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Обзорная схема: позиция 5 · рис. 2, печ. с. 7 / PDF 9</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=12&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">План городища · рис. 6, печ. с. 10 / PDF 12</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=13&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">План пробного раскопа и материалы · рис. 7–8, печ. с. 11 / PDF 13</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=14&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Материалы культурного слоя · рис. 9, печ. с. 12 / PDF 14</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=15&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Керамика · рис. 10, печ. с. 13 / PDF 15</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=16&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Керамика · рис. 11, печ. с. 14 / PDF 16</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=17&zoom=page-fit" target="berestiane-bichalka-hillfort-pdf">Материалы культурного слоя · рис. 12, печ. с. 15 / PDF 17</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf" target="_blank" rel="noopener">Открыть полный оригинальный PDF на Chytvo</a>
-</nav>
-<p class="source-pdf-note">Физические номера страниц PDF не заменяют печатную пагинацию. Атлас не хранит локальную копию монографии и не воспроизводит её страницы; ссылки открывают оригинальный файл на внешнем ресурсе.</p>
+- [Фото 1 — ров между валами, физическая PDF 7](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=7)
+- [Фото 2–3 — внутренний вал и площадка, физическая PDF 8](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=8)
+- [Рис. 2 — обзорная схема, позиция 5, печатная с. 7 / PDF 9](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9)
+- [Рис. 6 — план городища, печатная с. 10 / PDF 12](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=12)
+- [Рис. 7–8 — план разведочного раскопа и материалы, печатная с. 11 / PDF 13](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=13)
+- [Рис. 9 — материалы культурного слоя, печатная с. 12 / PDF 14](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=14)
+- [Рис. 10 — керамика, печатная с. 13 / PDF 15](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=15)
+- [Рис. 11 — керамика, печатная с. 14 / PDF 16](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=16)
+- [Рис. 12 — материалы культурного слоя, печатная с. 15 / PDF 17](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=17)
+- [Открыть полный оригинальный PDF на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf)
+
+Полные растры отобранных страниц подготовлены отдельно для личного исследовательского архива. В публичный репозиторий они не помещаются до подтверждения разрешения на повторное распространение монографии.
 
 ## 6. Государственный учёт и разграничение с другими объектами
 
