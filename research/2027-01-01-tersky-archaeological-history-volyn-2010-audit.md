@@ -129,6 +129,6 @@
 ## 9. Джерела та бібліографічні межі
 
 - Терський С. В. *Історія археологічних досліджень та історичного краєзнавства Волині*. Львів, 2010. ISBN 978-966-553-872-1.
-- Офіційна сторінка видавця: https://ena.lpnu.ua/items/0e7f6cba-c238-4a98-871b-d0272f3fe937.
-- Каталог НБУВ: https://irbis-nbuv.gov.ua/ulib/item/UKR0008263.
+- Офіційна сторінка видавця: https://www.vlp.com.ua/node/4612.
+- Каталог НБУВ: https://search.nbuv.gov.ua/cgi-bin/ua/elib.exe?C21COM=S&I21DBN=UKRLIB.
 - Повний текст: https://www.academia.edu/50106864/.
