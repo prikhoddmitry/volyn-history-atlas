@@ -344,7 +344,7 @@ def page(source_path: Path, source: str, body: str) -> str:
     script = map_script(source)
     # Place a location map after the card title, not before it. This gives
     # readers the object identity before showing its secondary-source point.
-    title_match = re.search(r"<h1\\b[^>]*>.*?</h1>", body, re.I | re.S)
+    title_match = re.search(r"<h1\b[^>]*>.*?</h1>", body, re.I | re.S)
     if maps and title_match:
         card_body = (
             f'<div class="card-content">{body[:title_match.end()]}</div>'
