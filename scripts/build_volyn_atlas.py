@@ -342,6 +342,17 @@ def page(source_path: Path, source: str, body: str) -> str:
         if coords else ""
     )
     script = map_script(source)
+    # Place a location map after the card title, not before it. This gives
+    # readers the object identity before showing its secondary-source point.
+    title_match = re.search(r"<h1\\b[^>]*>.*?</h1>", body, re.I | re.S)
+    if maps and title_match:
+        card_body = (
+            f'<div class="card-content">{body[:title_match.end()]}</div>'
+            f'{maps}'
+            f'<div class="card-content">{body[title_match.end():]}</div>'
+        )
+    else:
+        card_body = f'{maps}<div class="card-content">{body}</div>'
     return f"""<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -383,7 +394,7 @@ a{{color:#245b55;text-underline-offset:3px}}
 </style></head>
 <body>
 <header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Волынский геоисторический атлас</div></header>
-<main class="wrap"><article class="card">{maps}<div class="card-content">{body}</div></article></main>
+<main class="wrap"><article class="card">{card_body}</article></main>
 {('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>' + script) if coords else ''}
 </body></html>"""
 
