@@ -87,6 +87,60 @@ EDITORIAL_DECISION_PARAGRAPH_RE = re.compile(
     re.I | re.S,
 )
 
+
+# Reader-facing Berestiane cards omit internal audit appendices and duplicated
+# figure indexes. The complete research record remains in source Markdown.
+BERESTIANE_HIDDEN_H2 = {
+    "berestiane-archaeological-complex.md": [
+        "Исторический контекст",
+        "Отдельные карточки каталожных записей",
+        "Сопоставление графики и проверка дублирования",
+        "Графический указатель курганных групп",
+        "Итоги полной проверки монографии Гупало (2006)",
+    ],
+    "berestiane-cat-04-kurgan-maidan.md": [
+        "Графический указатель планов, профилей и фотографий",
+        "Итоги постраничной проверки монографии Гупало (2006)",
+    ],
+    "berestiane-cat-08-kurgan-sermen.md": [
+        "Графический указатель планов и фотографий",
+        "Итоги постраничной проверки первичной публикации (1995)",
+        "Итоги постраничной проверки монографии (2006)",
+    ],
+    "berestiane-cat-10-kurgan-holovy.md": [
+        "Графический указатель планов и фотографий",
+        "Итоги постраничной проверки первичной публикации (1999)",
+    ],
+}
+
+def strip_reader_redundancy(body: str, filename: str) -> tuple[str, list[str]]:
+    """Hide editorial audit material from public HTML, preserving source Markdown."""
+    removed: list[str] = []
+    for heading in BERESTIANE_HIDDEN_H2.get(filename, []):
+        pattern = re.compile(
+            r"<h2\b[^>]*>\s*(?:<a[^>]*>)?\s*(?:\d+(?:\.\d+)*[.)]?\s*)?"
+            + re.escape(heading)
+            + r"\s*(?:</a>)?\s*</h2>.*?(?=<h2\b|$)",
+            re.I | re.S,
+        )
+        body, count = pattern.subn("", body)
+        if count:
+            removed.extend([heading] * count)
+
+    # Replace the full-page external PDF iframe with concise source citations.
+    pdf_subsection = re.compile(
+        r"<h3\b[^>]*>\s*(?:<a[^>]*>)?\s*(?:\d+(?:\.\d+)*[.)]?\s*)?"
+        r"Авторский PDF: просмотр полных страниц публикации\s*(?:</a>)?\s*</h3>"
+        r".*?(?=<h3\b|<h2\b|$)",
+        re.I | re.S,
+    )
+    body, count = pdf_subsection.subn("", body)
+    if count:
+        removed.extend(["Авторский PDF: просмотр полных страниц публикации"] * count)
+    body = re.sub(r"<p>\s*(?:(?:<br\s*/?>)\s*)*</p>", "", body, flags=re.I)
+    return body, removed
+
+
 def strip_technical_metadata(body: str) -> tuple[str, list[str]]:
     """Remove project-management metadata from public HTML, not from sources."""
     removed: list[str] = []
@@ -503,6 +557,8 @@ def main() -> None:
         body = re.sub(r"<img\b[^>]*>", add_lazy_image_attributes, body, flags=re.I)
         body, rewrites, broken = rewrite_local_markdown_links(body, source_path)
         body, removed = strip_technical_metadata(body)
+        body, hidden_reader_sections = strip_reader_redundancy(body, source_path.name)
+        removed.extend(hidden_reader_sections)
         removed_technical_fields.extend((source_path.name, label) for label in removed)
         rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
         broken_local_links.extend((source_path.name, link) for link in broken)
