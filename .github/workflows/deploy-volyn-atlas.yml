@@ -8,6 +8,7 @@ on:
       - 'projects/volyn-history/**'
       - 'scripts/build_volyn_atlas.py'
       - 'scripts/build_licensed_publication_galleries.py'
+      - 'scripts/audit_atlas_graphics.py'
       - '.github/workflows/deploy-volyn-atlas.yml'
   workflow_dispatch:
 
