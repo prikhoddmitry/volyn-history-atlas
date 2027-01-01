@@ -103,6 +103,57 @@ PUBLIC_QUESTION_SECTION_TITLE_RE = "|".join(
     f"(?:{title})" for title in PUBLIC_QUESTION_SECTION_TITLES
 )
 
+# Chytvo/Shron-hosted PDF endpoints are unreliable for the public site.
+# Keep source citations and readable link labels, but remove all links/embeds
+# to those hosts from every generated HTML card. Source Markdown is untouched.
+UNAVAILABLE_SOURCE_HOST_RE = re.compile(
+    r"(?:chytvo\\.(?:com|net)|shron\\.org)",
+    re.I,
+)
+
+
+def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
+    """Remove Chytvo/Shron links and embedded viewers from public HTML."""
+    removed = 0
+
+    def strip_anchor(match: re.Match[str]) -> str:
+        nonlocal removed
+        tag = match.group(0)
+        if UNAVAILABLE_SOURCE_HOST_RE.search(tag):
+            removed += 1
+            return match.group("label")
+        return tag
+
+    body = re.sub(
+        r'<a\\b(?P<attrs>[^>]*)>(?P<label>.*?)</a>',
+        strip_anchor,
+        body,
+        flags=re.I | re.S,
+    )
+
+    def strip_embedded(match: re.Match[str]) -> str:
+        nonlocal removed
+        if UNAVAILABLE_SOURCE_HOST_RE.search(match.group(0)):
+            removed += 1
+            return ""
+        return match.group(0)
+
+    body = re.sub(
+        r'<(?P<tag>iframe|embed|object|source)\\b[^>]*?(?:>.*?</(?P=tag)\\s*>|/?>)',
+        strip_embedded,
+        body,
+        flags=re.I | re.S,
+    )
+    # Remove bare URL text if a Markdown renderer emitted it outside an anchor.
+    body, bare = re.subn(
+        r'https?://[^\\s<>"']*(?:chytvo\\.(?:com|net)|shron\\.org)[^\\s<>"']*',
+        "",
+        body,
+        flags=re.I,
+    )
+    removed += bare
+    return body, removed
+
 
 def strip_public_question_sections(body: str) -> tuple[str, int]:
     """Remove unresolved-question/limitations sections from generated HTML only."""
@@ -596,6 +647,11 @@ def main() -> None:
             removed.extend(["unresolved questions / limitations"] * removed_question_sections)
         body, hidden_reader_sections = strip_reader_redundancy(body, source_path.name)
         removed.extend(hidden_reader_sections)
+        body, removed_unavailable_sources = strip_unavailable_source_hosts(body)
+        if removed_unavailable_sources:
+            removed.extend(["unavailable Chytvo/Shron PDF link or embed"] * removed_unavailable_sources)
+        if UNAVAILABLE_SOURCE_HOST_RE.search(body):
+            raise SystemExit(f"Unavailable Chytvo/Shron reference remains in generated HTML: {source_path.name}")
         removed_technical_fields.extend((source_path.name, label) for label in removed)
         rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
         broken_local_links.extend((source_path.name, link) for link in broken)
