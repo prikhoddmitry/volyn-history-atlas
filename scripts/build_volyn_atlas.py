@@ -476,13 +476,13 @@ def main() -> None:
 
         def add_lazy_image_attributes(match: re.Match[str]) -> str:
             tag = match.group(0)
-            if not re.search(r"\\bloading\\s*=", tag, re.I):
+            if not re.search(r"\bloading\s*=", tag, re.I):
                 tag = tag[:-1] + ' loading="lazy"'
-            if not re.search(r"\\bdecoding\\s*=", tag, re.I):
+            if not re.search(r"\bdecoding\s*=", tag, re.I):
                 tag = tag[:-1] + ' decoding="async"'
             return tag
 
-        body = re.sub(r"<img\\b[^>]*>", add_lazy_image_attributes, body, flags=re.I)
+        body = re.sub(r"<img\b[^>]*>", add_lazy_image_attributes, body, flags=re.I)
         body, rewrites, broken = rewrite_local_markdown_links(body, source_path)
         body, removed = strip_technical_metadata(body)
         removed_technical_fields.extend((source_path.name, label) for label in removed)
