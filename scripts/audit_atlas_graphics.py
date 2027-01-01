@@ -35,7 +35,10 @@ def digest(path: Path) -> str:
 
 
 def clean_target(raw: str) -> str:
-    return unquote(urlsplit(raw.strip()).path)
+    parts = urlsplit(raw.strip())
+    if parts.scheme or parts.netloc:
+        return raw.strip()
+    return unquote(parts.path)
 
 
 def extract_refs(card: Path):
