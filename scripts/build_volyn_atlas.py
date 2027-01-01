@@ -2,6 +2,7 @@
 """Generate one standalone HTML page per archaeological/history Markdown card."""
 from __future__ import annotations
 import html
+import json
 import re
 import shutil
 from pathlib import Path
@@ -151,20 +152,94 @@ def coordinates(source: str) -> list[tuple[str, str]]:
 
 def map_html(lat: str, lon: str, number: int) -> str:
     q = quote(f"{lat},{lon}", safe=",")
-    embed = f"https://maps.google.com/maps?q={q}&t=h&z=14&output=embed"
     open_url = f"https://www.google.com/maps/search/?api=1&query={q}"
+    map_id = f"atlas-map-{number}"
     suffix = f" · {number}" if number > 1 else ""
     return f"""
 <section class="map-panel">
   <div class="section-label">КАРТА РАСПОЛОЖЕНИЯ</div>
   <h2>Местоположение{suffix}</h2>
   <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Координатная точка по Атласу памяток Украины</span></p>
-  <div class="map-frame"><iframe title="Карта расположения {html.escape(lat)}, {html.escape(lon)}"
-    src="{embed}" loading="lazy" allowfullscreen
-    referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="map-footnote">Показана точка из вторичного цифрового источника. Она служит ориентиром и не подтверждает точные границы или геодезическое положение памятника.</p>
-  <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть карту ↗</a>
+  <div class="map-frame" id="{map_id}" role="img" aria-label="Спутниковая карта точки {html.escape(lat)}, {html.escape(lon)}">
+    <div class="map-fallback" id="{map_id}-fallback">Спутниковую подложку загрузить не удалось. Координатная точка сохранена; откройте карту по внешней ссылке ниже.</div>
+  </div>
+  <p class="map-footnote">Маркер передаёт точку из вторичного цифрового источника. Спутниковый снимок не уточняет координатную точность, границы или площадь памятника.</p>
+  <p class="map-source">Подложка Esri World Imagery. Источники изображений: Esri, Vantor, Earthstar Geographics и GIS User Community. <a href="https://www.esri.com/en-us/legal/terms/web-site-service" target="_blank" rel="noopener">Условия использования</a>.</p>
+  <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть координату в Google Maps ↗</a>
 </section>"""
+
+
+def map_script(source: str) -> str:
+    points = [
+        {"id": f"atlas-map-{i}", "lat": float(lat), "lon": float(lon)}
+        for i, (lat, lon) in enumerate(coordinates(source), start=1)
+    ]
+    if not points:
+        return ""
+
+    payload = json.dumps(points, ensure_ascii=False)
+    template = """<script>
+(function () {
+  "use strict";
+  const points = __POINTS__;
+  const imageryUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+  const attribution = 'Imagery © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Sources: Esri, Vantor, Earthstar Geographics, and the GIS User Community';
+
+  function showFallback(id) {
+    const node = document.getElementById(id + "-fallback");
+    if (node) node.classList.add("visible");
+  }
+
+  function initMaps() {
+    points.forEach(function (point) {
+      const container = document.getElementById(point.id);
+      if (!container) return;
+
+      if (!window.L || !window.L.map || !window.L.tileLayer) {
+        showFallback(point.id);
+        return;
+      }
+
+      try {
+        const map = L.map(container, {
+          scrollWheelZoom: false,
+          zoomControl: true,
+          attributionControl: true
+        }).setView([point.lat, point.lon], 15);
+
+        const imagery = L.tileLayer(imageryUrl, {
+          minZoom: 4,
+          maxZoom: 20,
+          maxNativeZoom: 19,
+          attribution: attribution,
+          crossOrigin: true
+        }).addTo(map);
+
+        let tileErrors = 0;
+        imagery.on("tileerror", function () {
+          tileErrors += 1;
+          if (tileErrors >= 4) showFallback(point.id);
+        });
+
+        L.marker([point.lat, point.lon])
+          .addTo(map)
+          .bindPopup("Координатная точка по Атласу памяток Украины. Вторичный цифровой источник; не геодезическая привязка памятника.");
+
+        window.setTimeout(function () { map.invalidateSize(); }, 150);
+      } catch (error) {
+        showFallback(point.id);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMaps, { once: true });
+  } else {
+    initMaps();
+  }
+})();
+</script>"""
+    return template.replace("__POINTS__", payload)
 
 def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, list[tuple[str, str]], list[str]]:
     """Rewrite source-relative Markdown links for the published HTML site.
@@ -218,12 +293,19 @@ def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, lis
 def page(source_path: Path, source: str, body: str) -> str:
     match = re.search(r"(?m)^#\s+(.+?)\s*$", source)
     title = html.escape(match.group(1).strip() if match else source_path.stem.replace("-", " ").title())
-    maps = "".join(map_html(lat, lon, i + 1) for i, (lat, lon) in enumerate(coordinates(source)))
+    coords = coordinates(source)
+    maps = "".join(map_html(lat, lon, i + 1) for i, (lat, lon) in enumerate(coords))
+    leaflet_assets = (
+        '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
+        if coords else ""
+    )
+    script = map_script(source)
     return f"""<!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{title} — карточка Геоисторического атласа Волыни.">
 <title>{title} · Волынский геоисторический атлас</title>
+{leaflet_assets}
 <style>
 :root{{--ink:#20302e;--muted:#6d7974;--paper:#f2f0e8;--panel:#fffefa;--line:#dedbcf;--green:#244f49;--gold:#bd8050}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}}
@@ -249,15 +331,18 @@ a{{color:#245b55;text-underline-offset:3px}}
 .map-panel h2{{font:500 22px Georgia,serif;margin:5px 0 4px;color:#315b51}}
 .map-coords{{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 12px!important;font-size:12px;color:var(--muted)}}
 .map-coords code{{background:#e8efea;padding:3px 7px;border-radius:4px}}
-.map-frame{{width:100%;height:430px;border-radius:8px;overflow:hidden;background:#e5e8e1}}
-.map-frame iframe{{display:block;width:100%;height:100%;border:0}}
-.map-footnote,.map-open{{font-size:12px}}.map-footnote{{color:var(--muted);margin:9px 0 5px!important}}.map-open{{font-weight:650}}
+.map-frame{{position:relative;width:100%;height:430px;border-radius:8px;overflow:hidden;background:#e5e8e1}}
+.map-frame.leaflet-container{{font:12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}}
+.map-fallback{{display:none;position:absolute;z-index:1000;inset:0;padding:18px;place-items:center;text-align:center;background:rgba(245,246,240,.94);color:#42534d;font-size:13px}}
+.map-fallback.visible{{display:grid}}
+.map-footnote,.map-open,.map-source{{font-size:12px}}.map-footnote{{color:var(--muted);margin:9px 0 5px!important}}.map-source{{color:var(--muted);margin:4px 0 8px!important}}.map-open{{font-weight:650}}
 @media(max-width:650px){{.wrap{{margin:13px auto 35px;padding:0 9px}}.card{{padding:17px 15px}}.map-frame{{height:340px}}.card-content h1{{font-size:29px}}}}
 @media print{{body{{background:white}}.site-head{{background:white;color:#111;padding:8px 0;border-bottom:1px solid #777}}.site-head a,.site-name{{color:#333}}.wrap{{margin:0 auto;padding:0}}.card{{border:0;box-shadow:none;padding:0}}.map-frame{{height:330px}}.map-panel{{break-inside:avoid}}}}
 </style></head>
 <body>
 <header class="site-head"><a href="../index.html">← К каталогу атласа</a><div class="site-name">Волынский геоисторический атлас</div></header>
 <main class="wrap"><article class="card">{maps}<div class="card-content">{body}</div></article></main>
+{('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>' + script) if coords else ''}
 </body></html>"""
 
 def main() -> None:
