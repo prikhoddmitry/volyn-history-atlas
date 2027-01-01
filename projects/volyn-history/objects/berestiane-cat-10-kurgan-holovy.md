@@ -214,7 +214,7 @@
 
 1. Hupało W. D. *Wyniki badań na cmentarzysku kurhanowym koło wsi Bereściany na Wołyniu*. Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego. T. XX. Rzeszów, 1999. S. 233–256, особенно s. 233–235 (локализация, описание группы, таблица размеров, карта и план). PDF статьи сохранён в Library ChatGPT: `Hupalo_Berestiane_1999_MSROA_XII.pdf`.
 
-2. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. *Археологічні пам’ятки Волинської області*. Луцьк, 2017. Печатная с. 441, описательный каталог Берестян, запись № 10. [Полный PDF издания](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445).
+2. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. *Археологічні пам’ятки Волинської області*. Луцьк, 2017. Печатная с. 441, описательный каталог Берестян, запись № 10. [описательный перечень Берестян, печатная с. 441 / PDF 445](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445); для альтернативной нумерации «Берестяне-11» (Hołowy), печатная с. 518: [второй словник, печатная с. 518 / PDF 522](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=522).
 
 3. Гупало В. *Берестянські курганні могильники кінця X–XII століть*. Львів: ДВЦ НТШ, 2006. Сводное исследование могильников Майдан, Сермень и Головы; для Hołowy использованы описание, таблицы, планы/профили и сравнительный анализ (печатные с. 28–45, 61, 64, 95–98). [Библиографическая запись и авторская копия](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
