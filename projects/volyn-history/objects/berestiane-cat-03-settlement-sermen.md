@@ -24,6 +24,17 @@
 
 Каталог «Берестяне-3» локализует объект в 0,7 км к юго-востоку, тогда как Гупало указывает около 1 км к юго-западу. Совпадение урочища и типа памятника не снимает этого расхождения. До получения паспорта/полевого плана не считать crosswalk доказанным и не переносить на объект контуры с обзорной схемы.
 
+### Просмотр оригинальных иллюстраций монографии 2006 г.
+
+<div class="source-pdf-viewer">
+  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=10&zoom=page-fit" name="berestiane-sermen-settlement-2006-pdf" title="В. Гупало, 2006 — поселение Сермень, керамика, рис. 3" width="100%" height="700" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Иллюстрации поселения Сермень в монографии">
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" target="berestiane-sermen-settlement-2006-pdf">Карта местонахождений · рис. 2:11, печ. с. 7 / PDF 9</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=10&zoom=page-fit" target="berestiane-sermen-settlement-2006-pdf">Керамика · рис. 3, печ. с. 8 / PDF 10</a>
+</nav>
+<p class="source-pdf-note">Страницы открываются в оригинальном PDF на Chytvo; локальные копии монографии в репозитории не хранятся.</p>
+
 ## 4. Нерешённые вопросы
 
 Требуется проверить соответствие описания Гупало и записи «Берестяне-3» по учётному паспорту, полевому плану или отчёту. До этого обе версии локализации сохраняются раздельно.
