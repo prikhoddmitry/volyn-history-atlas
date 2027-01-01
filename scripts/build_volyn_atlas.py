@@ -110,19 +110,37 @@ UNAVAILABLE_SOURCE_HOST_RE = re.compile(
     r"(?:chytvo\.(?:com|net)|shron\.org)",
     re.I,
 )
+UNAVAILABLE_SOURCE_BRAND_RE = re.compile(r"(?:Chytvo|Shron)", re.I)
 
 
 def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
-    """Remove Chytvo/Shron links and embedded viewers from public HTML."""
+    """Remove unavailable Chytvo/Shron references and viewers from public HTML."""
     removed = 0
+
+    # These notes only explain the now-removed external PDF viewer.
+    body, count = re.subn(
+        r'<p\b(?=[^>]*class=["\'][^"\']*source-pdf-note[^"\']*["\'])[^>]*>.*?</p>',
+        "",
+        body,
+        flags=re.I | re.S,
+    )
+    removed += count
+
+    # Remove list entries that are only calls to open the full external PDF.
+    body, count = re.subn(
+        r'<li\b[^>]*>\s*(?:<a\b[^>]*>)?\s*Открыть\s+полный\s+оригинальный\s+PDF.*?</li>',
+        "",
+        body,
+        flags=re.I | re.S,
+    )
+    removed += count
 
     def strip_anchor(match: re.Match[str]) -> str:
         nonlocal removed
-        tag = match.group(0)
-        if UNAVAILABLE_SOURCE_HOST_RE.search(tag):
+        if UNAVAILABLE_SOURCE_HOST_RE.search(match.group(0)):
             removed += 1
             return match.group("label")
-        return tag
+        return match.group(0)
 
     body = re.sub(
         r'<a\b(?P<attrs>[^>]*)>(?P<label>.*?)</a>',
@@ -144,7 +162,17 @@ def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
         body,
         flags=re.I | re.S,
     )
-    # Remove bare URL text if a Markdown renderer emitted it outside an anchor.
+    # Remove the now-empty viewer container and its immediately preceding
+    # heading when that heading explicitly described the external PDF viewer.
+    body, count = re.subn(
+        r'<h[23]\b[^>]*>[^<]*(?:просмотр|viewer)[^<]*(?:PDF|планов|фотографий)[^<]*</h[23]>\s*'
+        r'<div\b[^>]*class=["\'][^"\']*source-pdf-viewer[^"\']*["\'][^>]*>.*?</div>',
+        "",
+        body,
+        flags=re.I | re.S,
+    )
+    removed += count
+    # Remove bare URLs and any remaining provider-name mentions in text.
     body, bare = re.subn(
         r"https?://[^\s<>\"']*(?:chytvo\.(?:com|net)|shron\.org)[^\s<>\"']*",
         "",
@@ -152,6 +180,9 @@ def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
         flags=re.I,
     )
     removed += bare
+    body, brand = UNAVAILABLE_SOURCE_BRAND_RE.subn("внешнем архиве", body)
+    removed += brand
+    body = re.sub(r"<p>\s*</p>", "", body, flags=re.I)
     return body, removed
 
 
@@ -650,7 +681,7 @@ def main() -> None:
         body, removed_unavailable_sources = strip_unavailable_source_hosts(body)
         if removed_unavailable_sources:
             removed.extend(["unavailable Chytvo/Shron PDF link or embed"] * removed_unavailable_sources)
-        if UNAVAILABLE_SOURCE_HOST_RE.search(body):
+        if UNAVAILABLE_SOURCE_HOST_RE.search(body) or UNAVAILABLE_SOURCE_BRAND_RE.search(body):
             raise SystemExit(f"Unavailable Chytvo/Shron reference remains in generated HTML: {source_path.name}")
         removed_technical_fields.extend((source_path.name, label) for label in removed)
         rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
