@@ -103,6 +103,21 @@ def main() -> None:
                 continue
             resolved = (card.parent / target).resolve()
             if not resolved.exists():
+                if resolved == reconstructed_map and len(chunks) == 13:
+                    item = records.setdefault(resolved, {
+                        "cards": set(), "refs": 0, "alts": set(), "source_urls": set(),
+                        "contexts": set(), "card_lines": set()
+                    })
+                    item["cards"].add(card.stem)
+                    item["refs"] += 1
+                    item["card_lines"].add(f"{card.stem}:{line}")
+                    if alt:
+                        item["alts"].add(alt)
+                    item["source_urls"].update(candidate_urls)
+                    snippet = " ".join(context.split())
+                    if snippet:
+                        item["contexts"].add(snippet[:380])
+                    continue
                 missing.append((card.name, line, raw))
                 continue
             if resolved not in assets_by_abs:
