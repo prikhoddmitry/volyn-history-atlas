@@ -7,11 +7,12 @@ on:
       - 'docs/atlas/**'
       - 'projects/volyn-history/**'
       - 'scripts/build_volyn_atlas.py'
+      - 'scripts/build_licensed_publication_galleries.py'
       - '.github/workflows/deploy-volyn-atlas.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -32,10 +33,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build standalone card pages
+      - name: Install build dependencies
         run: |
-          python -m pip install --disable-pip-version-check "Markdown>=3.7,<4"
-          python scripts/build_volyn_atlas.py
+          python -m pip install --disable-pip-version-check "Markdown>=3.7,<4" "PyMuPDF>=1.24,<2" "Pillow>=10,<13" "requests>=2.31,<3"
+      - name: Prepare licensed source-page images
+        run: python scripts/build_licensed_publication_galleries.py prepare
+      - name: Build standalone card pages
+        run: python scripts/build_volyn_atlas.py
+      - name: Add licensed image galleries to object cards
+        run: python scripts/build_licensed_publication_galleries.py inject
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -47,3 +53,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Persist verified CC-licensed page images
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/volyn-history/assets/licensed-publications
+          if ! git diff --cached --quiet; then
+            git commit -m "Add CC-licensed publication page images"
+            git push
+          else
+            echo "Licensed page images are already committed."
+          fi
