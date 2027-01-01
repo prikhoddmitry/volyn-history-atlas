@@ -102,7 +102,9 @@
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=56&zoom=page-fit" target="berestiane-sermen-2006-pdf">Индивидуальные планы C-1—C-10 · рис. 37–46, печ. с. 48–57 / PDF 50–59</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=73&zoom=page-fit" target="berestiane-sermen-2006-pdf">Инвентарь · рис. 51, печ. с. 65 / PDF 67</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=77&zoom=page-fit" target="berestiane-sermen-2006-pdf">Пряжки C-3 · рис. 52, печ. с. 69 / PDF 71</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=90&zoom=page-fit" target="berestiane-sermen-2006-pdf">Краниометрия C-1/C-2/C-9 · табл. 4, печ. с. 78 / PDF 80</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=90&zoom=page-fit" target="berestiane-sermen-2006-pdf">Краниометрия C-1/C-2/C-9 · табл. 4, печ. с. 78 / PDF 90</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=54&zoom=page-fit" target="berestiane-sermen-2006-pdf">Фото 14–15 · общий вид могильника и курган C-6, печ. с. 46 / PDF 54</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=78&zoom=page-fit" target="berestiane-sermen-2006-pdf">Фото 21 · украшения из C-10 и C-7 (также G-8/Hołowy), печ. с. 70 / PDF 78</a>
 </nav>
 <p class="source-pdf-note">Оригинальный PDF загружается с Chytvo; копии страниц монографии в атлас не загружаются.</p>
 
@@ -135,7 +137,7 @@
 
 Подготовлен отдельный указатель с точными подписями и печатными страницами: [графический указатель Берестянских курганных могильников](../sources/berestiane-figure-register.md).
 
-Для BER-CAT-08 сводная монография 2006 г. содержит общий план (рис. 36, с. 46) и индивидуальную серию C-1—C-10 (рис. 37–46, с. 48–57). Дополнительные материалы: фото 14–15 (с. 46), инвентарь C-7/C-10 (рис. 51, с. 65) и пряжки из C-3 (рис. 52, с. 69). Это переработанная графическая публикация раскопанных комплексов, а не новые объекты. Исходная статья 1995 г. и монография 2006 г. должны оставаться двумя самостоятельными библиографическими источниками; их внутреннюю нумерацию не объединять автоматически.
+Для BER-CAT-08 сводная монография 2006 г. содержит общий план (рис. 36, с. 46) и индивидуальную серию C-1—C-10 (рис. 37–46, с. 48–57). Дополнительные материалы: фото 14–15 (с. 46), инвентарь C-7/C-10 (рис. 51, с. 65), пряжки из C-3 (рис. 52, с. 69) и фото 21 (с. 70), на котором среди прочего показаны украшения C-10 и C-7. Это переработанная графическая публикация раскопанных комплексов, а не новые объекты. Исходная статья 1995 г. и монография 2006 г. должны оставаться двумя самостоятельными библиографическими источниками; их внутреннюю нумерацию не объединять автоматически.
 
 **Источник первичной публикации 1995 г.:** [том XVI на сайте издателя, статья № 6](https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-16-1995/). Монография 2006 г.: [авторская копия / описание на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
