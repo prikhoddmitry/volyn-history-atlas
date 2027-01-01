@@ -424,7 +424,7 @@ def main() -> None:
     print(f"Built {len(files)} standalone HTML card pages; {len(mapped_cards)} card(s) have explicit decimal coordinates.")
     for filename, coords in mapped_cards:
         print(f"MAP: {filename}: " + "; ".join(f"{lat}, {lon}" for lat, lon in coords))
-    print(f"Removed {len(removed_technical_fields)} project-management metadata field(s) from public HTML cards.")
+    print(f"Removed {len(removed_technical_fields)} project-management metadata field(s) and editorial task block(s) from public HTML cards.")
     for filename, label in removed_technical_fields:
         print(f"HTML_METADATA_REMOVED: {filename}: {label}")
     print(f"Rewrote {len(rewritten_links)} local Markdown link(s) for the published HTML site.")
