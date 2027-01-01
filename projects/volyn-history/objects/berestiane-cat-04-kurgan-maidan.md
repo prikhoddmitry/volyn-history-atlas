@@ -83,6 +83,22 @@
 
 **Критически важное разграничение:** в том же введении описано отдельное городище в урочище Майдан на левом берегу Млинка, площадью около 70×42 м (с. 6, рис. 2:10, рис. 4). Оно не является частью курганного могильника BER-CAT-04. В настоящую карточку данные о городище не переносить.
 
+### Просмотр оригинальных планов и таблицы монографии 2006 г.
+
+В монографии Гупало 2006 г. повторно опубликованы общий план восьми насыпей (рис. 13, печатная с. 18), таблица их параметров (табл. 1, с. 19) и планы/профили M-1/M-2 и M-3—M-7 (рис. 14–19, с. 20–26). Это графическая документация курганного могильника, а не городища Майдана. Для M-8 отдельный план в монографии отсутствует; его план следует смотреть в статье 1996 г., рис. 9, с. 122. Инвентарные рис. 47 и 49 (с. 60 и 63) также не являются планами городища.
+
+<div class="source-pdf-viewer">
+  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=20&zoom=page-fit" name="berestiane-maidan-barrow-2006-pdf" title="В. Гупало, 2006 — курганный могильник Майдан, общий план" width="100%" height="760" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Планы курганного могильника Майдан в монографии 2006 года">
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=20&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">Общий план M-1—M-8 · рис. 13, печ. с. 18 / PDF 20</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=21&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">Параметры насыпей · табл. 1, печ. с. 19 / PDF 21</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=22&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-1 / M-2 · рис. 14, печ. с. 20 / PDF 22</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=23&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-3—M-7 · рис. 15–19, печ. с. 21–26 / PDF 23–28</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=11&zoom=page-fit" target="_blank" rel="noopener">M-8 · рис. 9 первичной статьи 1996 г., печ. с. 122</a>
+</nav>
+<p class="source-pdf-note">Встроенный просмотрщик загружает внешний PDF с Chytvo. Локальные копии страниц монографии в GitHub Pages не размещаются.</p>
+
 ## 5. Инвентарь и авторские исторические интерпретации
 
 В аналитических разделах монографии Гупало (печатные с. 59–76) комплекс M-7 выделяется богатым набором женских украшений; автор использует его в сравнении импортных аксессуаров конца X — третьей четверти XI в. На с. 95–96 богатое погребение конца X — начала XI в. из Майдана связывается с населением раннефеодальной резиденции, которую автор помещает поблизости, на берегу Млинка.
