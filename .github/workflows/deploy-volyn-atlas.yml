@@ -64,6 +64,7 @@ jobs:
           git add projects/volyn-history/assets/licensed-publications research/atlas-graphics-inventory-2027-01-01.csv research/atlas-graphics-inventory-2027-01-01.md
           if ! git diff --cached --quiet; then
             git commit -m "Add licensed pages and refresh atlas graphics inventory"
+            git stash push --include-untracked -m "temporary Pages build output"
             git pull --rebase origin main
             git push
           else
