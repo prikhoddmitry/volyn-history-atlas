@@ -329,3 +329,22 @@ PDF `Hupalo_Berestiane_Monograph.pdf`, 61 719 183 байта, 121 физичес
 
 
 Последняя HTML-сборка после редакционной перестройки карточек завершилась успешно: GitHub Actions run #520 / `53170022544`, commit `e48ab462e668ffd521f888aa502e4eeefbe76a26`; этапы генерации standalone HTML и Deploy to GitHub Pages — success, артефакт `github-pages` создан (≈36 МБ). Подробности: `research/2027-01-01-berestiane-card-editorial-reorganization.md`.
+
+
+## Публичные галереи полных страниц с лицензией CC BY 4.0 (01.01.2027)
+
+В публичные HTML-карточки добавлены 67 полных страниц из четырёх статей журнала *Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego* (MSROA). Основание — официальные правила MSROA для авторов: материалы сайта публикуются по Creative Commons Attribution, а авторское согласие предусматривает CC BY 4.0. Все четыре исходных PDF скачаны с официального домена журнала и прошли проверку SHA-256.
+
+Распределение: Сермень (Гупало 1995, печатные с. 143–163) — 21 стр.; Майдан (Гупало 1996, с. 113–129) — 17 стр.; Головы / Hołowy (Hupało 1999, с. 233–256) — 24 стр.; детинец и предместья Пересопницы (Терський 1996, с. 305–309) — 5 стр. Итого 67 WebP-страниц в четырёх галереях. Полные страницы не обрезаны и не редактировались; выполнена только техническая PDF→WebP растеризация для браузера. В каждой галерее есть авторская и библиографическая атрибуция, ссылка на исходный PDF, издательскую страницу и CC BY 4.0.
+
+Карточки:
+- https://prikhoddmitry.github.io/volyn-history-atlas/cards/berestiane-cat-08-kurgan-sermen.html
+- https://prikhoddmitry.github.io/volyn-history-atlas/cards/berestiane-cat-04-kurgan-maidan.html
+- https://prikhoddmitry.github.io/volyn-history-atlas/cards/berestiane-cat-10-kurgan-holovy.html
+- https://prikhoddmitry.github.io/volyn-history-atlas/cards/peresopnytsia-detynets-shpykhliar.html
+
+Изображения закреплены в `projects/volyn-history/assets/licensed-publications/`; манифест с лицензиями, источниками, соответствием физической и печатной нумерации страниц и SHA-256: `projects/volyn-history/assets/licensed-publications/manifest.json`. Генератор: `scripts/build_licensed_publication_galleries.py`. Workflow расширен: проверка исходных PDF, генерация полных страниц, внедрение галерей, публикация Pages и сохранение проверенных изображений в GitHub. Коммит с бинарными активами: `f5f1e857ffdeead876aa5ded31786b13adfbf61a`. Pages run #523 / `53177695847` — success; artifact `18417445472` размером 74 870 937 байт.
+
+**Не публиковать пока:** монографию Гупало 2006, книги Терского 2001 и 2010, материалы Пересопницы 2010/2011/2024, источники Деражненско-Бичальского сектора 1971/1993/2006/2010/2018/2024 без проверки лицензии конкретного файла. В записи Zenodo для ежегодника «Археологічні дослідження в Україні, 2023» найден 45-страничный фрагмент с CC BY 4.0; он не содержит печатные с. 125–129, поэтому не использован. Полный PDF с сайта Спілки археологів Украины обнаружен, но лицензия именно этого файла не подтверждена. Ранее встроенные картографические растры атласа не менялись и требуют отдельного лицензионного прохода.
+
+Полный лицензионный и графический аудит: `research/2027-01-01-licensed-publication-graphics-audit.md`.
