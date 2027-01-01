@@ -107,7 +107,7 @@ PUBLIC_QUESTION_SECTION_TITLE_RE = "|".join(
 # Keep source citations and readable link labels, but remove all links/embeds
 # to those hosts from every generated HTML card. Source Markdown is untouched.
 UNAVAILABLE_SOURCE_HOST_RE = re.compile(
-    r"(?:chytvo\\.(?:com|net)|shron\\.org)",
+    r"(?:chytvo\.(?:com|net)|shron\.org)",
     re.I,
 )
 
@@ -125,7 +125,7 @@ def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
         return tag
 
     body = re.sub(
-        r'<a\\b(?P<attrs>[^>]*)>(?P<label>.*?)</a>',
+        r'<a\b(?P<attrs>[^>]*)>(?P<label>.*?)</a>',
         strip_anchor,
         body,
         flags=re.I | re.S,
@@ -139,14 +139,14 @@ def strip_unavailable_source_hosts(body: str) -> tuple[str, int]:
         return match.group(0)
 
     body = re.sub(
-        r'<(?P<tag>iframe|embed|object|source)\\b[^>]*?(?:>.*?</(?P=tag)\\s*>|/?>)',
+        r'<(?P<tag>iframe|embed|object|source)\b[^>]*?(?:>.*?</(?P=tag)\s*>|/?>)',
         strip_embedded,
         body,
         flags=re.I | re.S,
     )
     # Remove bare URL text if a Markdown renderer emitted it outside an anchor.
     body, bare = re.subn(
-        r'https?://[^\\s<>"']*(?:chytvo\\.(?:com|net)|shron\\.org)[^\\s<>"']*',
+        r"https?://[^\s<>\"']*(?:chytvo\.(?:com|net)|shron\.org)[^\s<>\"']*",
         "",
         body,
         flags=re.I,
