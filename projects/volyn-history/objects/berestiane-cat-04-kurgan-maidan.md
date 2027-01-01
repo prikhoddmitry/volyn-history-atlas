@@ -96,7 +96,11 @@
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=20&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">Общий план M-1—M-8 · рис. 13, печ. с. 18 / PDF 20</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=21&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">Параметры насыпей · табл. 1, печ. с. 19 / PDF 21</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=22&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-1 / M-2 · рис. 14, печ. с. 20 / PDF 22</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=23&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-3—M-7 · рис. 15–19, печ. с. 21–26 / PDF 23–28</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=23&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-3 · рис. 15, печ. с. 21 / PDF 23</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=24&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-4 · рис. 16, печ. с. 22 / PDF 24</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=25&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-5 · рис. 17, печ. с. 23 / PDF 25</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=27&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-6 · рис. 18, печ. с. 25 / PDF 27</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=28&zoom=page-fit" target="berestiane-maidan-barrow-2006-pdf">M-7 · рис. 19, печ. с. 26 / PDF 28</a>
   <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=11&zoom=page-fit" target="_blank" rel="noopener">M-8 · рис. 9 первичной статьи 1996 г., печ. с. 122</a>
 </nav>
 <p class="source-pdf-note">Встроенный просмотрщик загружает внешний PDF с Chytvo. Локальные копии страниц монографии в GitHub Pages не размещаются.</p>
