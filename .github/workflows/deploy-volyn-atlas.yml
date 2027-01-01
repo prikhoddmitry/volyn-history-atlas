@@ -42,6 +42,8 @@ jobs:
         run: python scripts/build_volyn_atlas.py
       - name: Add licensed image galleries to object cards
         run: python scripts/build_licensed_publication_galleries.py inject
+      - name: Audit existing local graphic assets
+        run: python scripts/audit_atlas_graphics.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
@@ -59,9 +61,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add projects/volyn-history/assets/licensed-publications
+          git add projects/volyn-history/assets/licensed-publications research/atlas-graphics-inventory-2027-01-01.csv research/atlas-graphics-inventory-2027-01-01.md
           if ! git diff --cached --quiet; then
-            git commit -m "Add CC-licensed publication page images"
+            git commit -m "Add licensed pages and refresh atlas graphics inventory"
             git push
           else
             echo "Licensed page images are already committed."
