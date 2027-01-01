@@ -18,6 +18,17 @@
 
 Каталог указывает поселение древнерусского времени X–XI вв. на северо-западной окраине села. Микролокализация, площадь, находки, стратиграфия, координаты и отдельный план не приведены. Не конкретизировать локализацию сверх формулировки источника.
 
+### Просмотр картографического и предметного материала Гупало (2006)
+
+<div class="source-pdf-viewer">
+  <iframe src="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=11&zoom=page-fit" name="berestiane-settlement-nw-2006-pdf" title="В. Гупало, 2006 — материалы поселения на северной окраине Берестян, рис. 5" width="100%" height="700" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Иллюстрации поселения на окраине Берестян">
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=9&zoom=page-fit" target="berestiane-settlement-nw-2006-pdf">Обзорная схема · рис. 2:4, печ. с. 7 / PDF 9</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=11&zoom=page-fit" target="berestiane-settlement-nw-2006-pdf">Керамика и кремнёвые орудия · рис. 5, печ. с. 9 / PDF 11</a>
+</nav>
+<p class="source-pdf-note">Просмотрщик загружает оригинальный PDF с Chytvo; атлас не хранит копию страницы.</p>
+
 ## 4. Нерешённые вопросы
 
 Для расширения карточки нужны полевой отчёт, учётный паспорт либо отдельная публикация с описанием и графической документацией.
