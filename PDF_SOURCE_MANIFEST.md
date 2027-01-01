@@ -238,3 +238,13 @@
 - Основний практичний результат — crosswalk Берестяни с. 441 ↔ другий словник с. 517–518; виправлення сторінки Одерад на с. 525; уточнення записів Грем'ячого, Цуманя, Чемерина, Яковець, Ставка та Хорлупів.
 - Аудит: [research/2027-01-01-archaeological-monuments-volyn-2017-targeted-audit.md](research/2027-01-01-archaeological-monuments-volyn-2017-targeted-audit.md). Секторний реєстр: [volyn-archaeological-sites-catalog-2017-olyka-cuman-sector.md](projects/volyn-history/sources/volyn-archaeological-sites-catalog-2017-olyka-cuman-sector.md).
 - Оригінальний PDF залишається в Library і не є бінарним файлом GitHub.
+
+## Полная проверка `51729760.pdf` — статья Прищепы, Войтюка и Горбаненко (01.01.2027)
+
+- В Library обнаружены две записи по 767 436 байт. Обе копии материализованы; SHA-256 совпадает: `0eee06f94c09071d58dafacd5377ec571c35c065ba19e5b7c1ac97c2f56245fe`. Это точные бинарные дубли; содержательно учтён один экземпляр.
+- PDF содержит 16 физических страниц; полная статья размещена на печатных с. 129–138 (физические страницы PDF 7–16). Полный текст, таблица и рисунки 1–6 проверены. Статус **A**.
+- Исправлена пагинация: таблица — с. 132, рис. 6 — с. 135. Рис. 1 — с. 130; рис. 2–3 — с. 131; рис. 4 — с. 132; рис. 5 — с. 133.
+- В карточку Пастівника добавлены суммарные количества зерновок и семян (710+) и оговорка о несопоставимости объёмной оценки насыщенности пробы 1/9 с числовыми показателями 1/8 и 2/8. Новые археологические карточки не создавались.
+- Аудит: [research/2027-01-01-pryshchepa-voytyuk-gorbanenko-peresopnytsia-2015-full-audit.md](research/2027-01-01-pryshchepa-voytyuk-gorbanenko-peresopnytsia-2015-full-audit.md). Графический указатель: [peresopnytsia-figure-register-pryshchepa-voytyuk-gorbanenko-2016.md](projects/volyn-history/sources/peresopnytsia-figure-register-pryshchepa-voytyuk-gorbanenko-2016.md).
+- Оригинальный бинарный PDF остаётся в Library и не считается загруженным в GitHub.
+
