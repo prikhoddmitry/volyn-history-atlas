@@ -39,6 +39,22 @@
 
 В. Д. Гупало, «Дослідження курганного могильника в урочищі Майдан біля села Берестяне», *Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego*, t. XVII, Rzeszów, 1996, s. 113–129. Официальное оглавление тома подтверждает статью № 8. [Оригинальный PDF издателя](https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf).
 
+### Авторский PDF: просмотр полных страниц публикации
+
+<div class="source-pdf-viewer">
+  <iframe src="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=3&zoom=page-fit" name="berestiane-maidan-pdf" title="В. Д. Гупало, статья о курганном могильнике Майдан, 1996" width="100%" height="860" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Страницы авторской публикации">
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=2&zoom=page-fit" target="berestiane-maidan-pdf">Карта локализации · PDF 2 / печ. с. 114</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=3&zoom=page-fit" target="berestiane-maidan-pdf">Общий план M-1—M-8 · PDF 3 / печ. с. 115</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=4&zoom=page-fit" target="berestiane-maidan-pdf">Планы и профили M-1/M-2 · PDF 4 / печ. с. 116</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=11&zoom=page-fit" target="berestiane-maidan-pdf">Инвентарь · PDF 11 / печ. с. 123</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=12&zoom=page-fit" target="berestiane-maidan-pdf">Украшения M-7 · PDF 12 / печ. с. 124</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf#page=15&zoom=page-fit" target="berestiane-maidan-pdf">Таблица I · PDF 15 / печ. с. 127</a>
+</nav>
+<p class="source-pdf-note">Встроенный просмотрщик загружает оригинальный PDF с сайта издателя, без копирования или изменения страницы в репозитории. Номера после «PDF» — физические страницы файла; печатная пагинация указана в подписях переходов. При недоступности встроенного просмотра <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf" target="_blank" rel="noopener">откройте исходный PDF у издателя</a>.</p>
+
+
 По статье:
 - Могильник выявлен при разведке в 1983 г.; восемь курганов раскопаны в 1984–1987 гг. (с. 113).
 - Локализация по основному тексту — около 3,5 км к юго-западу от Берестян, в лесу на небольшом возвышении. Восемь насыпей M-1—M-8: семь составляли компактную группу, одна располагалась отдельно, примерно в 30 м к юго-западу; принадлежность изолированной насыпи к той же группе автор оставляет под вопросом (с. 113; рис. 1, с. 114; рис. 2, с. 115).
@@ -130,7 +146,7 @@ PDF `8-Hupalo-Maidan-Berestiane-1996.pdf`: 17 физических страни�
 
 **Источник первичной графики 1996 г.:** [оригинал статьи Гупало на сайте издателя (PDF)](https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/09/8.Hupalo.pdf). Монография 2006 г.: [авторская копия / описание на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
-Рабочие обрезки рисунков подготовлены в отдельном исследовательском архиве. В него включены 48 индивидуальных WebP-изображений и 9 обзорных JPEG-листов с манифестом и контрольными суммами. Фотографии 8–10 M-8 из монографии в этот архив не входят. Изображения не встроены в публичную HTML-версию до подтверждения лицензии или иного правового основания на открытое повторное размещение.
+Рабочие обрезки рисунков и обзорные JPEG-листы остаются в исследовательском архиве и не публикуются. Для чтения первичной статьи 1996 г. выше встроен просмотрщик полного оригинального PDF, который загружается непосредственно с сайта издателя; в GitHub не копируются ни PDF, ни страницы-растры. Иллюстрации монографии 2006 г. и фотографии 8–10 M-8 не включены в публичный просмотрщик этой статьи.
 
 
 ## 10. Полная сверка монографии Гупало 2006 г. (01.01.2027)

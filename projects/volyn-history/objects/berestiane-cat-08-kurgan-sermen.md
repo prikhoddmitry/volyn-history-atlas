@@ -39,6 +39,21 @@
 
 В. Д. Гупало, «Дослідження курганного могильника в урочищі Сермень біля села Берестяне», *Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego*, t. XVI, Rzeszów, 1995, s. 143–163.
 
+### Авторский PDF: просмотр полных страниц публикации
+
+<div class="source-pdf-viewer">
+  <iframe src="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=3&zoom=page-fit" name="berestiane-sermen-pdf" title="В. Д. Гупало, статья о курганном могильнике Сермень, 1995" width="100%" height="860" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Страницы авторской публикации">
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=2&zoom=page-fit" target="berestiane-sermen-pdf">Карта локализации · PDF 2 / печ. с. 144</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=3&zoom=page-fit" target="berestiane-sermen-pdf">Общий план C-1—C-10 · PDF 3 / печ. с. 145</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=7&zoom=page-fit" target="berestiane-sermen-pdf">План и профиль C-3 · PDF 7 / печ. с. 149</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=15&zoom=page-fit" target="berestiane-sermen-pdf">Украшения · PDF 15 / печ. с. 157</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf#page=17&zoom=page-fit" target="berestiane-sermen-pdf">Керамика · PDF 17 / печ. с. 159</a>
+</nav>
+<p class="source-pdf-note">Встроенный просмотрщик загружает оригинальный PDF с сайта издателя; файл и растры страниц не копируются в репозиторий. Номера после «PDF» — физические страницы файла; печатная пагинация указана в подписях. При недоступности встроенного просмотра <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf" target="_blank" rel="noopener">откройте исходный PDF у издателя</a>.</p>
+
+
 По тексту статьи:
 - Курганный могильник открыл и обследовал Г. В. Охріменко в 1982 г.; раскопки В. Д. Гупало проводились в 1983–1984 гг. (печатная с. 143).
 - Местоположение: около 2,5 км к юго-западу от села, в лесу на небольшом возвышении, примерно в 600 м от левого берега р. Млинок — притока р. Стрипы (с. 143; карта рис. 1).
@@ -131,7 +146,7 @@ PDF: `6-Hupalo-Sermen-Berestiane-1995.pdf`, 21 страница, 4 585 260 ба�
 
 **Источник первичной публикации 1995 г.:** [том XVI на сайте издателя, статья № 6](https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-16-1995/). Монография 2006 г.: [авторская копия / описание на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
-Рабочие обрезки рисунков подготовлены в отдельном исследовательском архиве. Их точные имена, подписи и контрольные суммы включены в манифест этого архива. Они не встроены в публичную HTML-версию карточки до подтверждения лицензии/правового основания на открытое повторное размещение иллюстраций.
+Рабочие обрезки рисунков остаются в исследовательском архиве и не публикуются. Для первичной статьи 1995 г. выше встроен просмотрщик полного оригинального PDF, загружаемого непосредственно с сайта издателя; PDF и растры страниц в GitHub не копируются. Отдельные иллюстрации монографии 2006 г. не включены в этот просмотрщик и требуют самостоятельной проверки прав.
 
 
 ## 12. Полная проверка первичной публикации Гупало 1995 г. (31.12.2026)

@@ -126,7 +126,7 @@
 
 **Первичная публикация 1999 г.:** [том XX на сайте издателя, статья № 8](https://msroa.muzeum.rzeszow.pl/en/2021/09/17/materials-and-reports-of-the-rzeszow-archeological-center-volume-20-1999/). Монография 2006 г.: [авторская копия / описание на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/).
 
-Рабочие обрезки рисунков подготовлены в отдельном исследовательском архиве. Их точные имена, подписи и контрольные суммы включены в манифест этого архива. Они не встроены в публичную HTML-версию карточки до подтверждения лицензии/правового основания на открытое повторное размещение иллюстраций.
+Рабочие обрезки рисунков остаются в исследовательском архиве и не публикуются. Для первичной статьи 1999 г. выше встроен просмотрщик полного оригинального PDF с сайта издателя; PDF и растры страниц в GitHub не копируются. Иллюстрации монографии 2006 г. не включены в этот просмотрщик и требуют самостоятельной проверки прав.
 
 
 
@@ -178,6 +178,21 @@
 - Рис. 16, с. 249 — инвентарь из H-8, H-11, H-3 и H-9.
 - Рис. 17, с. 250 — предметы из H-13 и H-12.
 - Рис. 18, с. 252 — сосуды из H-13, H-12, H-9, H-3, H-2, H-11 и H-1.
+
+### Авторский PDF: просмотр полных страниц публикации
+
+<div class="source-pdf-viewer">
+  <iframe src="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=3&zoom=page-fit" name="berestiane-holowy-pdf" title="W. D. Hupało, статья о могильнике Hołowy, 1999" width="100%" height="860" loading="lazy"></iframe>
+</div>
+<nav class="source-pdf-nav" aria-label="Страницы авторской публикации">
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=2&zoom=page-fit" target="berestiane-holowy-pdf">Карта трёх групп · PDF 2 / печ. с. 234</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=3&zoom=page-fit" target="berestiane-holowy-pdf">Общий план 26 насыпей · PDF 3 / печ. с. 235</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=4&zoom=page-fit" target="berestiane-holowy-pdf">План и профиль H-1 · PDF 4 / печ. с. 236</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=17&zoom=page-fit" target="berestiane-holowy-pdf">Инвентарь · PDF 17 / печ. с. 249</a>
+  <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf#page=20&zoom=page-fit" target="berestiane-holowy-pdf">Керамика · PDF 20 / печ. с. 252</a>
+</nav>
+<p class="source-pdf-note">Встроенный просмотрщик загружает оригинальный PDF с сайта издателя; файл и растры страниц не копируются в репозиторий. Номера после «PDF» — физические страницы файла; печатная пагинация указана в подписях. При недоступности встроенного просмотра <a href="https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/8.-Hupalo.pdf" target="_blank" rel="noopener">откройте исходный PDF у издателя</a>.</p>
+
 
 Рисунки первичной статьи уже сопоставлены с монографией 2006 г. по последовательной схеме H-1—H-13 ↔ Г-1—Г-13 (раздел 9 выше). Монография — повторная и расширенная публикация документации тех же раскопанных курганов, а не независимая серия из 13 новых объектов.
 

@@ -527,3 +527,14 @@
 - The 1915 sheet is embedded and clickable in three cards: Berestiany overview, Mochulky and Zhobryn. It is explicitly classified as historical topographic context—not a site plan, archaeological excavation plan, boundary or coordinate source.
 - The public artifact contains 135 image tags total: 134 content images have descriptive alt + `loading=lazy` + `decoding=async`; the approved homepage hero image is deliberately eager/fetch-priority-high. All local links and image resources resolve (0 missing local references). No Base64 chunk files are shipped in `assets/`.
 - All 141 card pages generated; 219 internal project/editorial task fragments excluded; 0 broken local Markdown links; six accepted source coordinate maps.
+
+
+## Дополнение от 01.01.2027: внешние PDF-просмотрщики первичных публикаций Берестян
+
+Для трёх карточек Берестян, отсутствовавших в первоначальном отчёте картографических растров, добавлены встроенные просмотрщики оригинальных PDF с сайта издателя MSROA:
+
+- `berestiane-cat-04-kurgan-maidan.md` — Гупало, 1996, t. XVII, PDF-файл `8.Hupalo.pdf`: физические страницы 2–4, 11–12 и 15 (печатные с. 114–116, 123–124 и 127).
+- `berestiane-cat-08-kurgan-sermen.md` — Гупало, 1995, t. XVI, PDF-файл `6.-Hupalo_1.pdf`: физические страницы 2–3, 7, 15 и 17 (печатные с. 144–145, 149, 157 и 159).
+- `berestiane-cat-10-kurgan-holovy.md` — Hupało, 1999, t. XX, PDF-файл `8.-Hupalo.pdf`: физические страницы 2–4, 17 и 20 (печатные с. 234–236, 249 и 252).
+
+Просмотрщики не скачивают и не сохраняют PDF в GitHub; они открывают оригинальный файл на сервере издателя. В каждой карточке оставлена альтернативная прямая ссылка на PDF, если встроенный просмотр блокируется браузером или сервером. Локальные растры этих публикаций не создавались. Отдельные 48 WebP-обрезок и 9 обзорных JPEG-листов из рабочего архива не размещались.

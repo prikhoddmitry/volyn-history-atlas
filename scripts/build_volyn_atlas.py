@@ -388,6 +388,12 @@ a{{color:#245b55;text-underline-offset:3px}}
 .card-content th,.card-content td{{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}}.card-content th{{background:#edf1eb}}
 .card-content img{{max-width:100%;height:auto;display:block;margin:16px auto;border:1px solid var(--line);border-radius:5px}}
 .card-content figure{{margin:18px 0}}.card-content figcaption{{font-size:13px;color:var(--muted);text-align:center}}
+.card-content .source-pdf-viewer{{margin:18px 0 10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}}
+.card-content .source-pdf-viewer iframe{{display:block;width:100%;height:min(82vh,900px);min-height:540px;border:0;background:#fff}}
+.card-content .source-pdf-nav{{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 6px}}
+.card-content .source-pdf-nav a{{font-size:13px}}
+.card-content .source-pdf-note{{font-size:12px;color:var(--muted);margin:6px 0 18px}}
+@media(max-width:650px){{.card-content .source-pdf-viewer iframe{{height:72vh;min-height:460px}}}}
 .card-content code{{background:#f0f1ec;padding:2px 5px;border-radius:4px;font-size:.9em}}
 .card-content pre{{overflow:auto;background:#202d2c;color:#f3f5ef;padding:14px;border-radius:8px}}.card-content hr{{border:0;border-top:1px solid var(--line);margin:28px 0}}
 .map-panel{{margin:28px 0 34px;padding:18px;background:#f8faf6;border:1px solid #dfe7df;border-radius:11px}}
