@@ -92,12 +92,12 @@ EDITORIAL_DECISION_PARAGRAPH_RE = re.compile(
 # Public HTML cards omit editorial sections listing unresolved questions and
 # limitations. The source Markdown is preserved verbatim in the repository.
 PUBLIC_QUESTION_SECTION_TITLES = (
-    r"Нереш[её]нные\\s+вопросы(?:\\s+и\\s+ограничения)?",
-    r"Открытые\\s+вопросы(?:\\s+и\\s+ограничения)?",
-    r"Невирішені\\s+питання(?:\\s+та\\s+обмеження)?",
-    r"Відкриті\\s+питання(?:\\s+та\\s+обмеження)?",
-    r"Unresolved\\s+questions(?:\\s+and\\s+limitations)?",
-    r"Open\\s+questions(?:\\s+and\\s+limitations)?",
+    r"Нереш[её]нные\s+вопросы(?:\s+и\s+ограничения)?",
+    r"Открытые\s+вопросы(?:\s+и\s+ограничения)?",
+    r"Невирішені\s+питання(?:\s+та\s+обмеження)?",
+    r"Відкриті\s+питання(?:\s+та\s+обмеження)?",
+    r"Unresolved\s+questions(?:\s+and\s+limitations)?",
+    r"Open\s+questions(?:\s+and\s+limitations)?",
 )
 PUBLIC_QUESTION_SECTION_TITLE_RE = "|".join(
     f"(?:{title})" for title in PUBLIC_QUESTION_SECTION_TITLES
@@ -108,17 +108,17 @@ def strip_public_question_sections(body: str) -> tuple[str, int]:
     """Remove unresolved-question/limitations sections from generated HTML only."""
     removed = 0
     for level in ("h2", "h3"):
-        next_heading = r"(?=<h2\\b|$)" if level == "h2" else r"(?=<h[23]\\b|$)"
+        next_heading = r"(?=<h2\b|$)" if level == "h2" else r"(?=<h[23]\b|$)"
         pattern = re.compile(
-            rf"<{level}\\b[^>]*>\\s*(?:<a[^>]*>)?\\s*"
-            rf"(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?"
-            rf"(?:{PUBLIC_QUESTION_SECTION_TITLE_RE})\\s*"
-            rf"(?:</a>)?\\s*</{level}>.*?{next_heading}",
+            rf"<{level}\b[^>]*>\s*(?:<a[^>]*>)?\s*"
+            rf"(?:\d+(?:\.\d+)*[.)]?\s*)?"
+            rf"(?:{PUBLIC_QUESTION_SECTION_TITLE_RE})\s*"
+            rf"(?:</a>)?\s*</{level}>.*?{next_heading}",
             re.I | re.S,
         )
         body, count = pattern.subn("", body)
         removed += count
-    body = re.sub(r"<p>\\s*(?:(?:<br\\s*/?>)\\s*)*</p>", "", body, flags=re.I)
+    body = re.sub(r"<p>\s*(?:(?:<br\s*/?>)\s*)*</p>", "", body, flags=re.I)
     return body, removed
 
 
