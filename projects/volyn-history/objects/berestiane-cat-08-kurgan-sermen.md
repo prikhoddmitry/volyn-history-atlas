@@ -99,7 +99,16 @@
 <nav class="source-pdf-nav" aria-label="Графика Сермени в монографии 2006 года">
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=54&zoom=page-fit" target="berestiane-sermen-2006-pdf">Общий план · рис. 36, печ. с. 46 / PDF 54</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=55&zoom=page-fit" target="berestiane-sermen-2006-pdf">Параметры и рвы · табл. 3, печ. с. 47 / PDF 55</a>
-  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=56&zoom=page-fit" target="berestiane-sermen-2006-pdf">Индивидуальные планы C-1—C-10 · рис. 37–46, печ. с. 48–57 / PDF 56–65</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=56&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-1 · рис. 37, печ. с. 48 / PDF 56</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=57&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-2 · рис. 38, печ. с. 49 / PDF 57</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=58&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-3 · рис. 39, печ. с. 50 / PDF 58</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=59&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-4 · рис. 40, печ. с. 51 / PDF 59</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=60&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-5 · рис. 41, печ. с. 52 / PDF 60</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=61&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-6 · рис. 42, печ. с. 53 / PDF 61</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=62&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-7 · рис. 43, печ. с. 54 / PDF 62</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=63&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-8 · рис. 44, печ. с. 55 / PDF 63</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=64&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-9 · рис. 45, печ. с. 56 / PDF 64</a>
+  <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=65&zoom=page-fit" target="berestiane-sermen-2006-pdf">C-10 · рис. 46, печ. с. 57 / PDF 65</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=73&zoom=page-fit" target="berestiane-sermen-2006-pdf">Инвентарь · рис. 51, печ. с. 65 / PDF 73</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=77&zoom=page-fit" target="berestiane-sermen-2006-pdf">Пряжки C-3 · рис. 52, печ. с. 69 / PDF 77</a>
   <a href="https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=90&zoom=page-fit" target="berestiane-sermen-2006-pdf">Краниометрия C-1/C-2/C-9 · табл. 4, печ. с. 78 / PDF 90</a>
