@@ -195,7 +195,7 @@
 
 ## Источники
 
-1. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. Археологічні пам’ятки Волинської області. Луцьк, 2017. Печатная с. 441, описательный каталог Берестян. [Полный PDF издания](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445).
+1. Кучинко М. М., Охріменко Г. В., Златогорський О. Є. Археологічні пам’ятки Волинської області. Луцьк, 2017. Печатная с. 441, описательный каталог Берестян. [описательный перечень Берестян, печатная с. 441 / PDF 445](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=445); для альтернативной нумерации «Берестяне-9», печатная с. 518: [второй словник, печатная с. 518 / PDF 522](https://www.istvolyn.info/storage/uploads/tZJUP0cY12gOfTQVc4XcY3BFTeFvvDzVohSaCVMe.pdf#page=522).
 
 2. В. Д. Гупало, «Дослідження курганного могильника в урочищі Сермень біля села Берестяне», *Materiały i Sprawozdania Rzeszowskiego Ośrodka Archeologicznego*, t. XVI, Rzeszów, 1995, s. 143–163.
    Оригинальный PDF выпуска XVI: [статья Гупало о Сермени](https://msroa.muzeum.rzeszow.pl/wp-content/uploads/2021/07/6.-Hupalo_1.pdf).
