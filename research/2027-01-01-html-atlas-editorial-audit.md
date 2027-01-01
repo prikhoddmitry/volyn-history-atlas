@@ -212,3 +212,11 @@
 - The 1915 sheet is embedded and clickable in three cards: Berestiany overview, Mochulky and Zhobryn. It is explicitly classified as historical topographic context—not a site plan, archaeological excavation plan, boundary or coordinate source.
 - The public artifact contains 135 image tags total: 134 content images have descriptive alt + `loading=lazy` + `decoding=async`; the approved homepage hero image is deliberately eager/fetch-priority-high. All local links and image resources resolve (0 missing local references). No Base64 chunk files are shipped in `assets/`.
 - All 141 card pages generated; 219 internal project/editorial task fragments excluded; 0 broken local Markdown links; six accepted source coordinate maps.
+
+
+### Полные подсказки к названиям в каталоге (01.01.2027)
+
+- 141 карточная ссылка проверена; у всех 141 элемента теперь есть атрибут `title` с полным названием.
+- Добавлено 71 отсутствовавшее значение; 70 существовавших подсказок оставлены без изменений.
+- Видимая надпись и CSS-ограничение заголовка двумя строками сохранены; полная формулировка доступна по подсказке.
+- Коммит UI: `47ec28e60a102b575435de7340411db8b808c135`; Pages workflow run `53158590033` проходит сборку.

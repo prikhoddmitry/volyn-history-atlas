@@ -299,3 +299,8 @@ PDF `Hupalo_Berestiane_Monograph.pdf`, 61 719 183 байта, 121 физичес
 - The 1915 sheet is embedded and clickable in three cards: Berestiany overview, Mochulky and Zhobryn. It is explicitly classified as historical topographic context—not a site plan, archaeological excavation plan, boundary or coordinate source.
 - The public artifact contains 135 image tags total: 134 content images have descriptive alt + `loading=lazy` + `decoding=async`; the approved homepage hero image is deliberately eager/fetch-priority-high. All local links and image resources resolve (0 missing local references). No Base64 chunk files are shipped in `assets/`.
 - All 141 card pages generated; 219 internal project/editorial task fragments excluded; 0 broken local Markdown links; six accepted source coordinate maps.
+
+
+### Полные подписи карточек каталога (01.01.2027)
+
+Всем 141 ссылкам карточек в `docs/atlas/index.html` добавлен атрибут `title` с полным названием. В 71 случае атрибута не было; 70 существовавших подсказок сохранены. Видимые подписи и двухстрочное ограничение сетки не менялись. Это даёт доступ к полному названию при наведении/фокусе, не увеличивая высоту карточек.
