@@ -16,7 +16,10 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "projects/volyn-history/assets/external-source-pages"
-PDF_URL = "https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content"
+PDF_URLS = [
+    "https://shron.org/server/api/core/bitstreams/f210989b-69d1-4cfb-890d-8f46bf23da00/content",
+    "https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf",
+]
 EXPECTED_SHA256 = "61f911a5d1741a08cc70f4d55883f8632312f1cc6de36d2d8dff1272d654ffef"
 PAGES = {
     9: "hupalo-2006-berestiane-pdf-page-009.webp",
@@ -44,23 +47,55 @@ def main() -> None:
         return
 
     digest = hashlib.sha256()
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "application/pdf,application/octet-stream;q=0.9,*/*;q=0.8",
+        "Referer": "https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st/",
+    }
+    last_error = None
     with tempfile.NamedTemporaryFile(prefix="hupalo-2006-", suffix=".pdf") as tmp:
-        response = requests.get(PDF_URL, stream=True, timeout=(30, 180))
-        response.raise_for_status()
-        total = 0
-        for chunk in response.iter_content(chunk_size=1024 * 1024):
-            if not chunk:
-                continue
-            total += len(chunk)
-            digest.update(chunk)
-            tmp.write(chunk)
-        tmp.flush()
-
-        actual_sha = digest.hexdigest()
-        if actual_sha != EXPECTED_SHA256:
+        for source_url in PDF_URLS:
+            try:
+                digest = hashlib.sha256()
+                total = 0
+                response = requests.get(
+                    source_url, headers=headers, stream=True, timeout=(30, 180),
+                    allow_redirects=True,
+                )
+                if response.status_code != 200:
+                    last_error = f"HTTP {response.status_code} from {source_url}"
+                    print(f"Source endpoint unavailable: {last_error}")
+                    response.close()
+                    continue
+                tmp.seek(0)
+                tmp.truncate(0)
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if not chunk:
+                        continue
+                    total += len(chunk)
+                    digest.update(chunk)
+                    tmp.write(chunk)
+                response.close()
+                tmp.flush()
+                actual_sha = digest.hexdigest()
+                if actual_sha != EXPECTED_SHA256:
+                    last_error = (
+                        f"SHA-256 mismatch from {source_url}: {actual_sha}"
+                    )
+                    print(f"Refusing unverified source: {last_error}")
+                    continue
+                print(f"Verified source download from {source_url}")
+                break
+            except requests.RequestException as exc:
+                last_error = f"{type(exc).__name__}: {exc}"
+                print(f"Source endpoint failed: {source_url}: {last_error}")
+        else:
             raise RuntimeError(
-                "Downloaded source PDF SHA-256 mismatch: "
-                f"expected {EXPECTED_SHA256}, got {actual_sha}; refusing to render."
+                "Could not retrieve the exact verified Hupalo 2006 PDF from "
+                f"the available source URLs. Last error: {last_error}"
             )
 
         doc = fitz.open(tmp.name)
