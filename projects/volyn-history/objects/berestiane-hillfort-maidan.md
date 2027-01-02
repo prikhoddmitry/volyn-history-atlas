@@ -61,6 +61,29 @@
 
 Полные растры выбранных страниц подготовлены отдельно для личного исследовательского архива. Они не включены в публичный репозиторий до подтверждения разрешения на повторное распространение монографии.
 
+
+
+## Полные страницы монографии В. Гупало (2006): городище Майдан
+
+Гупало различает на обзорной схеме два самостоятельных объекта в урочище Майдан: курганный могильник под № 8 и городище под № 10. Для настоящей карточки относятся позиция 10 и рис. 4 — схематический план городища. На листе с рис. 4 также помещён рис. 3 с керамикой из Сермени; этот материал к Майдану не относится.
+
+<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:16px 0;'>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' alt='Полная страница PDF 9 монографии В. Гупало 2006 года, схема местонахождений Берестян, городище Майдан обозначено позицией 10' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 9 · печатная с. 7 · рис. 2, позиция 10 — городище Майдан; позиция 8 — отдельный курганный могильник</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-010.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-010.webp' alt='Полная страница PDF 10 монографии В. Гупало 2006 года, рис. 4 — схематический план городища Майдан' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 10 · печатная с. 8 · рис. 4 — схема городища в урочище Майдан</figcaption>
+ </figure>
+</div>
+
+<p><strong>Источник:</strong> В. Гупало, *Берестянські курганні могильники кінця X–XII століть* (Львів, 2006), печатные с. 7–8. Издание: [библиографический каталог Института украиноведения им. И. Крип’якевича НАН Украины](https://www.inst-ukr.lviv.ua/uk/publications/books/2000-s/). Полные страницы воспроизведены целиком; единственное техническое преобразование — растеризация PDF в WebP для браузерного показа. Страницы не обрезались и не ретушировались.</p>
+
 ## 6. Открытые вопросы
 
 - Подтвердить формальное соответствие городища Гупало (2006, с. 6, рис. 2:10, рис. 4) каталожной записи «Берестяне-5 — городище» (2017, с. 517, строка 8) по учётному паспорту или полевому отчёту.
