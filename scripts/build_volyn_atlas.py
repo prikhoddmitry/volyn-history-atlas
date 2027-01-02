@@ -323,7 +323,10 @@ def is_approximate_context(text: str) -> bool:
     return any(term in normalized for term in APPROX_TERMS)
 
 
-def coordinate_audit(source: str) -> list[dict[str, str | bool]]:
+APPROXIMATE_MAP_CARD = "dykiv-hlynyshche-settlement-1.md"
+
+
+def coordinate_audit(source: str, allow_approximate_display: bool = False) -> list[dict[str, str | bool]]:
     # Keep every occurrence of a coordinate pair. The first occurrence may
     # use a word such as "point", while a later source citation explicitly
     # calls it a coordinate; both may support the same source marker.
@@ -348,8 +351,10 @@ def coordinate_audit(source: str) -> list[dict[str, str | bool]]:
         context = " ".join(contexts)
         if not has_label:
             reason = "no-coordinate-label"
-        elif is_approximate_context(context):
+        elif is_approximate_context(context) and not allow_approximate_display:
             reason = "explicitly-approximate-or-unresolved"
+        elif is_approximate_context(context):
+            reason = "accepted-approximate-display-only"
         elif not (49.0 <= float(lat) <= 52.5 and 23.0 <= float(lon) <= 27.5):
             reason = "outside-project-coordinate-range"
         else:
@@ -358,20 +363,20 @@ def coordinate_audit(source: str) -> list[dict[str, str | bool]]:
         audit.append({
             "lat": lat,
             "lon": lon,
-            "accepted": reason == "accepted-source-point",
+            "accepted": reason in ("accepted-source-point", "accepted-approximate-display-only"),
             "reason": reason,
         })
     return audit
 
 
-def coordinates(source: str) -> list[tuple[str, str]]:
+def coordinates(source: str, allow_approximate_display: bool = False) -> list[tuple[str, str]]:
     return [
         (str(item["lat"]), str(item["lon"]))
-        for item in coordinate_audit(source)
+        for item in coordinate_audit(source, allow_approximate_display=allow_approximate_display)
         if item["accepted"]
     ]
 
-def map_html(lat: str, lon: str, number: int) -> str:
+def map_html(lat: str, lon: str, number: int, approximate: bool = False) -> str:
     q = quote(f"{lat},{lon}", safe=",")
     open_url = f"https://www.google.com/maps/search/?api=1&query={q}"
     map_id = f"atlas-map-{number}"
@@ -380,20 +385,20 @@ def map_html(lat: str, lon: str, number: int) -> str:
 <section class="map-panel">
   <div class="section-label">КАРТА РАСПОЛОЖЕНИЯ</div>
   <h2>Местоположение{suffix}</h2>
-  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>Координатная точка по Атласу памяток Украины</span></p>
+  <p class="map-coords"><code>{html.escape(lat)}, {html.escape(lon)}</code><span>{("Ориентировочная точка по Атласу памяток Украины" if approximate else "Координатная точка по Атласу памяток Украины")}</span></p>
   <div class="map-frame" id="{map_id}" role="region" aria-label="Интерактивная спутниковая карта точки {html.escape(lat)}, {html.escape(lon)}">
     <div class="map-fallback" id="{map_id}-fallback">Спутниковую подложку загрузить не удалось. Координатная точка сохранена; откройте карту по внешней ссылке ниже.</div>
   </div>
-  <p class="map-footnote">Маркер передаёт точку из вторичного цифрового источника. Спутниковый снимок не уточняет координатную точность, границы или площадь памятника.</p>
+  <p class="map-footnote">{("Внимание: точка ориентировочная. Точная полевая локализация поселения не установлена; маркер показывает только цифровую привязку из вторичного источника. Спутниковый снимок не подтверждает положение археологического объекта и не определяет его границы." if approximate else "Маркер передаёт точку из вторичного цифрового источника. Спутниковый снимок не уточняет координатную точность, границы или площадь памятника.")}</p>
   <p class="map-source">Подложка Esri World Imagery. Источники изображений: Esri, Vantor, Earthstar Geographics и GIS User Community. <a href="https://www.esri.com/en-us/legal/terms/web-site-service" target="_blank" rel="noopener">Условия использования</a>.</p>
   <a class="map-open" href="{open_url}" target="_blank" rel="noopener">Открыть координату в Google Maps ↗</a>
 </section>"""
 
 
-def map_script(source: str) -> str:
+def map_script(source: str, allow_approximate_display: bool = False) -> str:
     points = [
         {"id": f"atlas-map-{i}", "lat": float(lat), "lon": float(lon)}
-        for i, (lat, lon) in enumerate(coordinates(source), start=1)
+        for i, (lat, lon) in enumerate(coordinates(source, allow_approximate_display=allow_approximate_display), start=1)
     ]
     if not points:
         return ""
@@ -516,13 +521,14 @@ def rewrite_local_markdown_links(body: str, source_path: Path) -> tuple[str, lis
 def page(source_path: Path, source: str, body: str) -> str:
     match = re.search(r"(?m)^#\s+(.+?)\s*$", source)
     title = html.escape(match.group(1).strip() if match else source_path.stem.replace("-", " ").title())
-    coords = coordinates(source)
-    maps = "".join(map_html(lat, lon, i + 1) for i, (lat, lon) in enumerate(coords))
+    allow_approximate_display = source_path.name == APPROXIMATE_MAP_CARD
+    coords = coordinates(source, allow_approximate_display=allow_approximate_display)
+    maps = "".join(map_html(lat, lon, i + 1, approximate=allow_approximate_display) for i, (lat, lon) in enumerate(coords))
     leaflet_assets = (
         '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
         if coords else ""
     )
-    script = map_script(source)
+    script = map_script(source, allow_approximate_display=allow_approximate_display)
     # Place a location map after the card title, not before it. This gives
     # readers the object identity before showing its secondary-source point.
     title_match = re.search(r"<h1\b[^>]*>.*?</h1>", body, re.I | re.S)
@@ -687,7 +693,7 @@ def main() -> None:
         rewritten_links.extend((source_path.name, old, new) for old, new in rewrites)
         broken_local_links.extend((source_path.name, link) for link in broken)
         (CARDS / f"{source_path.stem}.html").write_text(page(source_path, source, body), encoding="utf-8")
-        audit = coordinate_audit(source)
+        audit = coordinate_audit(source, allow_approximate_display=(source_path.name == APPROXIMATE_MAP_CARD))
         audit_cards.append((source_path.name, audit))
         coords = [(str(item["lat"]), str(item["lon"])) for item in audit if item["accepted"]]
         if coords:
