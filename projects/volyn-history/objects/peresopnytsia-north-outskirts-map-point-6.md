@@ -31,21 +31,6 @@
 
 
 
-### Полная страница публикации: обзорный план Пересопницы
-
-В. Коцюбайло (2025), рис. 1, печатная с. 128. Пункт № 6 подписан автором «північна окраїна». Это обзорная схема девяти археологических пунктов, приведённая по Б. А. Прищепе; она не показывает границы или точное положение отдельного памятника.
-
-<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:16px 0;'>
-<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
-  <a href='../assets/source-pages/adu-2023-peresopnytsia/page-128.webp' target='_blank' rel='noopener'>
-   <img src='../assets/source-pages/adu-2023-peresopnytsia/page-128.webp' alt='Полная страница PDF 128 ежегодника Археологічні дослідження в Україні 2023, обзорный план Пересопницы, позиция 6 северная окраина' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
-  </a>
-  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 128 · печатная с. 128 · рис. 1 — обзорный план Пересопницы, № 6 «північна окраїна»</figcaption>
- </figure>
-</div>
-
-<p><strong>Источник:</strong> Коцюбайло В. «Обстеження пам’яток давньоруської доби в с. Пересопниця» // *Археологічні дослідження в Україні, 2023*. Київ, 2025. С. 128. [Официальный PDF ежегодника](https://vgosau.kiev.ua/AP-ADU/ADU_2023.pdf). Полная страница воспроизведена целиком; единственное техническое преобразование — растеризация PDF в WebP для браузерного показа. Страница не обрезалась и не ретушировалась.</p>
-
 ## 4. Источник
 
 **Коцюбайло В.** Обстеження пам’яток давньоруської доби в с. Пересопниця // *Археологічні дослідження в Україні, 2023*. Киев, 2025. С. 128–129, рис. 1.
