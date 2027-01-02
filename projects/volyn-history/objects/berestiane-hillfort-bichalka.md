@@ -66,6 +66,71 @@
 
 Полные растры отобранных страниц подготовлены отдельно для личного исследовательского архива. В публичный репозиторий они не помещаются до подтверждения разрешения на повторное распространение монографии.
 
+
+
+## Полные страницы монографии В. Гупало (2006): фотографии, план и материалы шурфования
+
+В подборку включены все страницы, на которых опубликованы иллюстрации городища Бичалка: две фотостраницы, обзорная схема, отдельный план укрепления, план разведочного раскопа и предметные материалы. На обзорной схеме Бичалка обозначена позицией 5. План на рис. 6 относится к самому городищу; рисунки 7–12 документируют разведочные работы и материалы культурного слоя.
+
+<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:16px 0;'>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-007.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-007.webp' alt='Полная страница PDF 7 монографии В. Гупало 2006 года: Фото 1 — ров между валами' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 7 · фототаблица без печатной пагинации · Фото 1 — ров между валами</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-008.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-008.webp' alt='Полная страница PDF 8 монографии В. Гупало 2006 года: Фото 2–3 — внутренний вал и территория городища' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 8 · фототаблица без печатной пагинации · Фото 2–3 — внутренний вал и территория городища</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' alt='Полная страница PDF 9 монографии В. Гупало 2006 года: Рис. 2 — обзорная схема, Бичалка обозначена позицией 5' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 9 · печатная с. 7 · Рис. 2 — обзорная схема, Бичалка обозначена позицией 5</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-012.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-012.webp' alt='Полная страница PDF 12 монографии В. Гупало 2006 года: Рис. 6 — план городища Бичалка' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 12 · печатная с. 10 · Рис. 6 — план городища Бичалка</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-013.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-013.webp' alt='Полная страница PDF 13 монографии В. Гупало 2006 года: Рис. 7–8 — план разведочного раскопа и профиль/материалы' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 13 · печатная с. 11 · Рис. 7–8 — план разведочного раскопа и профиль/материалы</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-014.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-014.webp' alt='Полная страница PDF 14 монографии В. Гупало 2006 года: Рис. 9 — культурный слой' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 14 · печатная с. 12 · Рис. 9 — культурный слой</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-015.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-015.webp' alt='Полная страница PDF 15 монографии В. Гупало 2006 года: Рис. 10 — керамические материалы' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 15 · печатная с. 13 · Рис. 10 — керамические материалы</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-016.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-016.webp' alt='Полная страница PDF 16 монографии В. Гупало 2006 года: Рис. 11 — керамические материалы' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 16 · печатная с. 14 · Рис. 11 — керамические материалы</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-017.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-017.webp' alt='Полная страница PDF 17 монографии В. Гупало 2006 года: Рис. 12 — материалы культурного слоя' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 17 · печатная с. 15 · Рис. 12 — материалы культурного слоя</figcaption>
+ </figure>
+</div>
+
+<p><strong>Источник:</strong> В. Гупало, *Берестянські курганні могильники кінця X–XII століть* (Львів, 2006), печатные с. 7 и 10–15, фото 1–3. Издание: [библиографический каталог Института украиноведения им. И. Крип’якевича НАН Украины](https://www.inst-ukr.lviv.ua/uk/publications/books/2000-s/). Полные страницы воспроизведены целиком; единственное техническое преобразование — растеризация PDF в WebP для браузерного показа. Страницы не обрезались и не ретушировались.</p>
+
 ## 6. Государственный учёт и разграничение с другими объектами
 
 В рассмотренном источнике городище обозначено названием урочища «Бичалка», без охранного номера и без координат. Отдельная запись государственного учёта, которую можно было бы уверенно сопоставить именно с этим описанием, по имеющимся материалам не установлена.
