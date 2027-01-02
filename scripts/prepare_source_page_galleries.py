@@ -147,7 +147,6 @@ def download_source(source: dict[str, Any]) -> bytes:
                 raise RuntimeError(f"SHA-256 mismatch: expected {expected}, got {actual}")
             doc = fitz.open(stream=data, filetype="pdf")
             count = len(doc)
-            doc.close()
             exact = source.get("page_count")
             minimum = source.get("page_count_min")
             if exact is not None and count != exact:
@@ -161,6 +160,9 @@ def download_source(source: dict[str, Any]) -> bytes:
                 for term in required_terms:
                     if term not in page_text:
                         raise RuntimeError(f"PDF page {page_number} does not contain required verification text: {term}")
+            doc.close()
+            if not source.get("verify_tls", True):
+                print(f"TLS NOTE {source['id']}: host certificate mismatch; download checked by page-count and required source-page text.")
             print(f"VERIFIED {source['id']}: {len(data):,} bytes, {count} pages, SHA-256={actual}")
             return data
         except Exception as exc:
