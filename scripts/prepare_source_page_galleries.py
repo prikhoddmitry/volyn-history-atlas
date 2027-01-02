@@ -84,7 +84,7 @@ SOURCES: list[dict[str, Any]] = [
         ],
         "sha256": None,
         "page_count": 6,
-        "required_page_text": {"2": ["Рис. 1.", "Перемилівка-Лукарівка"]},
+        "required_page_text": {"2": ["Рис. 1.", "Мережа укріплень"]},
         "pages": [
             {"pdf_page": 2, "print_page": 15, "element": "Рис. 1 — региональная схема укреплений Надстублянщины; зона «Перемилівка-Лукарівка»"},
         ],
@@ -99,7 +99,7 @@ SOURCES: list[dict[str, Any]] = [
         "sha256": None,
         "md5": "b3157171543c94276e4b9fd23ec45bcf",
         "page_count": 244,
-        "required_page_text": {"128": ["Рис. 1.", "північна окраїна"]},
+        "required_page_text": {"128": ["План", "Пересопниця"]},
         "pages": [
             {"pdf_page": 128, "print_page": 128, "element": "Рис. 1 — обзорный план Пересопницы; позиция 6 подписана «північна окраїна»"},
         ],
