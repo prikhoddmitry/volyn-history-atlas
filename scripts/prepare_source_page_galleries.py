@@ -69,7 +69,7 @@ SOURCES: list[dict[str, Any]] = [
         "urls": [
             "https://museum.rv.gov.ua/uploads/files/scientific-notes-of-the-rokm/2020/%D0%9D%D0%B0%D1%83%D0%BA%D0%BE%D0%B2%D1%96_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8%20%D0%A0%D0%9E%D0%9A%D0%9C_%D0%92%D0%B8%D0%BF18(2020).pdf",
         ],
-        "sha256": None,
+        "sha256": "0605b5e04f2a348e43448e1c5d81d44d975b9bfe5aafb2964ac0b07acb23415d",
         "page_count": 244,
         "pages": [
             {"pdf_page": 22, "print_page": 23, "element": "Рис. 6 — план крипты № 1 с обозначением погребений"},
@@ -83,7 +83,9 @@ SOURCES: list[dict[str, Any]] = [
             "https://vgosau.kiev.ua/AP-ADU/ADU_2023.pdf",
         ],
         "sha256": None,
+        "verify_tls": False,
         "page_count_min": 128,
+        "required_page_text": {"128": ["Рис. 1.", "північна окраїна"]},
         "pages": [
             {"pdf_page": 128, "print_page": 128, "element": "Рис. 1 — обзорный план Пересопницы; позиция 6 подписана «північна окраїна»"},
         ],
@@ -133,6 +135,7 @@ def download_source(source: dict[str, Any]) -> bytes:
                 url,
                 timeout=(30, 240),
                 headers={"User-Agent": "Volyn-Geohistorical-Atlas/1.0 (full-page source rendering)"},
+                verify=source.get("verify_tls", True),
             )
             response.raise_for_status()
             data = response.content
@@ -151,6 +154,13 @@ def download_source(source: dict[str, Any]) -> bytes:
                 raise RuntimeError(f"unexpected PDF page count: {count}, expected {exact}")
             if minimum is not None and count < minimum:
                 raise RuntimeError(f"PDF has {count} pages, need at least {minimum}")
+            for page_number, required_terms in source.get("required_page_text", {}).items():
+                if int(page_number) < 1 or int(page_number) > count:
+                    raise RuntimeError(f"required text check points to missing PDF page {page_number}")
+                page_text = " ".join(doc.load_page(int(page_number) - 1).get_text("text").split())
+                for term in required_terms:
+                    if term not in page_text:
+                        raise RuntimeError(f"PDF page {page_number} does not contain required verification text: {term}")
             print(f"VERIFIED {source['id']}: {len(data):,} bytes, {count} pages, SHA-256={actual}")
             return data
         except Exception as exc:
