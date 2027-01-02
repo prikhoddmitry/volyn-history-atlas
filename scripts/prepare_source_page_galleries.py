@@ -76,6 +76,20 @@ SOURCES: list[dict[str, Any]] = [
         ],
     },
     {
+        "id": "fedorishyn-sukhivtsi-2022",
+        "title": "М. Федоришин. Сухівці. Історія",
+        "citation": "Федоришин М. В. Сухівці. Кн. 1. Історія. Рівне, 2022. 160 с.",
+        "urls": [
+            "https://www.istvolyn.info/storage/uploads/phHf9T5D2nbsT8yqradt1HJVakcStQSsbcK1wQUM.pdf",
+        ],
+        "sha256": None,
+        "page_count_min": 156,
+        "required_page_text": {"156": ["Замкова гора. 2022 р."]},
+        "pages": [
+            {"pdf_page": 156, "print_page": 156, "element": "Фото Замкової гори в Сухівцях, 2022 р."},
+        ],
+    },
+    {
         "id": "tersky-nadstublia-2009",
         "title": "С. В. Терський. Оборонні укріплення Надстублянщини",
         "citation": "Терський С. В. Оборонні укріплення Надстублянщини — волості княжого міста Пересопниці у X–XIII ст. // Вісник Національного університету «Львівська політехніка». № 652. Львів, 2009. С. 14–19.",
