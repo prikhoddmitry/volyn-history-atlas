@@ -31,6 +31,29 @@
 </nav>
 <p class="source-pdf-note">Просмотрщик загружает оригинальный PDF с Chytvo; атлас не хранит копию страницы.</p>
 
+
+
+## Полные страницы публикации: поселение на окраине Берестян
+
+В. Гупало (2006) обозначает на обзорной схеме поселение на территории села под № 4 и приводит на следующей странице иллюстрации находок (рис. 5). Авторская локализация в монографии дана как северная окраина; каталожное уточнение «северо-западная» и тождество записи «Берестяне-6» с этой публикацией требуют отдельного подтверждения.
+
+<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:16px 0;'>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' alt='Полная страница монографии В. Гупало, печатная с. 7, позиция 4 — поселение на территории села Берестяне' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 9 · печатная с. 7 · рис. 2, позиция 4 — поселение на территории села</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-011.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-011.webp' alt='Полная страница монографии В. Гупало, печатная с. 9, рис. 5 — материалы с поселения на территории Берестян' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 11 · печатная с. 9 · рис. 5 — материалы поселения на северной окраине села</figcaption>
+ </figure>
+</div>
+
+<p><strong>Источник:</strong> В. Гупало, *Берестянські курганні могильники кінця X–XII століть* (Львів, 2006). [библиографический каталог Института украиноведения им. И. Крип’якевича НАН Украины](https://www.inst-ukr.lviv.ua/uk/publications/books/2000-s/). Печатные с. 7 и 9. Полные страницы воспроизведены целиком; единственное техническое преобразование — растеризация PDF в WebP для браузерного показа. Страницы не обрезались и не ретушировались.</p>
+
 ## 4. Нерешённые вопросы
 
 Для расширения карточки нужны полевой отчёт, учётный паспорт либо отдельная публикация с описанием и графической документацией.
