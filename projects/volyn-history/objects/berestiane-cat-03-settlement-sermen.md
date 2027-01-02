@@ -35,6 +35,29 @@
 </nav>
 <p class="source-pdf-note">Страницы открываются в оригинальном PDF на Chytvo; локальные копии монографии в репозитории не хранятся.</p>
 
+
+
+## Полные страницы публикации: поселение в урочище «Сермень»
+
+В. Гупало (2006) показывает поселение Сермень на обзорной схеме под № 11 и публикует керамику этого поселения на следующей странице. На странице с керамикой также помещён рис. 4 — план отдельного городища Майдан; он не относится к Сермени.
+
+<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:start;margin:16px 0;'>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-009.webp' alt='Полная страница монографии В. Гупало, печатная с. 7, схема местонахождений Берестян, позиция 11 — поселение Сермень' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 9 · печатная с. 7 · рис. 2, позиция 11 — поселение в урочище «Сермень»</figcaption>
+ </figure>
+<figure style='margin:0;padding:10px;border:1px solid #dedbcf;border-radius:8px;background:#fff;'>
+  <a href='../assets/source-pages/hupalo-berestiane-2006/page-010.webp' target='_blank' rel='noopener'>
+   <img src='../assets/source-pages/hupalo-berestiane-2006/page-010.webp' alt='Полная страница монографии В. Гупало, печатная с. 8, рис. 3 — керамика поселения Сермень; на той же странице рис. 4 относится к отдельному городищу Майдан' loading='lazy' decoding='async' style='display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border:0;border-radius:3px;'>
+  </a>
+  <figcaption style='font-size:13px;line-height:1.45;color:#59675f;text-align:center;margin-top:8px;'>PDF-лист 10 · печатная с. 8 · рис. 3 — керамика поселения Сермень; рис. 4 на этой странице — отдельный объект Майдан</figcaption>
+ </figure>
+</div>
+
+<p><strong>Источник:</strong> В. Гупало, *Берестянські курганні могильники кінця X–XII століть* (Львів, 2006). [библиографический каталог Института украиноведения им. И. Крип’якевича НАН Украины](https://www.inst-ukr.lviv.ua/uk/publications/books/2000-s/). Печатные с. 7–8. Полные страницы воспроизведены целиком; единственное техническое преобразование — растеризация PDF в WebP для браузерного показа. Страницы не обрезались и не ретушировались.</p>
+
 ## 4. Нерешённые вопросы
 
 Требуется проверить соответствие описания Гупало и записи «Берестяне-3» по учётному паспорту, полевому плану или отчёту. До этого обе версии локализации сохраняются раздельно.
