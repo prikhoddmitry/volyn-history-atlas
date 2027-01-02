@@ -80,11 +80,11 @@ SOURCES: list[dict[str, Any]] = [
         "title": "В. Коцюбайло. Обследование памятников древнерусского времени в Пересопнице",
         "citation": "Коцюбайло В. Обстеження пам’яток давньоруської доби в с. Пересопниця // Археологічні дослідження в Україні, 2023. Київ, 2025. С. 128–129.",
         "urls": [
-            "https://vgosau.kiev.ua/AP-ADU/ADU_2023.pdf",
+            "https://zenodo.org/records/18055819/files/ADU_2023%20%282%29.pdf?download=1",
         ],
         "sha256": None,
-        "verify_tls": False,
-        "page_count_min": 128,
+        "md5": "b3157171543c94276e4b9fd23ec45bcf",
+        "page_count": 244,
         "required_page_text": {"128": ["Рис. 1.", "північна окраїна"]},
         "pages": [
             {"pdf_page": 128, "print_page": 128, "element": "Рис. 1 — обзорный план Пересопницы; позиция 6 подписана «північна окраїна»"},
@@ -145,6 +145,11 @@ def download_source(source: dict[str, Any]) -> bytes:
             expected = source.get("sha256")
             if expected and actual.lower() != expected.lower():
                 raise RuntimeError(f"SHA-256 mismatch: expected {expected}, got {actual}")
+            expected_md5 = source.get("md5")
+            if expected_md5:
+                actual_md5 = hashlib.md5(data).hexdigest()
+                if actual_md5.lower() != expected_md5.lower():
+                    raise RuntimeError(f"MD5 mismatch: expected {expected_md5}, got {actual_md5}")
             doc = fitz.open(stream=data, filetype="pdf")
             count = len(doc)
             exact = source.get("page_count")
