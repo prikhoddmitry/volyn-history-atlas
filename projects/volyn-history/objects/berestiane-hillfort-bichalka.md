@@ -62,7 +62,7 @@
 - [Рис. 10 — керамика, печатная с. 13 / PDF 15](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=15)
 - [Рис. 11 — керамика, печатная с. 14 / PDF 16](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=16)
 - [Рис. 12 — материалы культурного слоя, печатная с. 15 / PDF 17](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf#page=17)
-- [Открыть полный оригинальный PDF на Chytvo](https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf)
+- **Прямой PDF монографии Гупало 2006 г.:** [открыть оригинальный файл](https://chtyvo.org.ua/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf) (в частности, физические страницы PDF 7–17; печатные с. 7–15).
 
 Полные растры отобранных страниц подготовлены отдельно для личного исследовательского архива. В публичный репозиторий они не помещаются до подтверждения разрешения на повторное распространение монографии.
 
