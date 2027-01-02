@@ -1,0 +1,139 @@
+{
+  "build_spec_version": "2027-01-02-v1",
+  "spec_fingerprint": "da9043cfbdd41a22d9921ceaa675b1ae188e66b676afa1443b693335bbfab68e",
+  "rendering": {
+    "format": "WebP",
+    "scale": 2.2,
+    "quality": 90,
+    "page_handling": "complete PDF page; no crop, annotation, watermark, color or content editing",
+    "technical_change": "PDF page rasterized to WebP solely for display in the browser"
+  },
+  "sources": [
+    {
+      "id": "hupalo-berestiane-2006",
+      "title": "В. Гупало. Берестянські курганні могильники кінця X–XII століть",
+      "citation": "Гупало В. Берестянські курганні могильники кінця X–XII століть. Львів, 2006. 108 с., 21 фото.",
+      "url": "https://chtyvo.shron.org/authors/Hupalo_Vira/Berestianski_kurhanni_mohylnyky_kintsia_X-XII_st.pdf",
+      "sha256": "61f911a5d1741a08cc70f4d55883f8632312f1cc6de36d2d8dff1272d654ffef",
+      "pdf_page_count": 121,
+      "pages": [
+        {
+          "pdf_page": 7,
+          "print_page": null,
+          "element": "Фото 1 — ров между валами городища Бичалка"
+        },
+        {
+          "pdf_page": 8,
+          "print_page": null,
+          "element": "Фото 2–3 — внутренний вал и территория городища Бичалка"
+        },
+        {
+          "pdf_page": 9,
+          "print_page": 7,
+          "element": "Рис. 2 — обзорная схема 14 местонахождений возле Берестян"
+        },
+        {
+          "pdf_page": 10,
+          "print_page": 8,
+          "element": "Рис. 3 — керамика поселения Сермень; рис. 4 — отдельный план городища Майдан"
+        },
+        {
+          "pdf_page": 11,
+          "print_page": 9,
+          "element": "Рис. 5 — материалы с поселения на территории села Берестяне"
+        },
+        {
+          "pdf_page": 12,
+          "print_page": 10,
+          "element": "Рис. 6 — план городища Бичалка"
+        },
+        {
+          "pdf_page": 13,
+          "print_page": 11,
+          "element": "Рис. 7–8 — план разведочного раскопа и материалы"
+        },
+        {
+          "pdf_page": 14,
+          "print_page": 12,
+          "element": "Рис. 9 — материалы культурного слоя"
+        },
+        {
+          "pdf_page": 15,
+          "print_page": 13,
+          "element": "Рис. 10 — керамика"
+        },
+        {
+          "pdf_page": 16,
+          "print_page": 14,
+          "element": "Рис. 11 — керамика"
+        },
+        {
+          "pdf_page": 17,
+          "print_page": 15,
+          "element": "Рис. 12 — материалы культурного слоя"
+        }
+      ]
+    },
+    {
+      "id": "pryshchepa-pohorynnia-2006",
+      "title": "Б. А. Прищепа. Слов’яно-руські фортеці IX–XIII ст. у Погоринні",
+      "citation": "Прищепа Б. А. Слов’яно-руські фортеці IX–XIII ст. у Погоринні // Вісник Національного університету «Львівська політехніка». № 571. Львів, 2006. С. 105–112.",
+      "url": "https://ena.lpnu.ua/bitstreams/e3115ea4-eb1d-48f4-9ee4-24a117131de1/download",
+      "sha256": "3cb0fc82fe1a1060c283a8685e0fec6eed525e24b4e496145b985884af97d851",
+      "pdf_page_count": 8,
+      "pages": [
+        {
+          "pdf_page": 2,
+          "print_page": 106,
+          "element": "Рис. 1 — региональная схема городищ IX–XIII вв. Пункт 47 — Заріцьк"
+        }
+      ]
+    },
+    {
+      "id": "klevan-museum-2020",
+      "title": "О. Войтюк, Ю. Долженко. Работы в крипте Благовещенского костёла в Клевани",
+      "citation": "Войтюк О., Долженко Ю. Роботи у крипті римсько-католицького Благовіщенського костелу в селищі Клевань // Наукові записки Рівненського обласного краєзнавчого музею. Вип. XVIII. Рівне, 2020. С. 21–25.",
+      "url": "https://museum.rv.gov.ua/uploads/files/scientific-notes-of-the-rokm/2020/%D0%9D%D0%B0%D1%83%D0%BA%D0%BE%D0%B2%D1%96_%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8%20%D0%A0%D0%9E%D0%9A%D0%9C_%D0%92%D0%B8%D0%BF18(2020).pdf",
+      "sha256": "0605b5e04f2a348e43448e1c5d81d44d975b9bfe5aafb2964ac0b07acb23415d",
+      "pdf_page_count": 244,
+      "pages": [
+        {
+          "pdf_page": 22,
+          "print_page": 23,
+          "element": "Рис. 6 — план крипты № 1 с обозначением погребений"
+        }
+      ]
+    },
+    {
+      "id": "tersky-nadstublia-2009",
+      "title": "С. В. Терський. Оборонні укріплення Надстублянщини",
+      "citation": "Терський С. В. Оборонні укріплення Надстублянщини — волості княжого міста Пересопниці у X–XIII ст. // Вісник Національного університету «Львівська політехніка». № 652. Львів, 2009. С. 14–19.",
+      "url": "https://ena.lpnu.ua/bitstreams/35205f37-9668-4aa7-b4d8-95c73c84c739/download",
+      "sha256": "917879494486cab40fac958e8bf3a79553dea8b2039c5ab0bf6a33b2196efe8e",
+      "pdf_page_count": 6,
+      "pages": [
+        {
+          "pdf_page": 2,
+          "print_page": 15,
+          "element": "Рис. 1 — региональная схема укреплений Надстублянщины; зона «Перемилівка-Лукарівка»"
+        }
+      ]
+    }
+  ],
+  "images": {
+    "hupalo-berestiane-2006/page-007.webp": "34fa5bd3e8de5fe7d7a7972d4173bda17e19f9eca7d80f092d3835832f18ff02",
+    "hupalo-berestiane-2006/page-008.webp": "d0e970f15c388e61705ba28c1606a7062d7a421267d10f1353aedb45573e7ceb",
+    "hupalo-berestiane-2006/page-009.webp": "8d301e9a4b6cc566109b7a32f137a04496a4ebb54a7c6882aa63e345ba0cc9db",
+    "hupalo-berestiane-2006/page-010.webp": "bc80d71938c67521e8c5e27a7747f93b030dac7d19530c36b530fe6cd44d3513",
+    "hupalo-berestiane-2006/page-011.webp": "4289b3bfb4514279b7932920d4ebf2361290ad4e0990a33d16bb40b10ea49696",
+    "hupalo-berestiane-2006/page-012.webp": "04fea97baef2375eee3d2f6623fc2aceea7ab3bc9c7dfa0154b6bd108b6c3a43",
+    "hupalo-berestiane-2006/page-013.webp": "072dacf5c07746c3a0950bd33e761486bd895a40cdd73195068a7a3b62aee36b",
+    "hupalo-berestiane-2006/page-014.webp": "cd3ff1fcb74aadc54f98891ba08d52f26e9cdada08c088fa746d27f913a9528e",
+    "hupalo-berestiane-2006/page-015.webp": "eaa10be8ba8fb06b59aebdc02048488ce3c95c04755db300000366648f97a5c4",
+    "hupalo-berestiane-2006/page-016.webp": "90d9b5393f1e5dcd64be37c8b951dc9dcb590ea9f50f9478ec642f7f34f624a7",
+    "hupalo-berestiane-2006/page-017.webp": "6ec446fcbec0185596f9fd8baee1d9e71658120bf52b6f3a2d2295d48bb324b0",
+    "pryshchepa-pohorynnia-2006/page-002.webp": "3f50de4a60bb245dbb047d5d00884f86e8af6980e0c5c5d022e17fb79965d1df",
+    "klevan-museum-2020/page-022.webp": "4564c73da2df929fb61f89716e9b995217f9ac3f01c03351c00b4fe060b3d2bb",
+    "tersky-nadstublia-2009/page-002.webp": "ae18a85eb36a49e1997dd0773729bd68a1582d0f26f007efd2eb6159df78dad1"
+  }
+}
